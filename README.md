@@ -6,7 +6,7 @@ Soma Maths Uganda is a Next.js school for A-level Principal Mathematics.
 
 Use Node 22 or 24. Run `npm ci`, `npm test` and `npm run dev`. Import the repository into Vercel as a Next.js project. Run `npm run build` for a static export in `out`.
 
-The app connects to the existing Soma backend using a browser publishable key. Deployments share school data. For another installation configure a separately provisioned backend in lib/api.js. Never put a privileged key in the client.
+The app connects to the existing Soma backend using a browser publishable key. Deployments share school data. No environment variables are required for the existing Soma backend. For another provisioned backend set both values from .env.example in Vercel project settings, then redeploy. For local development copy .env.example to .env.local. Never put a privileged key in the client.
 
 Paid question seeds, lesson content seeds, private content generators and deployment metadata are excluded. The operations SQL is a reference migration for existing installations. Do not run it on the live school. The SQL test requires an isolated test database with the curriculum already loaded.
 
