@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.env*
+.sites-runtime
+*.log
+
+.openai/
+database/lessons.sql
+database/practice.sql
+database/challenges.sql
+database/written.sql
+scripts/practice.mjs
+scripts/written.mjs
+scripts/challenges.*

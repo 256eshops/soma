@@ -1,0 +1,871 @@
+{
+ "T01": {
+  "question": "A Mukono nursery has 400 seedlings. Its weekly count is modelled by 20% growth on the previous week. A buyer needs 1,000 seedlings. The manager promises delivery at the end of week 5.",
+  "tasks": [
+   "Write a model from week zero. Use logarithms to find when the count reaches 1,000.",
+   "Check the weeks on either side of that time. What is the earliest whole week the nursery can promise under the model?"
+  ],
+  "answer": "Week 6",
+  "distractors": [
+   "Week 5",
+   "Week 8"
+  ],
+  "why": "Week 5 gives about 995 seedlings. Waiting one more week takes the count past 1,000.",
+  "solution": {
+   "read": "Count completed weeks from the initial 400. A weekly increase of 20% multiplies the latest count by 1.2.",
+   "method": "The unknown is a power. Divide by 400, then take logarithms. The inequality stays the same way round because the base exceeds one.",
+   "setup": [
+    "N(t)=400(1.2)^t",
+    "1.2^t\\ge 2.5"
+   ],
+   "calc": "Round up to meet a minimum and check the neighbouring weeks.",
+   "math": [
+    "t\\ge\\frac{\\ln 2.5}{\\ln 1.2}\\approx5.026",
+    "N(5)\\approx995.33",
+    "N(6)\\approx1194.39"
+   ],
+   "conclusion": "The week 5 promise falls short. Week 6 is the first suitable delivery week if growth continues as modelled.",
+   "missteps": [
+    "Rounding to the nearest week gives five, but the model still gives fewer than 1,000 seedlings.",
+    "Adding 80 seedlings each week assumes constant additions. The 20% applies to a growing number."
+   ]
+  }
+ },
+ "T02": {
+  "question": "A bakery’s daily profit in thousands of shillings is $P(x)=-x^2+14x-33$ for $x$ trays sold. Its oven can produce at most eight trays. The owner wants a profit strictly above UGX 12,000.",
+  "tasks": [
+   "Find both breakpoints for the profit target. Show the interval that beats it.",
+   "Apply the oven limit and list all suitable whole numbers of trays."
+  ],
+  "answer": "6, 7 or 8",
+  "distractors": [
+   "5, 6, 7 or 8",
+   "6, 7, 8 or 9"
+  ],
+  "why": "The profit target requires $5<x<9$. The oven holds eight trays at most.",
+  "solution": {
+   "read": "Use 12 in the formula because profit is measured in thousands. A profit equal to 12 does not qualify.",
+   "method": "Subtract the target. Multiplying by minus one reverses the inequality.",
+   "setup": [
+    "-x^2+14x-33>12",
+    "x^2-14x+45<0"
+   ],
+   "calc": "The factors have opposite signs only between their roots. Intersect that interval with the capacity limit.",
+   "math": [
+    "(x-5)(x-9)<0",
+    "5<x<9,\\quad x\\le8",
+    "P(6)=15,\\ P(7)=16,\\ P(8)=15"
+   ],
+   "conclusion": "Six to eight trays qualify. Seven gives the highest profit of UGX 16,000.",
+   "missteps": [
+    "Five trays give exactly UGX 12,000. The target says strictly above.",
+    "Nine trays exceed capacity and only meet the target exactly."
+   ]
+  }
+ },
+ "T03": {
+  "question": "On a survey grid, one unit represents 10 m. A straight water main follows $y=2x+1$. A new tank is at $(6,3)$. A contractor offers 44 m of pipe for a straight connection.",
+  "tasks": [
+   "Find the equation of the shortest connection and its meeting point with the main.",
+   "Find its length. How many whole metres must the contractor supply at a minimum?"
+  ],
+  "answer": "45 m",
+  "distractors": [
+   "44 m",
+   "50 m"
+  ],
+  "why": "The shortest route is about 44.72 m. An order for whole metres must cover the full distance.",
+  "solution": {
+   "read": "The shortest way from a point to a line meets it at a right angle. Keep all coordinates in grid units first.",
+   "method": "The main has gradient 2. Its perpendicular has gradient $-1/2$ and passes through the tank.",
+   "setup": [
+    "y-3=-\\tfrac12(x-6)",
+    "2x+1=6-\\tfrac12x"
+   ],
+   "calc": "Solve for the junction, use Pythagoras and convert grid units to metres.",
+   "math": [
+    "x=2,\\quad y=5",
+    "d=10\\sqrt{(6-2)^2+(3-5)^2}",
+    "d=20\\sqrt5\\approx44.72"
+   ],
+   "conclusion": "Supply at least 45 m. The offered 44 m cannot reach the main even by the shortest route.",
+   "missteps": [
+    "Discarding the decimal leaves the connection short by about 0.72 m.",
+    "A horizontal pipe reaches the main at $(1,3)$ but is longer than the perpendicular."
+   ]
+  }
+ },
+ "T04": {
+  "question": "A mill uses $R(x)=\\frac{3x^2+2x+1}{(x+1)(x^2+1)}$ litres of rinse water per batch at setting $x>0$. A technician wants the form $\\frac A{x+1}+\\frac{Bx+C}{x^2+1}$. At setting 2 the available water is 1.10 L.",
+  "tasks": [
+   "Find the three coefficients by clearing denominators and comparing powers.",
+   "Check the split at setting 2. Which coefficients and decision are correct?"
+  ],
+  "answer": "$(1,2,0)$, insufficient",
+  "distractors": [
+   "$(1,2,0)$, sufficient",
+   "$(1,0,2)$, sufficient"
+  ],
+  "why": "The split gives $R(2)=17/15$ L, slightly more than the available 1.10 L.",
+  "solution": {
+   "read": "The linear denominator needs a constant numerator. The irreducible quadratic can have a linear numerator. The order is $(A,B,C)$.",
+   "method": "Multiply both sides by the full denominator. This gives a polynomial identity, so we may use $x=-1$ in that identity.",
+   "setup": [
+    "P(x)=3x^2+2x+1",
+    "P(x)=A(x^2+1)+(Bx+C)(x+1)",
+    "2=2A\\Rightarrow A=1"
+   ],
+   "calc": "Compare the quadratic and constant terms. The linear coefficient checks that $B+C=2$.",
+   "math": [
+    "A+B=3,\\quad A+C=1",
+    "B=2,\\quad C=0",
+    "R(2)=\\tfrac13+\\tfrac45=\\tfrac{17}{15}"
+   ],
+   "conclusion": "The model needs about 1.133 L. The supply is short by exactly $1/30$ L.",
+   "missteps": [
+    "Rounding to one decimal before comparing hides the shortfall. Compare the exact values first.",
+    "A constant 2 above the quadratic produces the wrong coefficient of $x^2$. Keep the $x$ term."
+   ]
+  }
+ },
+ "T05": {
+  "question": "An adjustable solar panel has modelled output $P=12\\sin\\theta+5\\cos\\theta$ watts for $0^\\circ\\le\\theta\\le90^\\circ$. A pump needs 12.8 W. The caretaker suggests a tilt of 45°.",
+  "tasks": [
+   "Write the output as $R\\sin(\\theta+\\alpha)$ with acute $\\alpha$. Find the best tilt.",
+   "Check the suggested tilt against the pump requirement. Which setting should the caretaker use? Give the tilt to one decimal place."
+  ],
+  "answer": "67.4° giving 13 W",
+  "distractors": [
+   "45° giving 13 W",
+   "22.6° giving 13 W"
+  ],
+  "why": "The largest possible output is $\\sqrt{12^2+5^2}=13$ W. The 45° setting gives only 12.02 W.",
+  "solution": {
+   "read": "We need a maximum inside the allowed range and a separate check of the proposed tilt.",
+   "method": "Expand the compound angle. The sine coefficient is $R\\cos\\alpha$ and the cosine coefficient is $R\\sin\\alpha$.",
+   "setup": [
+    "R=\\sqrt{12^2+5^2}=13",
+    "\\alpha=\\tan^{-1}(5/12)\\approx22.62^\\circ"
+   ],
+   "calc": "Sine reaches one at 90°. Subtract the phase angle and compare with the original setting.",
+   "math": [
+    "\\theta=90^\\circ-\\alpha\\approx67.38^\\circ",
+    "P(45^\\circ)=17/\\sqrt2\\approx12.02"
+   ],
+   "conclusion": "At about 67.4° the output reaches 13 W to the stated precision. The suggested 45° falls below 12.8 W.",
+   "missteps": [
+    "At 45° the sine and cosine are equal, but their coefficients differ. Substitute to check.",
+    "22.6° is the phase angle. Add the tilt to it to reach 90°."
+   ]
+  }
+ },
+ "T06": {
+  "question": "A school compares two routes. Journey times in minutes were A: 12, 14, 16, 18 and B: 13, 15, 15, 17. Treat each list as the full set being compared. The school wants a mean of at most 15 minutes and a standard deviation below 2 minutes.",
+  "tasks": [
+   "Calculate both means and population standard deviations.",
+   "Use both requirements to recommend a route. What does this small study establish?"
+  ],
+  "answer": "Only B qualifies",
+  "distractors": [
+   "Both qualify",
+   "Only A qualifies"
+  ],
+  "why": "Both means are 15 minutes. Only B has a standard deviation below two minutes.",
+  "solution": {
+   "read": "The mean tests speed. The standard deviation measures how tightly the recorded times cluster around the mean.",
+   "method": "Both totals are 60. Subtract 15 from each time and square the deviations so early and late journeys cannot cancel.",
+   "setup": [
+    "\\bar x_A=\\bar x_B=60/4=15",
+    "\\sigma=\\sqrt{\\frac{\\sum (x-\\bar x)^2}{4}}"
+   ],
+   "calc": "Add the four squared deviations for each route, divide by four and take a square root.",
+   "math": [
+    "\\sigma_A=\\sqrt{(9+1+1+9)/4}=\\sqrt5",
+    "\\sigma_B=\\sqrt{(4+0+0+4)/4}=\\sqrt2"
+   ],
+   "conclusion": "Choose B for these observations. Its spread is about 1.41 minutes against A’s 2.24 minutes. Four trips cannot guarantee future reliability.",
+   "missteps": [
+    "The equal averages satisfy only the first condition. Check both spreads.",
+    "The smaller standard deviation indicates more consistent times. A’s extremes are farther from 15."
+   ]
+  }
+ },
+ "T07": {
+  "question": "Five school gardens used 1, 2, 3, 4 and 5 bags of compost. Their corresponding harvests were 12, 18, 15, 25 and 21 kg. A supplier claims the data prove compost caused the larger harvests.",
+  "tasks": [
+   "Sketch a scatter diagram and calculate Spearman’s rank correlation. Rank smallest first.",
+   "Assess the supplier’s claim. Which statement can the school defend?"
+  ],
+  "answer": "$r_s=0.8$, cause unproven",
+  "distractors": [
+   "$r_s=0.8$, cause proven",
+   "$r_s=-0.8$, cause unproven"
+  ],
+  "why": "The ranks give a positive association. Other differences between the gardens could explain it.",
+  "solution": {
+   "read": "Each harvest belongs to a specific garden. The points generally rise, with two local reversals.",
+   "method": "Use ranks in the original garden order. With no ties, compare the two ranks for each garden.",
+   "setup": [
+    "R_x=(1,2,3,4,5)",
+    "R_y=(1,3,2,5,4)",
+    "d=(0,-1,1,-1,1)"
+   ],
+   "calc": "Square the differences before adding. Use five pairs in the rank formula.",
+   "math": [
+    "\\sum d^2=4",
+    "r_s=1-\\frac{6(4)}{5(5^2-1)}=0.8"
+   ],
+   "conclusion": "The association is positive. Plot size or rainfall could also affect harvests. Compare similar plots under controlled conditions before claiming a cause.",
+   "missteps": [
+    "The coefficient is correct, but these observations do not control other growing conditions.",
+    "Check that both ranks run from smallest to largest. Reversing just one list reverses the sign."
+   ]
+  }
+ },
+ "T08": {
+  "question": "A 4 kg crate on a horizontal table is connected by a light inextensible string over a smooth pulley to a hanging 2 kg load. The string is taut. The coefficient of friction is 0.2 for both limiting and sliding friction. Use $g=10$ m/s². The string is rated at 15 N.",
+  "tasks": [
+   "Draw both force diagrams. Check whether motion starts, then calculate the acceleration assuming the string holds.",
+   "Find the required tension. Can this string be recommended?"
+  ],
+  "answer": "16 N, no",
+  "distractors": [
+   "12 N, yes",
+   "20 N, no"
+  ],
+  "why": "The hanging load accelerates downwards, so the tension is less than its weight of 20 N. It still exceeds the 15 N rating.",
+  "solution": {
+   "read": "The hanging weight pulls down with 20 N. The table supports the 4 kg crate, so the normal reaction is 40 N.",
+   "method": "The 20 N weight exceeds the maximum friction of 8 N, so motion starts if the string holds. Add the equations for the two masses. The same tension pulls one forwards and holds the other back, so it cancels.",
+   "setup": [
+    "F=0.2(40)=8\\text{ N}",
+    "T-8=4a,\\quad 20-T=2a",
+    "20>8,\\quad 20-8=(4+2)a",
+    "a=2\\text{ m/s}^2"
+   ],
+   "calc": "Now isolate the hanging load. Downward weight minus upward tension gives its resultant force.",
+   "math": [
+    "20-T=2(2)",
+    "T=16\\text{ N}",
+    "T-8=4(2)"
+   ],
+   "conclusion": "The required tension exceeds the rating by 1 N. Choose a stronger string before using this system.",
+   "missteps": [
+    "12 N is the net driving force on both masses. Tension acts between them.",
+    "20 N is the load’s weight. A downward acceleration requires a smaller upward tension."
+   ]
+  }
+ },
+ "T09": {
+  "question": "A shop buys 60% of its lamps from A and the rest from B. Of A’s lamps, 2% fail inspection. Of B’s lamps, 6% fail. A randomly chosen lamp has failed. The manager wants to investigate the supplier accounting for most failures.",
+  "tasks": [
+   "Draw a tree and find the overall chance of failure.",
+   "Given a failure, which supplier is more likely and with what probability?"
+  ],
+  "answer": "B, $2/3$",
+  "distractors": [
+   "B, $0.06$",
+   "A, $0.60$"
+  ],
+  "why": "B accounts for 24 of every 36 failures expected under this model.",
+  "solution": {
+   "read": "We already know that the lamp failed. The comparison group now consists only of failed lamps.",
+   "method": "Multiply along each branch to find the fraction of all lamps that come from each supplier and fail.",
+   "setup": [
+    "P(A\\cap F)=0.6(0.02)=0.012",
+    "P(B\\cap F)=0.4(0.06)=0.024"
+   ],
+   "calc": "Add the two disjoint routes to failure. Divide the B route by that total.",
+   "math": [
+    "P(F)=0.012+0.024=0.036",
+    "P(B\\mid F)=\\frac{0.024}{0.036}=\\frac23"
+   ],
+   "conclusion": "Investigate B first. Out of 1,000 lamps with these proportions, about 24 of the 36 failures would come from B.",
+   "missteps": [
+    "6% is the failure rate within B’s supply. The question starts with a failed lamp.",
+    "60% describes A’s share before inspection. Failure changes which group we compare."
+   ]
+  }
+ },
+ "T10": {
+  "question": "A school has 80 m of fencing for three sides of a rectangular garden beside a straight wall. The wall forms the fourth side. The head teacher wants at least 750 m² of planting space.",
+  "tasks": [
+   "Let the two equal sides perpendicular to the wall each be $x$ metres. Model the area and use differentiation to find its maximum.",
+   "Check that the stationary point is a maximum. Which design gives the most planting space?"
+  ],
+  "answer": "20 m by 40 m, 800 m²",
+  "distractors": [
+   "25 m by 30 m, 750 m²",
+   "20 m by 20 m, 400 m²"
+  ],
+  "why": "Using 40 m for the long side leaves 20 m for each short side and gives the maximum area.",
+  "solution": {
+   "read": "Only one long side uses fencing. The other two sides together use $2x$ metres, with $0<x<40$.",
+   "method": "Area is width times the length left after fencing both widths. At an interior maximum the derivative vanishes.",
+   "setup": [
+    "A=x(80-2x)",
+    "A'=80-4x"
+   ],
+   "calc": "Solve for the stationary point and use the negative second derivative to confirm the curve bends down everywhere.",
+   "math": [
+    "80-4x=0\\Rightarrow x=20",
+    "A''=-4<0",
+    "A(20)=20(80-40)=800"
+   ],
+   "conclusion": "Fence two 20 m sides and one 40 m side. This uses all 80 m and exceeds the target by 50 m².",
+   "missteps": [
+    "This layout meets the minimum, but increasing the area to 800 m² is possible.",
+    "A square would be optimal with four equal-cost fenced sides. Here the wall is free."
+   ]
+  }
+ },
+ "T11": {
+  "question": "The inside radius of a circular tank at height $x$ metres is $r=1+x/2$ metres, from the base $x=0$ to the rim $x=2$. A school needs space for 14,000 litres. Use $1$ m³ $=1,000$ litres.",
+  "tasks": [
+   "Sketch the profile and use integration to calculate the volume to the rim.",
+   "Convert to litres and decide whether it holds the required water. Round the capacity to the nearest litre."
+  ],
+  "answer": "14,661 L, yes",
+  "distractors": [
+   "9,425 L, no",
+   "14,137 L, yes"
+  ],
+  "why": "Adding the circular slices gives $14\\pi/3$ cubic metres, enough for 14,000 litres.",
+  "solution": {
+   "read": "A thin horizontal slice is a circular disc. The radius changes with height, so the cross-sectional area also changes.",
+   "method": "Square the radius before integrating the area of each disc through the 2 m depth.",
+   "setup": [
+    "V=\\pi\\int_0^2(1+x/2)^2\\,dx",
+    "=\\pi\\int_0^2(1+x+x^2/4)\\,dx"
+   ],
+   "calc": "Integrate each power and subtract the value at the base. Retain the exact value until converting to litres.",
+   "math": [
+    "V=\\pi[x+x^2/2+x^3/12]_0^2",
+    "V=14\\pi/3\\ \\mathrm{m}^3",
+    "V=\\frac{14000\\pi}3\\ \\mathrm{L}\\approx14660.77\\ \\mathrm{L}"
+   ],
+   "conclusion": "It holds the required water. The model leaves about 661 L of spare capacity up to the rim.",
+   "missteps": [
+    "You integrated the radius times pi. A disc has area $\\pi r^2$ so the radius must be squared.",
+    "Using the average radius gives a cylinder. Its volume differs because squaring the average is not the same as averaging the squares."
+   ]
+  }
+ },
+ "T12": {
+  "question": "A debate club has five Senior Five and four Senior Six members. A team of four must include at least two from Senior Six. After choosing the team, a captain must be appointed from its Senior Six members.",
+  "tasks": [
+   "Count the teams with exactly two, three or four Senior Six members.",
+   "Include every eligible choice of captain. How many different team and captain selections are there?"
+  ],
+  "answer": "184",
+  "distractors": [
+   "81",
+   "324"
+  ],
+  "why": "The 81 possible teams have different numbers of eligible captains. Count those choices separately.",
+  "solution": {
+   "read": "The order of selection is irrelevant, but changing the captain produces a different outcome.",
+   "method": "Choose the required members separately from each class. The three cases cannot overlap.",
+   "setup": [
+    "N_2=\\binom42\\binom52=60",
+    "N_3=\\binom43\\binom51=20",
+    "N_4=\\binom44\\binom50=1"
+   ],
+   "calc": "Multiply each team count by its number of eligible captains before adding the cases.",
+   "math": [
+    "N=2(60)+3(20)+4(1)",
+    "N=120+60+4=184"
+   ],
+   "conclusion": "There are 81 teams and 184 ways to name a team with its captain. As a check, each of the four possible captains has 46 valid sets of teammates.",
+   "missteps": [
+    "81 counts the teams only. The captain must also be identified.",
+    "Multiplying every team by four allows a Senior Five captain, contrary to the rule."
+   ]
+  }
+ },
+ "T13": {
+  "question": "A hall has 18 seats in its first row and two more in each successive row. A supplier can deliver 500 seats. A planner claims $n$ complete rows need $n(n+17)$ seats.",
+  "tasks": [
+   "Derive the sum and prove the claim by induction, including the base case and the next row.",
+   "Use the formula to decide how many complete rows can be fitted with 500 seats."
+  ],
+  "answer": "15 rows",
+  "distractors": [
+   "16 rows",
+   "27 rows"
+  ],
+  "why": "Row 15 brings the total to 480 seats. Adding row 16 would bring it to 528.",
+  "solution": {
+   "read": "The last row contains $18+2(n-1)$ seats. We need the sum of all rows. The claim gives 18 at $n=1$.",
+   "method": "Average the first and last row and multiply by the row count. For induction, assume the claim holds for $k$ rows.",
+   "setup": [
+    "S_n=\\tfrac n2[36+2(n-1)]=n(n+17)",
+    "S_1=18=1(1+17)",
+    "S_k=k(k+17)"
+   ],
+   "calc": "Add row $k+1$, which has $18+2k$ seats. Factoring gives the required next case, proving the claim for every positive integer.",
+   "math": [
+    "S_{k+1}=k(k+17)+18+2k",
+    "=(k+1)(k+18)",
+    "S_{15}=480,\\quad S_{16}=528"
+   ],
+   "conclusion": "Fit 15 complete rows. The 20 seats left cannot fill row 16, which needs 48.",
+   "missteps": [
+    "Sixteen rows exceed the supply by 28 seats. Check the next integer against the budget.",
+    "Dividing 500 by 18 treats every row as having the first row’s capacity."
+   ]
+  }
+ },
+ "T14": {
+  "question": "A packing machine’s delay $X$ in minutes has density $f(x)=kx(4-x)$ for $0\\le x\\le4$ and zero elsewhere. A supervisor will keep the machine if at most 16% of delays exceed three minutes.",
+  "tasks": [
+   "Find $k$ by normalising the density. Integrate over the delays that exceed three minutes.",
+   "Compare the tail probability with the policy. What should the supervisor do?"
+  ],
+  "answer": "Keep it, 15.625%",
+  "distractors": [
+   "Replace it, 28.125%",
+   "Replace it, 84.375%"
+  ],
+  "why": "The area under the density curve beyond three minutes is $5/32$, just below the 16% limit.",
+  "solution": {
+   "read": "The whole area under the density is one. The event of interest is the area from 3 to 4.",
+   "method": "Use the same antiderivative for the full range and the tail. First solve for the scale factor.",
+   "setup": [
+    "1=k[2x^2-x^3/3]_0^4",
+    "1=k(32/3)\\Rightarrow k=3/32"
+   ],
+   "calc": "Evaluate the upper and lower limits before converting the probability into a percentage.",
+   "math": [
+    "P(X>3)=\\tfrac3{32}[2x^2-x^3/3]_3^4",
+    "=\\tfrac3{32}(32/3-9)=5/32",
+    "100(5/32)=15.625"
+   ],
+   "conclusion": "Keep the machine under this policy. The predicted rate is 0.375 percentage points below the limit.",
+   "missteps": [
+    "The density at 3 is $9/32$. A density height does not measure the area beyond 3.",
+    "That is the probability of a delay at most three minutes. Use the other side of the cut-off."
+   ]
+  }
+ },
+ "T15": {
+  "question": "A seed trial uses 100 independent seeds with germination probability 0.5 each. A grower calls 60 or more sprouts unusual if the probability is below 5%. Use a normal approximation with continuity correction. For standard normal $Z$, $P(Z\\le1.9)=0.9713$ and $P(Z\\le2)=0.9772$.",
+  "tasks": [
+   "State the binomial model. Calculate its mean and standard deviation, then choose the continuous boundary for at least 60.",
+   "Find the approximate probability and advise the grower."
+  ],
+  "answer": "2.87%, unusual",
+  "distractors": [
+   "2.28%, unusual",
+   "97.13%, usual"
+  ],
+  "why": "Include all of the bar at 60. The area beyond 59.5 is about 0.0287.",
+  "solution": {
+   "read": "The count includes 60. The bell curve must cover the entire bar for 60, starting at 59.5.",
+   "method": "There are 100 independent trials at a fixed probability. Both expected counts are 50, so the normal approximation is reasonable.",
+   "setup": [
+    "X\\sim\\mathrm{Bin}(100,0.5)",
+    "\\mu=np=50,\\quad\\sigma=\\sqrt{np(1-p)}=5"
+   ],
+   "calc": "Measure the corrected boundary in standard deviations from the mean. Take the area to the right.",
+   "math": [
+    "z=(59.5-50)/5=1.9",
+    "P(X\\ge60)\\approx1-0.9713",
+    "=0.0287"
+   ],
+   "conclusion": "About 2.87% of similar trials would reach 60 or more. This meets the grower’s definition of unusual.",
+   "missteps": [
+    "Using 60 directly gives $z=2$. Include the left half of the bar at 60 by starting at 59.5.",
+    "The table gives the area to the left. The grower wants the right tail."
+   ]
+  }
+ },
+ "T16": {
+  "question": "A workshop needs a rectangular sheet of area at least 0.600 m². A supplier records length 100 cm and width 60 cm, each rounded to the nearest centimetre, with halves rounded up.",
+  "tasks": [
+   "Write the possible intervals for both measurements. Find the lower and upper bounds on area.",
+   "Convert to square metres. What minimum area is guaranteed and should the delivery be accepted on these readings alone?"
+  ],
+  "answer": "0.592025 m², check again",
+  "distractors": [
+   "0.600000 m², accept",
+   "0.608025 m², accept"
+  ],
+  "why": "The smallest permitted dimensions give less than the required 0.600 m².",
+  "solution": {
+   "read": "Each true length may fall half a centimetre below its recorded value. One square metre contains 10,000 square centimetres.",
+   "method": "Both dimensions are positive, so multiplying the smallest possible lengths gives the smallest area.",
+   "setup": [
+    "99.5\\le L<100.5",
+    "59.5\\le W<60.5"
+   ],
+   "calc": "Use the matching endpoints. The upper limit is excluded because those lengths would round up.",
+   "math": [
+    "99.5(59.5)=5920.25",
+    "100.5(60.5)=6080.25",
+    "0.592025\\le A<0.608025"
+   ],
+   "conclusion": "Request a more precise measurement. The true area might meet the requirement, but the lower bound is below 0.600 m².",
+   "missteps": [
+    "The recorded dimensions give only the nominal area. Check the smallest possible length and width.",
+    "The upper bound cannot guarantee a minimum. Some permitted sheets are smaller."
+   ]
+  }
+ },
+ "T17": {
+  "question": "A survey team runs a straight cable from $(1,2,0)$ in direction $(2,1,2)$ towards a sloping roof in the plane $x+y+z=18$. Coordinates are metres. The team has 9.5 m of cable and needs 1 m of slack.",
+  "tasks": [
+   "Find where the cable reaches the roof, using a vector equation of the line.",
+   "Calculate the straight length and include the slack. Is the available cable sufficient?"
+  ],
+  "answer": "10 m needed, no",
+  "distractors": [
+   "9 m needed, yes",
+   "4 m needed, yes"
+  ],
+  "why": "The cable path measures 9 m. The team needs another metre for slack.",
+  "solution": {
+   "read": "The cable starts at a known point and moves in a fixed direction. Its endpoint also satisfies the roof equation.",
+   "method": "Use one common parameter for all coordinates and substitute into the plane equation.",
+   "setup": [
+    "\\mathbf r=(1,2,0)+t(2,1,2)",
+    "3+5t=18\\Rightarrow t=3"
+   ],
+   "calc": "The parameter counts direction vectors. Calculate the length of the resulting displacement before adding the extra metre.",
+   "math": [
+    "P=(7,5,6)",
+    "\\lVert(6,3,6)\\rVert=\\sqrt{81}=9",
+    "9+1=10"
+   ],
+   "conclusion": "The endpoint checks because $7+5+6=18$. The team is short by 0.5 m.",
+   "missteps": [
+    "Nine metres reaches the roof exactly but allows no slack.",
+    "The parameter 3 is not a distance. Each direction vector is three metres long."
+   ]
+  }
+ },
+ "T18": {
+  "question": "A sensor has output $V(t)=10e^{-0.2t}$ volts after $t$ seconds. Its controller uses a quadratic Maclaurin approximation. At two seconds the error must be below 0.10 V. Use $e^{-0.4}\\approx0.67032$.",
+  "tasks": [
+   "Find the first two derivatives at zero and build the polynomial through $t^2$.",
+   "Compare the estimate at two seconds with the model. Does the approximation meet the tolerance?"
+  ],
+  "answer": "6.80 V, yes",
+  "distractors": [
+   "6.00 V, no",
+   "7.60 V, no"
+  ],
+  "why": "The quadratic estimate differs from the model by about 0.097 V, within the 0.10 V tolerance.",
+  "solution": {
+   "read": "Expanding about zero requires the initial value, slope and second derivative. The tolerance concerns absolute error in volts.",
+   "method": "Each differentiation multiplies the exponential by $-0.2$. The quadratic coefficient is half the second derivative at zero.",
+   "setup": [
+    "V'(t)=-2e^{-0.2t}",
+    "V''(t)=0.4e^{-0.2t}",
+    "V(0)=10,\\ V'(0)=-2,\\ V''(0)=0.4",
+    "P_2(t)=10-2t+0.2t^2"
+   ],
+   "calc": "Evaluate the polynomial and the exponential at the same time. Compare their absolute difference with 0.10.",
+   "math": [
+    "P_2(2)=10-4+0.8=6.8",
+    "V(2)\\approx6.7032",
+    "\\lvert6.8-6.7032\\rvert=0.0968"
+   ],
+   "conclusion": "The approximation passes at two seconds by a margin of about 0.0032 V. This check alone says nothing about later times.",
+   "missteps": [
+    "This is the linear approximation. Include the quadratic correction before judging it.",
+    "The coefficient of $t^2$ is $V''(0)/2!$. Missing the divisor doubles the correction."
+   ]
+  }
+ },
+ "T19": {
+  "question": "A pump delivers water at $12te^{-t}$ litres per minute for the first two minutes, with $t$ measured in minutes. A container already holds 1 L and can hold 8 L. Use $e^{-2}\\approx0.13534$.",
+  "tasks": [
+   "Use integration by parts to find the volume added during the two minutes.",
+   "Include the initial water. How much water would exceed capacity, to the nearest 0.01 L?"
+  ],
+  "answer": "0.13 L",
+  "distractors": [
+   "0.00 L",
+   "1.13 L"
+  ],
+  "why": "The pump adds about 7.13 L. Only 7 L of space was available.",
+  "solution": {
+   "read": "A rate in litres per minute must be integrated over time to obtain litres. The spare capacity is only 7 L.",
+   "method": "Differentiate $t$ to simplify it. Integrate the exponential, remembering its negative sign.",
+   "setup": [
+    "u=t,\\quad dv=e^{-t}dt",
+    "du=dt,\\quad v=-e^{-t}",
+    "\\int te^{-t}dt=-te^{-t}+\\int e^{-t}dt",
+    "=-(t+1)e^{-t}+C"
+   ],
+   "calc": "Subtract the lower limit from the upper limit. Use the supplied rounded exponential, then add the litre already present before comparing with 8.",
+   "math": [
+    "V=12[ -(t+1)e^{-t}]_0^2",
+    "V=12(1-3e^{-2})\\approx7.12776",
+    "1+V-8\\approx0.12776"
+   ],
+   "conclusion": "About 0.13 L would spill. Use a larger container or stop the pump earlier.",
+   "missteps": [
+    "The pump adds less than 8 L, but the container already holds 1 L.",
+    "Subtract the full capacity from the final volume, or subtract 7 L from the new water alone."
+   ]
+  }
+ },
+ "T20": {
+  "question": "A ferry travels at 5 m/s relative to the water. A uniform current flows east at 3 m/s. The landing is 120 m directly north of the start. The operator must arrive within 32 seconds.",
+  "tasks": [
+   "Draw the velocity triangle. Find the heading relative to the water needed to land directly opposite.",
+   "Calculate the crossing time and assess the deadline. Round the angle to one decimal place."
+  ],
+  "answer": "36.9° west of north, 30 s",
+  "distractors": [
+   "36.9° east of north, 30 s",
+   "Due north, 24 s"
+  ],
+  "why": "The ferry cancels the current with a westward component of 3 m/s, leaving 4 m/s for the crossing.",
+  "solution": {
+   "read": "The ground velocity must have zero eastward component. The ferry needs 3 m/s west relative to the water.",
+   "method": "The speed through the water is the hypotenuse. Measure the angle from north towards the west.",
+   "setup": [
+    "5\\sin\\theta=3",
+    "\\theta=\\sin^{-1}(3/5)\\approx36.87^\\circ"
+   ],
+   "calc": "Only the northward component carries the ferry across. Divide the width by that component.",
+   "math": [
+    "v_N=\\sqrt{5^2-3^2}=4\\text{ m/s}",
+    "t=120/4=30\\text{ s}"
+   ],
+   "conclusion": "Steer about 36.9° west of north. The crossing takes 30 s, leaving two seconds to spare.",
+   "missteps": [
+    "An eastward heading adds to the current instead of cancelling its effect.",
+    "The ferry would cross in 24 s but drift 72 m east of the intended landing."
+   ]
+  }
+ },
+ "T21": {
+  "question": "A tank receives water at $q(t)=2+t^2$ litres per minute from minute 0 to minute 4. A meter estimates the total by applying the trapezium rule at times 0, 2 and 4. An error of at most 5% is acceptable.",
+  "tasks": [
+   "Calculate the meter estimate and use integration to find the exact total.",
+   "Find the absolute percentage error relative to the exact value. Is the meter acceptable?"
+  ],
+  "answer": "9.09%, no",
+  "distractors": [
+   "8.33%, no",
+   "4.55%, yes"
+  ],
+  "why": "The estimate is 32 L. Its error exceeds the allowed 5% of the exact volume.",
+  "solution": {
+   "read": "There are two strips of width two minutes. The rates at their endpoints are 2, 6 and 18 L/min.",
+   "method": "The middle rate belongs to both strips, so count it twice. Calculate the exact volume independently.",
+   "setup": [
+    "V_T=\\tfrac22(2+2(6)+18)=32",
+    "V=[2t+t^3/3]_0^4=88/3"
+   ],
+   "calc": "Use the exact volume in the denominator. The chords lie above this upward-curving graph.",
+   "math": [
+    "V_T-V=8/3",
+    "\\text{Error}=\\frac{8/3}{88/3}\\times100\\%",
+    "\\approx9.09\\%"
+   ],
+   "conclusion": "Reject the two-strip estimate. Four strips give 30 L, an error of about 2.27%, which meets the requirement.",
+   "missteps": [
+    "8.33% comes from dividing by the estimate. The reference value is the exact integral.",
+    "Halving the percentage has no basis here. Count the shared rate twice and compare the full totals."
+   ]
+  }
+ },
+ "T22": {
+  "question": "A school checks 64 independent, randomly sampled flour bags. The sample mean is 997 g. The population standard deviation is known to be 16 g and bag masses are normally distributed. The supplier claims a mean of 1,000 g.",
+  "tasks": [
+   "Using $z=1.96$, calculate the standard error and a two-sided 95% confidence interval for the mean.",
+   "Does the interval contradict the claim? State what it tells you about individual bags."
+  ],
+  "answer": "993.08 to 1000.92 g, consistent",
+  "distractors": [
+   "993.08 to 1000.92 g, disproved",
+   "965.64 to 1028.36 g, consistent"
+  ],
+  "why": "The claimed 1,000 g mean falls within the 95% confidence interval.",
+  "solution": {
+   "read": "The claim concerns the population mean. The 16 g spread describes individual bags, not the means of samples of 64.",
+   "method": "Divide by the square root of the sample size before multiplying by the critical value.",
+   "setup": [
+    "SE=\\frac{16}{\\sqrt{64}}=2\\text{ g}",
+    "m=1.96(2)=3.92\\text{ g}"
+   ],
+   "calc": "Add and subtract the margin from the observed mean, then locate the claimed value.",
+   "math": [
+    "997-3.92=993.08",
+    "997+3.92=1000.92",
+    "993.08<1000<1000.92"
+   ],
+   "conclusion": "The claim is consistent with this interval. That does not prove the exact mean or guarantee the mass of any one bag.",
+   "missteps": [
+    "The sample mean is below 1,000 g but the claimed value lies inside the interval.",
+    "The 16 g standard deviation must be divided by eight. You used the spread of single bags."
+   ]
+  }
+ },
+ "T23": {
+  "question": "An engineer’s calibration model requires the positive solution of $x^3+x-5=0$. Start at $x_0=2$ and stop when successive estimates differ by less than 0.001.",
+  "tasks": [
+   "Show that a root lies between 1 and 2 and explain why it is unique. Apply Newton’s method without rounding intermediate values.",
+   "Which is the first estimate that meets the stopping rule? Give it to three decimal places."
+  ],
+  "answer": "$x_4=1.516$",
+  "distractors": [
+   "$x_3=1.516$",
+   "$x_2=1.521$"
+  ],
+  "why": "The third and fourth estimates round alike. Only the fourth meets the stopping rule.",
+  "solution": {
+   "read": "The polynomial is continuous. Its values at 1 and 2 have opposite signs. A strictly positive derivative rules out a second crossing.",
+   "method": "Subtract the function value divided by its derivative from the latest estimate.",
+   "setup": [
+    "f(1)=-3,\\ f(2)=5",
+    "f'(x)=3x^2+1>0",
+    "x_{n+1}=x_n-\\frac{x_n^3+x_n-5}{3x_n^2+1}"
+   ],
+   "calc": "Use the full calculator values when comparing changes. The displayed figures are rounded.",
+   "math": [
+    "x_1=2-\\frac{5}{13}=\\frac{21}{13}",
+    "x_1\\approx1.615385,\\ x_2\\approx1.521293",
+    "x_3\\approx1.515996,\\ x_4\\approx1.515980"
+   ],
+   "conclusion": "The third change is about 0.00530. The fourth is about 0.0000162, below 0.001 for the first time. Report $x_4=1.516$.",
+   "missteps": [
+    "The third estimate rounds to the same answer, but its change from the second is still larger than 0.001.",
+    "The change from the first estimate to the second is about 0.0941, well above the tolerance."
+   ]
+  }
+ },
+ "T24": {
+  "question": "A parabolic arch is symmetric about the vertical axis. Its crown is 5 m above the road at $x=0$ and it meets the road at $x=\\pm5$ m. A 4 m wide lorry with a flat roof 4.1 m high approaches along the centre line.",
+  "tasks": [
+   "Find the equation of the parabola. Identify where the clearance above the roof is smallest.",
+   "The required clearance is 0.2 m. What clearance is available and should the driver proceed?"
+  ],
+  "answer": "0.1 m, no",
+  "distractors": [
+   "0.9 m, yes",
+   "0.2 m, yes"
+  ],
+  "why": "The arch is 4.2 m high at each roof corner. The gap there is half the required clearance.",
+  "solution": {
+   "read": "A flat roof spans from $x=-2$ to $x=2$. The arch is lower at both outer edges than at the centre.",
+   "method": "Use symmetry and the crown to write $y=5+ax^2$. Substitute a point on the road.",
+   "setup": [
+    "0=5+25a\\Rightarrow a=-1/5",
+    "y=5-x^2/5"
+   ],
+   "calc": "The highest part of the lorry reaches the same height across its roof. Test the arch at an outer edge.",
+   "math": [
+    "y(2)=5-4/5=4.2",
+    "4.2-4.1=0.1\\text{ m}"
+   ],
+   "conclusion": "The lorry physically fits in this model, but the clearance is 0.1 m short of the requirement. Do not proceed.",
+   "missteps": [
+    "0.9 m is the clearance at the centre. The edges have less room.",
+    "The required gap is 0.2 m. Subtract the actual roof height from the arch height at an edge."
+   ]
+  }
+ },
+ "T25": {
+  "question": "A graphics program represents a point by $z=1+i$. Each command multiplies its complex coordinate by $1+i$. The designer runs three commands and expects the point to end on the negative real axis, four units from the origin.",
+  "tasks": [
+   "Express the multiplier in polar form. Use De Moivre’s theorem to calculate the final coordinate.",
+   "Sketch the final point on an Argand diagram and assess the designer’s prediction."
+  ],
+  "answer": "$-4$, correct",
+  "distractors": [
+   "$-2+2i$, incorrect",
+   "$4$, incorrect"
+  ],
+  "why": "Four factors of $1+i$ give a modulus of 4 and an angle of 180°.",
+  "solution": {
+   "read": "The starting point already contributes one factor of $1+i$. Three commands bring the total number of factors to four.",
+   "method": "The modulus is the distance from the origin. Equal positive components give an argument of 45°.",
+   "setup": [
+    "1+i=\\sqrt2(\\cos45^\\circ+i\\sin45^\\circ)",
+    "z_f=(1+i)^4"
+   ],
+   "calc": "Raise the modulus to the fourth power and multiply the angle by four.",
+   "math": [
+    "(\\sqrt2)^4=4,\\quad4(45^\\circ)=180^\\circ",
+    "z_f=4(\\cos180^\\circ+i\\sin180^\\circ)=-4"
+   ],
+   "conclusion": "The point is $(-4,0)$, exactly as predicted. Its distance is 4 and its imaginary part is zero.",
+   "missteps": [
+    "You calculated the cube of the multiplier and left out the starting point.",
+    "The modulus is 4. The angle of 180° places the point to the left of the origin."
+   ]
+  }
+ },
+ "T26": {
+  "question": "A drink cools from 90°C in a room at 20°C. It follows $dT/dt=-k(T-20)$ for constant $k>0$ and time in minutes. After 10 minutes the drink is at 55°C. Service begins when it is at most 30°C.",
+  "tasks": [
+   "Separate variables, use the initial temperature and determine $k$ from the second reading.",
+   "Solve the inequality for service. At which whole minute can service first begin?"
+  ],
+  "answer": "Minute 29",
+  "distractors": [
+   "Minute 28",
+   "Minute 20"
+  ],
+  "why": "At the end of minute 28 the drink is still just above 30°C.",
+  "solution": {
+   "read": "The excess over room temperature falls from 70°C to 35°C in ten minutes. It is the excess that halves.",
+   "method": "Divide by the excess and integrate. Use $T(0)=90$ to determine the constant.",
+   "setup": [
+    "\\frac{dT}{T-20}=-k\\,dt",
+    "\\ln(T-20)=-kt+C",
+    "T=20+70e^{-kt}",
+    "35=70e^{-10k}\\Rightarrow k=\\ln(2)/10"
+   ],
+   "calc": "At service, the excess must be at most 10°C. Invert the positive exponential to get an increasing power of two.",
+   "math": [
+    "70(1/2)^{t/10}\\le10",
+    "2^{t/10}\\ge7",
+    "t\\ge10\\ln(7)/\\ln(2)\\approx28.07"
+   ],
+   "conclusion": "Start at minute 29. The model gives about 30.05°C at minute 28 and 29.38°C at minute 29.",
+   "missteps": [
+    "Rounding down would allow service just above the limit. Check the temperature at minute 28.",
+    "After two halvings the excess is 17.5°C. Add the room temperature to get 37.5°C."
+   ]
+  }
+ },
+ "T27": {
+  "question": "A school records daily book donations. Add each non-negative count to a running total and count days with at least 10 books. A reading of $-1$ ends input. The sequence is $12, 10, 0, 8, -1, 15$. A draft algorithm uses $x>10$ and reads a new value only on a successful test.",
+  "tasks": [
+   "Draw a corrected flow chart. Include initial values, a stop decision, a threshold decision and a return path for every processed value.",
+   "Trace the input. Which total and qualifying day count should be printed?"
+  ],
+  "answer": "30 books, 2 days",
+  "distractors": [
+   "30 books, 1 day",
+   "45 books, 3 days"
+  ],
+  "why": "Count the day with exactly 10 books and stop before reading the final 15.",
+  "solution": {
+   "read": "The stop code must be checked before processing. The value 10 qualifies and zero is a real reading.",
+   "method": "Set both counters to zero. Read a value. If it is −1 print both counters and stop. Otherwise add it to the total.",
+   "setup": [
+    "S=0,\\quad C=0",
+    "S\\gets S+x"
+   ],
+   "calc": "Increment the day counter when the value is at least 10. Both branches must return to the input box so a small value cannot trap the loop.",
+   "math": [
+    "x\\ge10\\Rightarrow C\\gets C+1",
+    "(S,C):(12,1)\\to(22,2)",
+    "\\to(22,2)\\to(30,2)"
+   ],
+   "conclusion": "Print 30 books and two qualifying days. The stop code prevents processing the later 15.",
+   "missteps": [
+    "A strict greater-than test misses the day with exactly 10 books.",
+    "The reading 15 comes after the stop code. A correct trace ends before that reading."
+   ]
+  }
+ }
+}

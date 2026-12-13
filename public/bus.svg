@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 355" fill="none">
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#7762ed" opacity=".16"/></pattern>
+<linearGradient id="hill" x2="0" y2="1"><stop stop-color="#9584ff"/><stop offset="1" stop-color="#6950db"/></linearGradient>
+<g id="tree"><path d="M-22 0 0-90 22 0Z" fill="#403395"/><path d="M0-88 22 0H0Z" fill="#291f72"/><path d="M0-5V18" stroke="#281d60" stroke-width="6"/></g>
+<g id="wheel"><circle r="28" fill="#231949"/><circle r="19" fill="#655a90"/><circle r="13" fill="#f7f2ec"/><circle r="6" fill="#817ba1"/></g>
+<g id="window"><rect width="36" height="44" rx="5" fill="#241c4f"/><path d="M4 6Q4 4 6 4H32V27H4Z" fill="#7869b0"/><path d="M6 24 21 4H30L13 26Z" fill="#9287c6"/></g>
+</defs>
+<rect width="480" height="355" fill="url(#grid)"/>
+<circle cx="331" cy="127" r="82" fill="#ffda72"/>
+<path d="M115 102q0-13 17-13 1-23 26-23t26 23q19 0 19 13M365 74q0-12 18-12 1-18 21-18 18 0 22 18 13 0 13 12" fill="#fff" opacity=".86"/>
+<path d="M0 258Q145 109 244 179T480 124V355H0Z" fill="#b7a9fa"/>
+<path d="M0 280Q131 231 285 160T480 177V355H0Z" fill="url(#hill)"/>
+<use href="#tree" transform="translate(413 204) scale(1.24)"/><use href="#tree" transform="translate(455 218) scale(.83)"/><use href="#tree" transform="translate(54 242) scale(.78)"/>
+<path d="M0 295Q264 185 480 209V355H0Z" fill="#4635a0"/>
+<path d="M0 316 480 249V355H0Z" fill="#302765"/>
+<path d="M0 342 480 271" stroke="#ded9ff" stroke-width="5" stroke-dasharray="38 28"/>
+<g transform="translate(66 169) rotate(-8 158 100)">
+<ellipse cx="169" cy="129" rx="152" ry="10" fill="#201841"/>
+<path d="M19 112V18Q19 2 39 2H257Q267 2 273 14L291 64 323 76Q330 78 330 93V110Z" fill="#ffb22b" stroke="#302052" stroke-width="4"/>
+<path d="M24 14Q24 5 41 5H256L264 14ZM22 64H290L324 79H22Z" fill="#ffdb5d"/>
+<path d="M21 85H329V93H21ZM17 104H331V115H17Z" fill="#302052"/>
+<use href="#window" x="28" y="18"/><use href="#window" x="70" y="18"/><use href="#window" x="112" y="18"/><use href="#window" x="154" y="18"/>
+<path d="M240 18H267L282 61H240Z" fill="#2a214d"/><path d="M246 23H265L274 49H246Z" fill="#897ac6"/>
+<rect x="196" y="17" width="39" height="88" rx="4" fill="#2a214d"/><path d="M201 22H213V94H201ZM218 22H230V94H218Z" fill="#6657a5"/>
+<rect x="316" y="82" width="12" height="12" rx="4" fill="#fffbd9"/>
+<rect x="15" y="66" width="9" height="17" rx="3" fill="#ec6140"/>
+<text x="108" y="79" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="900" letter-spacing="2" fill="#261b4b">SCHOOL BUS</text>
+<use href="#wheel" x="77" y="110"/><use href="#wheel" x="277" y="110"/>
+</g>
+<path d="M202 47q7-6 17 1 7-11 18-9M255 80q5-6 11 0 4-7 11-7" stroke="#443686" stroke-width="3" stroke-linecap="round"/>
+</svg>

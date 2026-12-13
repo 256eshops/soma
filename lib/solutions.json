@@ -1,0 +1,909 @@
+{
+  "01a": {
+    "read": "The club starts with eight people. Each doubling acts on the new group size.",
+    "method": "Multiply by two once for each term. The exponent counts how many times you double.",
+    "setup": [
+      "N=8\\times 2^3"
+    ],
+    "calc": "Track each term to check the power.",
+    "math": [
+      "8\\to16\\to32\\to64"
+    ],
+    "conclusion": "After the third doubling there are 64 members.",
+    "missteps": [
+      "Multiplying eight by three counts three equal groups. Each new group here is twice the previous size.",
+      "32 is the size after two doublings. Double it once more."
+    ]
+  },
+  "01b": {
+    "read": "The area is known. We need the length of one side of a square.",
+    "method": "Both sides are the same length, so undo the square with a positive square root.",
+    "setup": [
+      "s^2=72\\quad\\Rightarrow\\quad s=\\sqrt{72}"
+    ],
+    "calc": "Look for a perfect square inside 72. Take its square root and leave the other factor under the radical.",
+    "math": [
+      "\\sqrt{36\\times2}=6\\sqrt2"
+    ],
+    "conclusion": "Squaring the length gives 72 square metres, the area we started with.",
+    "missteps": [
+      "Halving an area does not reverse squaring. Which number multiplied by itself produces 72?",
+      "Square your choice to check it. Eight squared times two gives 128, too large."
+    ]
+  },
+  "02a": {
+    "read": "The taxi charges once before any distance is travelled. Let $d$ be the number of kilometres.",
+    "method": "Add the fare for the distance to the fixed charge. The total cannot exceed the budget.",
+    "setup": [
+      "4{,}000+2{,}000d\\le18{,}000"
+    ],
+    "calc": "Subtract the fixed charge on both sides. Then divide by the cost per kilometre.",
+    "math": [
+      "2000d\\le14000",
+      "d\\le\\frac{14000}{2000}=7"
+    ],
+    "conclusion": "Seven kilometres uses the whole budget. An eighth kilometre would cost an extra UGX 2,000.",
+    "missteps": [
+      "Nine kilometres uses all the money on distance alone. Set aside the starting fare first.",
+      "The starting fee comes out of the budget. Adding it would give you more money than you have."
+    ]
+  },
+  "02b": {
+    "read": "The width is the shorter side. Call it $x$ metres. The length is three metres longer.",
+    "method": "Area is width times length. Move 40 to the left before factoring.",
+    "setup": [
+      "x(x+3)=40",
+      "x^2+3x-40=0"
+    ],
+    "calc": "We need two numbers with product −40 and sum 3. Those numbers are 8 and −5.",
+    "math": [
+      "(x+8)(x-5)=0",
+      "x=-8\\quad\\text{or}\\quad x=5"
+    ],
+    "conclusion": "A physical width must be positive. The garden is 5 m wide and 8 m long.",
+    "missteps": [
+      "Eight is the longer side. Which side did the question ask you to give?",
+      "A width of four gives a length of seven and an area of only 28 square metres."
+    ]
+  },
+  "03a": {
+    "read": "Read each point as a horizontal position followed by a vertical position.",
+    "method": "Gradient measures the vertical change for each unit travelled horizontally.",
+    "setup": [
+      "m=\\frac{y_2-y_1}{x_2-x_1}"
+    ],
+    "calc": "From A to B, move four units right and eight up. Keep the subtraction in the same order.",
+    "math": [
+      "m=\\frac{10-2}{5-1}=\\frac84=2"
+    ],
+    "conclusion": "For every one unit to the right the path rises two units.",
+    "missteps": [
+      "You have the ratio upside down. Put the upward change above the horizontal one.",
+      "Eight is the whole rise. Share it across the four horizontal units."
+    ]
+  },
+  "03b": {
+    "read": "The new fence must have the same slope as the first and pass through the given point.",
+    "method": "In slope-intercept form the multiplier of $x$ is the slope. Keep it equal to 3.",
+    "setup": [
+      "y=mx+c\\quad\\Rightarrow\\quad y=3x+c"
+    ],
+    "calc": "Use the point where the horizontal coordinate is zero to find the intercept.",
+    "math": [
+      "5=3(0)+c\\quad\\Rightarrow\\quad c=5",
+      "y=3x+5"
+    ],
+    "conclusion": "The line rises three units for each unit across and crosses the vertical axis at 5.",
+    "missteps": [
+      "The 5 is the height where the fence crosses the vertical axis. The gradient must stay 3.",
+      "The negative reciprocal gives a perpendicular fence. Parallel fences share a slope."
+    ]
+  },
+  "04a": {
+    "read": "The denominator contains two different linear factors. We need a fraction for each one.",
+    "method": "Introduce two unknown numerators and clear the common denominator.",
+    "setup": [
+      "\\frac1{x(x+2)}=\\frac Ax+\\frac B{x+2}",
+      "1=A(x+2)+Bx"
+    ],
+    "calc": "In the cleared identity, set $x=0$ to isolate A, then $x=-2$ to isolate B. Substitute both values into the two fractions.",
+    "math": [
+      "A=\\frac12,\\quad B=-\\frac12",
+      "\\frac{1}{2x}-\\frac{1}{2(x+2)}"
+    ],
+    "conclusion": "The two halves combine to give a numerator of 1. The original expression excludes 0 and −2.",
+    "missteps": [
+      "Combining those two fractions gives a numerator of 2. Halve both terms.",
+      "Adding two positive unit fractions gives a numerator containing x. The x terms must cancel."
+    ]
+  },
+  "04b": {
+    "read": "The same factor occurs twice. Both powers can contribute to the numerator.",
+    "method": "Include one fraction for the first power and another for the second.",
+    "setup": [
+      "\\frac A{x-1}+\\frac B{(x-1)^2}"
+    ],
+    "calc": "Bring both terms over the squared denominator to see why both are useful.",
+    "math": [
+      "\\frac{A(x-1)+B}{(x-1)^2}"
+    ],
+    "conclusion": "The two constants let us match both a linear term and a constant. The original denominator excludes 1.",
+    "missteps": [
+      "A single term can produce only a multiple of the first power after you clear the denominator.",
+      "There is no separate x factor. Use the first and second powers of the repeated factor."
+    ]
+  },
+  "05a": {
+    "read": "The ladder is the sloping side. The wall height is opposite the angle at the foot of the ladder.",
+    "method": "Sine links the opposite side to the hypotenuse. Call the height $h$.",
+    "setup": [
+      "\\sin30^\\circ=\\frac h{10}"
+    ],
+    "calc": "Multiply both sides by ten. The sine of 30 degrees is one half.",
+    "math": [
+      "h=10\\times\\frac12=5"
+    ],
+    "conclusion": "The ladder reaches 5 m up the wall. Its vertical reach is shorter than its length.",
+    "missteps": [
+      "That is the horizontal distance from the wall. Height lies across from the angle, so use sine.",
+      "Ten metres is the sloping length. The ladder would have to stand straight up to reach that height."
+    ]
+  },
+  "05b": {
+    "read": "Stand at the tip of the shadow. The shadow is the adjacent side and the pole is opposite the angle.",
+    "method": "Tangent compares the vertical height with the horizontal shadow.",
+    "setup": [
+      "\\tan45^\\circ=\\frac h6"
+    ],
+    "calc": "Multiply both sides by six. At 45 degrees the opposite and adjacent sides are equal.",
+    "math": [
+      "h=6\\tan45^\\circ=6"
+    ],
+    "conclusion": "The pole and its shadow are each 6 m long.",
+    "missteps": [
+      "Half the shadow would give a slope of one half. At 45 degrees the slope is one.",
+      "That is the diagonal distance from the tip of the shadow to the top of the pole."
+    ]
+  },
+  "06a": {
+    "read": "A smaller spread means that the delays stay closer together. Compare the earliest and latest delays.",
+    "method": "Subtract each minimum from its own maximum.",
+    "setup": [
+      "R=\\text{maximum}-\\text{minimum}"
+    ],
+    "calc": "Compare both ranges in minutes.",
+    "math": [
+      "R_1=4-2=2",
+      "R_2=6-0=6"
+    ],
+    "conclusion": "The first bus is more consistent across these three days. Both average three minutes late.",
+    "missteps": [
+      "One arrival exactly on time looks attractive. Check how far that bus swings from its earliest to its latest arrival.",
+      "The means are equal. The range uses the endpoints, which differ."
+    ]
+  },
+  "06b": {
+    "read": "The correction changes only the highest sale. Ask which measure depends on position rather than the size of that sale.",
+    "method": "Order the five values. With an odd count, the middle position is halfway through the list.",
+    "setup": [
+      "\\frac{5+1}{2}=3"
+    ],
+    "calc": "Read the third value in both lists.",
+    "math": [
+      "5,\\ 7,\\ \\boxed{8},\\ 9,\\ 11",
+      "5,\\ 7,\\ \\boxed{8},\\ 9,\\ 41"
+    ],
+    "conclusion": "The median stays at 8 bags because nothing crossed the middle position.",
+    "missteps": [
+      "The total rises by 30 bags. Dividing that increase among five sales changes the mean by six.",
+      "The largest value changed while the smallest stayed fixed. The range rose from 6 to 36."
+    ]
+  },
+  "07a": {
+    "read": "Imagine price along the horizontal axis and quantity bought up the vertical axis.",
+    "method": "Read the direction of the pattern as you move from left to right.",
+    "setup": [
+      "\\text{price}\\ \\uparrow\\quad\\text{sales}\\ \\downarrow"
+    ],
+    "calc": "The two variables tend to move in opposite directions. The cloud slopes down.",
+    "math": [
+      "r<0"
+    ],
+    "conclusion": "This suggests a negative association. The observations alone cannot explain what caused it.",
+    "missteps": [
+      "Positive correlation would mean sales generally rose as the price rose.",
+      "A general downward pattern is a relationship even when the dots do not form a perfect line."
+    ]
+  },
+  "07b": {
+    "read": "The correlation coefficient describes the direction and strength of a linear pattern.",
+    "method": "Locate it on the scale from −1 to 1. A positive sign means the trend rises.",
+    "setup": [
+      "-1\\le r\\le1,\\qquad r=0.92"
+    ],
+    "calc": "Compare its distance from a perfect positive association with its distance from zero.",
+    "math": [
+      "1-0.92=0.08"
+    ],
+    "conclusion": "The data show a strong positive linear association. Individual marks can still vary.",
+    "missteps": [
+      "A strong trend allows exceptions. It cannot guarantee a higher mark for each student.",
+      "A correlation coefficient does not count passes. We were given no pass threshold."
+    ]
+  },
+  "08a": {
+    "read": "The box is pushed forward while friction acts backwards. Use forward as positive.",
+    "method": "Subtract the force of friction to find the force that actually changes the motion.",
+    "setup": [
+      "F_{\\rm net}=50-20=30\\ \\mathrm N"
+    ],
+    "calc": "Newton’s second law says that net force equals mass times acceleration. Divide by the mass.",
+    "math": [
+      "a=\\frac{F_{\\rm net}}m=\\frac{30}{10}=3"
+    ],
+    "conclusion": "The box accelerates forwards at $3\\,\\mathrm{m/s^2}$.",
+    "missteps": [
+      "Five would be the acceleration without friction. Find the remaining force first.",
+      "Adding the forces makes friction help the push. Draw the arrows in opposite directions."
+    ]
+  },
+  "08b": {
+    "read": "Constant velocity means the speed and direction stay the same.",
+    "method": "Acceleration is the change of velocity per second. With no change the resultant force is zero.",
+    "setup": [
+      "a=0\\quad\\Rightarrow\\quad F_{\\rm net}=0"
+    ],
+    "calc": "Take the pull as positive and write the friction magnitude as $f$.",
+    "math": [
+      "24-f=0\\quad\\Rightarrow\\quad f=24"
+    ],
+    "conclusion": "Friction has magnitude 24 N and acts against the pull.",
+    "missteps": [
+      "The net force is zero. Each separate force can still be non-zero.",
+      "The two forces must cancel. A friction force of 48 N would make the crate slow down."
+    ]
+  },
+  "09a": {
+    "read": "Both draws must be green. The first counter stays outside the bag.",
+    "method": "There are three favourable counters out of five. After one green leaves, two greens remain among four counters.",
+    "setup": [
+      "P(G_1)=\\frac35,\\quad P(G_2\\mid G_1)=\\frac24"
+    ],
+    "calc": "Multiply the chance of the first green by the chance of another green after it.",
+    "math": [
+      "P(GG)=\\frac35\\times\\frac24=\\frac3{10}"
+    ],
+    "conclusion": "The probability of two greens is 30%.",
+    "missteps": [
+      "The second probability changes because the first counter is not put back.",
+      "Three fifths answers only the first draw. The second must also be green."
+    ]
+  },
+  "09b": {
+    "read": "At least one head includes one head or two. Only two tails fail the condition.",
+    "method": "Independent tosses each have a one-half chance of tails.",
+    "setup": [
+      "P(TT)=\\frac12\\times\\frac12=\\frac14"
+    ],
+    "calc": "Subtract this one unwanted outcome from the total probability.",
+    "math": [
+      "P(\\text{at least one H})=1-\\frac14=\\frac34"
+    ],
+    "conclusion": "Three of the four equally likely outcomes qualify, including two heads.",
+    "missteps": [
+      "A half counts exactly one head. Remember that two heads also qualifies.",
+      "One quarter is the probability of no heads, the event we want to exclude."
+    ]
+  },
+  "10a": {
+    "read": "The formula gives position. Speed tells us how fast that position changes at one instant.",
+    "method": "Differentiate each term with respect to time to obtain velocity.",
+    "setup": [
+      "s=t^2+3t",
+      "v=\\frac{ds}{dt}=2t+3"
+    ],
+    "calc": "Put four into the velocity formula. Take the magnitude for speed.",
+    "math": [
+      "v(4)=2(4)+3=11"
+    ],
+    "conclusion": "The cyclist is moving at 11 metres per second at that instant.",
+    "missteps": [
+      "Substitution in the position formula gives 28 metres. Its units are a clue that another step remains.",
+      "Dividing 28 metres by 4 gives the average speed. We need the speed at that instant."
+    ]
+  },
+  "10b": {
+    "read": "The area first increases and then falls. At the top of the curve, a very small change in x has zero first-order effect.",
+    "method": "Differentiate and set the gradient equal to zero.",
+    "setup": [
+      "A'=12-2x",
+      "12-2x=0"
+    ],
+    "calc": "Solve for x. A negative second derivative confirms that the curve bends down.",
+    "math": [
+      "2x=12\\quad\\Rightarrow\\quad x=6",
+      "A^{\\prime\\prime}=-2<0"
+    ],
+    "conclusion": "The area is greatest at 6, where it equals 36 square units.",
+    "missteps": [
+      "At 12 the two terms in the area formula cancel, leaving zero area.",
+      "At 3 the gradient is still positive. Increasing the width further increases the area."
+    ]
+  },
+  "11a": {
+    "read": "The tap starts at zero. After one minute it pours at 2 litres per minute. After three minutes it reaches 6 litres per minute. That last rate describes just one instant.",
+    "method": "A one-minute strip is one minute wide. Its average height tells you the litres entering per minute. Make the strips thinner and add their areas to get the total volume. The integral sign means to add these tiny amounts.",
+    "setup": [
+      "V=\\int_0^3 2t\\,dt"
+    ],
+    "calc": "Raise the power of $t$ from 1 to 2 and divide by 2. The 2 in front cancels. Evaluate at the end and subtract the starting value.",
+    "math": [
+      "\\int 2t\\,dt=2\\cdot\\frac{t^2}{2}+C",
+      "V=\\left[t^2\\right]_0^3",
+      "V=3^2-0^2=9"
+    ],
+    "conclusion": "Nine litres enter in three minutes. The rate rises evenly, so the average rate is three litres per minute. Three minutes at that average gives nine litres.",
+    "missteps": [
+      "Six is the flow rate at the end, in litres per minute. The question asks for the water collected over all three minutes.",
+      "18 litres would be right if the tap poured at 6 litres per minute from the very start. It starts at zero. The graph shows why only half that amount enters."
+    ],
+    "extra": [
+      [
+        "What do the symbols mean?",
+        "$\\int$ means add up. The 0 and 3 are the start and finish times. $2t$ is the flow rate. $dt$ represents a tiny interval of time. Multiplying the rate by time leaves litres."
+      ],
+      [
+        "Why does the power increase?",
+        "Integration reverses differentiation. We need a function whose derivative is $2t$. Differentiate $t^2$ and you get $2t$, so $t^2$ works."
+      ],
+      [
+        "Why subtract the starting value?",
+        "The reading at the finish includes everything measured from the beginning. Subtracting the starting reading gives only the amount added during our interval. The same constant $C$ cancels from both readings."
+      ]
+    ]
+  },
+  "11b": {
+    "read": "At the start the line is already one unit above the horizontal axis. We want all the area between the line and the axis.",
+    "method": "Add up thin strips of height $x+1$ between the two given x values.",
+    "setup": [
+      "A=\\int_0^2(x+1)\\,dx"
+    ],
+    "calc": "Integrate each term. The constant 1 contributes x. Evaluate at both ends.",
+    "math": [
+      "A=\\left[\\frac{x^2}2+x\\right]_0^2",
+      "A=\\left(\\frac{2^2}{2}+2\\right)-0=4"
+    ],
+    "conclusion": "The area is 4 square units. A rectangle of area 2 and a triangle of area 2 give the same total.",
+    "missteps": [
+      "Three is the final height of the line. Area also depends on the width and the earlier heights.",
+      "Six counts a full rectangle two units wide and three high. Some of that rectangle lies above the line."
+    ]
+  },
+  "12a": {
+    "read": "A pair of representatives has no order. Amina with David is the same pair as David with Amina.",
+    "method": "There are six choices for the first person and five for the second.",
+    "setup": [
+      "6\\times5=30"
+    ],
+    "calc": "Each pair occurs in two orders. Divide the ordered count by two.",
+    "math": [
+      "\\binom62=\\frac{6\\times5}{2}=15"
+    ],
+    "conclusion": "The class can form 15 different pairs.",
+    "missteps": [
+      "Thirty counts each pair twice. Swapping the names does not change this committee.",
+      "Choosing one person leaves five possible partners. Counting two positions alone misses some pairs."
+    ]
+  },
+  "12b": {
+    "read": "The two offices have different duties. Swapping the people changes the appointment.",
+    "method": "There are six possible chairpersons. That person cannot also serve as secretary.",
+    "setup": [
+      "6-1=5"
+    ],
+    "calc": "Multiply the number of choices for the first office by those left for the second.",
+    "math": [
+      "{}^6P_2=6\\times5=30"
+    ],
+    "conclusion": "There are 30 different ways to fill the two offices.",
+    "missteps": [
+      "Dividing by two would treat the two offices as identical. The job titles matter.",
+      "The first person is already appointed. Remove that person before choosing the secretary."
+    ]
+  },
+  "13a": {
+    "read": "The first week already contributes the starting deposit. Week six is five increases later.",
+    "method": "For a fixed increase, use the first term plus one increase for each gap.",
+    "setup": [
+      "a_n=a_1+(n-1)d"
+    ],
+    "calc": "Use six for the term number and 500 for the increase.",
+    "math": [
+      "a_6=2000+5(500)=4500"
+    ],
+    "conclusion": "The sixth deposit is UGX 4,500. We have found one deposit rather than the accumulated savings.",
+    "missteps": [
+      "Six increases would take you into week seven. Count the gaps from week one.",
+      "UGX 3,000 is the third deposit. Continue increasing by 500 to week six."
+    ]
+  },
+  "13b": {
+    "read": "The number of seats doubles each row. We need the combined capacity of four rows.",
+    "method": "Use the common ratio of two to obtain the missing fourth row.",
+    "setup": [
+      "a_4=12\\times2=24"
+    ],
+    "calc": "Include each of the four rows exactly once.",
+    "math": [
+      "S_4=3+6+12+24=45"
+    ],
+    "conclusion": "The four rows together seat 45 people.",
+    "missteps": [
+      "Twenty-four is the fourth row alone. Include everyone seated in the first three rows.",
+      "Doubling 24 gives the fifth row. Stop after row four and add the rows."
+    ]
+  },
+  "14a": {
+    "read": "A discrete variable takes separate possible values that you can list.",
+    "method": "Think about what a counter records when someone enters a shop.",
+    "setup": [
+      "X\\in\\{0,1,2,3,\\ldots\\}"
+    ],
+    "calc": "There is no count strictly between two consecutive whole numbers. A measuring instrument, however, can record a value in between.",
+    "math": [
+      "2<2.5<3"
+    ],
+    "conclusion": "The number of customers is a count. An exact waiting time or height can vary continuously.",
+    "missteps": [
+      "Time can be a fraction of a second even when a watch displays whole seconds.",
+      "A seedling can grow by a fraction of a millimetre. Rounding the reading hides that change."
+    ]
+  },
+  "14b": {
+    "read": "A one-radio day is three times as likely as a three-radio day. Give the more frequent outcome more weight.",
+    "method": "Multiply each possible number sold by its probability.",
+    "setup": [
+      "E(X)=\\sum_x xP(X=x)"
+    ],
+    "calc": "Add the two weighted contributions.",
+    "math": [
+      "E(X)=1(0.75)+3(0.25)",
+      "=0.75+0.75=1.5"
+    ],
+    "conclusion": "Over many days the average approaches 1.5 radios per day. On a particular day the shop sells one or three.",
+    "missteps": [
+      "The simple average gives both outcomes equal weight, but their probabilities differ.",
+      "List the two products separately. In this case they each contribute exactly 0.75."
+    ]
+  },
+  "15a": {
+    "read": "No failures means that all three bulbs work.",
+    "method": "Subtract the chance of failure from one to find the chance a single bulb works.",
+    "setup": [
+      "P(\\text{works})=1-0.1=0.9"
+    ],
+    "calc": "The bulbs are independent, so multiply their three success probabilities.",
+    "math": [
+      "P(\\text{all work})=0.9^3=0.729"
+    ],
+    "conclusion": "The probability that none fails is 72.9%.",
+    "missteps": [
+      "Cubing the failure probability gives the chance that all three fail.",
+      "The chance for one bulb is 0.9. The other two must also work."
+    ]
+  },
+  "15b": {
+    "read": "Uniform waiting times give intervals of equal length the same probability.",
+    "method": "Measure the length of the desired interval and the length of the full interval.",
+    "setup": [
+      "10-5=5,\\qquad20-0=20"
+    ],
+    "calc": "Divide the desired length by the full length.",
+    "math": [
+      "P(5\\le T\\le10)=\\frac5{20}=\\frac14"
+    ],
+    "conclusion": "A quarter of the possible waiting time interval lies between 5 and 10 minutes.",
+    "missteps": [
+      "Ten minutes is the upper endpoint. The interval starts at five, so it covers five minutes.",
+      "Three quarters of the full interval lies outside the requested five minutes."
+    ]
+  },
+  "16a": {
+    "read": "The reading was rounded to the nearest whole centimetre. The true length can be a little shorter.",
+    "method": "The boundary lies halfway between two consecutive whole centimetres.",
+    "setup": [
+      "\\frac{1\\ \\mathrm{cm}}2=0.5\\ \\mathrm{cm}"
+    ],
+    "calc": "Subtract half a unit from the stated measurement.",
+    "math": [
+      "25-0.5=24.5"
+    ],
+    "conclusion": "The lower bound is 24.5 cm. The corresponding upper bound is 25.5 cm.",
+    "missteps": [
+      "Subtract half a rounding unit. Subtracting one full unit reaches the previous reported measurement.",
+      "The recorded value is the centre of the rounding interval. Shorter boards can round to 25 too."
+    ]
+  },
+  "16b": {
+    "read": "Both ropes have been rounded. Each contributes its own possible error.",
+    "method": "Add half a metre to each reported length to find the individual upper bounds.",
+    "setup": [
+      "6+0.5=6.5",
+      "8+0.5=8.5"
+    ],
+    "calc": "When adding lengths, add their upper bounds.",
+    "math": [
+      "6.5+8.5=15"
+    ],
+    "conclusion": "The combined upper bound is 15 m. This is a boundary, not a measured total.",
+    "missteps": [
+      "An allowance of half a metre covers just one rope. The second one was rounded too.",
+      "Adding a full metre for each rope doubles the allowance. The rounding unit is one metre."
+    ]
+  },
+  "17a": {
+    "read": "A displacement records changes in position. Use the same order of coordinates for both points.",
+    "method": "Subtract each starting coordinate from its matching final coordinate.",
+    "setup": [
+      "\\overrightarrow{AB}=B-A"
+    ],
+    "calc": "Compare east, north and height separately.",
+    "math": [
+      "\\begin{pmatrix}4-1\\\\6-2\\\\3-3\\end{pmatrix}=\\begin{pmatrix}3\\\\4\\\\0\\end{pmatrix}"
+    ],
+    "conclusion": "The drone moves 3 m in the first direction and 4 m in the second. Its height stays unchanged.",
+    "missteps": [
+      "Those are sums of positions. A displacement measures how much each coordinate changed.",
+      "Those signs describe a return trip. Start with the final position and subtract the initial one."
+    ]
+  },
+  "17b": {
+    "read": "The 3 m and 4 m offsets form a right triangle on the ground. The 12 m offset is vertical.",
+    "method": "Use Pythagoras to find the ground distance first.",
+    "setup": [
+      "d=\\sqrt{3^2+4^2}=5"
+    ],
+    "calc": "The ground distance and the height make a second right triangle.",
+    "math": [
+      "L=\\sqrt{5^2+12^2}",
+      "L=\\sqrt{169}=13"
+    ],
+    "conclusion": "The straight cable is 13 m long, slightly more than the vertical height.",
+    "missteps": [
+      "Adding all three offsets measures a route along the three axes. The cable goes straight between the ends.",
+      "Five and twelve are perpendicular. Use the square root of the sum of their squares."
+    ]
+  },
+  "18a": {
+    "read": "The angle inside the sine changes three times as fast as time. The required rate is at the starting instant.",
+    "method": "Differentiate the sine with respect to its angle, then multiply by the rate of that angle.",
+    "setup": [
+      "u=3t,\\qquad\\frac{du}{dt}=3",
+      "\\frac{dy}{dt}=\\cos(u)\\frac{du}{dt}"
+    ],
+    "calc": "Substitute zero after differentiating. The cosine of zero is one.",
+    "math": [
+      "y'(0)=3\\cos(0)=3"
+    ],
+    "conclusion": "The signal is increasing at 3 units per unit of time initially.",
+    "missteps": [
+      "The cosine contributes 1. Multiply by the derivative of the inner angle as well.",
+      "The signal starts at zero, but its slope there is positive. Differentiate before substituting."
+    ]
+  },
+  "18b": {
+    "read": "Initial rate means the derivative at zero. The initial amount is a different quantity.",
+    "method": "Differentiating an exponential keeps the exponential and multiplies by the derivative of its exponent.",
+    "setup": [
+      "A'=40e^{0.1t}(0.1)=4e^{0.1t}"
+    ],
+    "calc": "At zero, the exponent is zero and the exponential equals one.",
+    "math": [
+      "A'(0)=4e^0=4"
+    ],
+    "conclusion": "The initial increase is 4 units per unit of time.",
+    "missteps": [
+      "Forty is the amount at the start. The question asks how fast it is increasing.",
+      "The factor 0.1 is the growth rate relative to the amount. Multiply it by the initial amount."
+    ]
+  },
+  "19a": {
+    "read": "Look inside the cosine. Its angle is a function whose derivative also appears beside it.",
+    "method": "Choose the inside expression as the new variable and differentiate it.",
+    "setup": [
+      "u=x^2,\\qquad du=2x\\,dx"
+    ],
+    "calc": "The factor outside the cosine is now included in the differential.",
+    "math": [
+      "\\int 2x\\cos(x^2)\\,dx",
+      "=\\int\\cos u\\,du=\\sin u+C"
+    ],
+    "conclusion": "Using $u=x^2$ removes the extra factor. The antiderivative is $\\sin(x^2)+C$.",
+    "missteps": [
+      "The derivative of twice x is just two. The factor x would still be left over.",
+      "Differentiating cosine of x gives negative sine of x. Look at the actual angle in the integrand."
+    ]
+  },
+  "19b": {
+    "read": "The interval is entirely positive. Think of the function whose derivative is the reciprocal of x.",
+    "method": "The derivative of the natural logarithm is the reciprocal function.",
+    "setup": [
+      "\\frac{d}{dx}\\ln x=\\frac1x"
+    ],
+    "calc": "Evaluate the logarithm at the upper limit, then subtract its value at the lower limit.",
+    "math": [
+      "\\int_1^e\\frac1x\\,dx=\\ln e-\\ln1",
+      "=1-0=1"
+    ],
+    "conclusion": "The area is 1 square unit. The curve is positive throughout the interval.",
+    "missteps": [
+      "The width of the interval alone would be the area only for a constant height of one.",
+      "The logarithm of 1 is zero, but the upper limit contributes one."
+    ]
+  },
+  "20a": {
+    "read": "Both buses travel east. Each hour the first covers more distance than the second.",
+    "method": "Use the slower bus as the moving observer. Assign positive velocities to the east.",
+    "setup": [
+      "v_{A/B}=v_A-v_B"
+    ],
+    "calc": "Subtract the distance the observer also travels in an hour.",
+    "math": [
+      "v_{A/B}=70-55=15"
+    ],
+    "conclusion": "The gap increases by 15 km in one hour, so the relative speed is 15 km/h.",
+    "missteps": [
+      "Adding the speeds fits motion in opposite directions. Both vehicles travel east.",
+      "Fifty-five is the slower bus’s ground speed. Compare the two speeds to find the change in the gap."
+    ]
+  },
+  "20b": {
+    "read": "Draw a right triangle with the launch velocity on the diagonal. The angle is measured up from the ground.",
+    "method": "The vertical side is opposite the given angle, so use sine.",
+    "setup": [
+      "\\sin\\theta=\\frac{v_y}{v}"
+    ],
+    "calc": "Multiply the full speed by the sine of the angle.",
+    "math": [
+      "v_y=20\\sin30^\\circ",
+      "=20\\times\\frac12=10\\ \\mathrm{m/s}"
+    ],
+    "conclusion": "The ball starts with an upward component of 10 m/s.",
+    "missteps": [
+      "That is the horizontal component. Use the side opposite the launch angle.",
+      "The full speed is shared between horizontal and vertical motion. Only part of it is upward."
+    ]
+  },
+  "21a": {
+    "read": "One strip has parallel sides of 4 m and 8 m. They are separated by 5 m.",
+    "method": "A trapezium has the same area as a rectangle with the average of those two widths.",
+    "setup": [
+      "\\bar w=\\frac{4+8}{2}=6\\ \\mathrm m"
+    ],
+    "calc": "Multiply the average width by the distance between readings.",
+    "math": [
+      "A\\approx5\\times6=30\\ \\mathrm{m^2}"
+    ],
+    "conclusion": "The strip covers approximately 30 square metres.",
+    "missteps": [
+      "Adding widths and multiplying by the spacing misses the division by two.",
+      "That uses only the narrower edge. Include the wider edge in the average."
+    ]
+  },
+  "21b": {
+    "read": "Three widths create two strips. The middle width belongs to both strips.",
+    "method": "Find the first area using the first two readings and the 3 m gap.",
+    "setup": [
+      "A_1=\\frac32(2+6)=12"
+    ],
+    "calc": "Repeat for the second strip, then add the areas.",
+    "math": [
+      "A_2=\\frac32(6+4)=15",
+      "A\\approx12+15=27"
+    ],
+    "conclusion": "The two strips cover approximately 27 square metres.",
+    "missteps": [
+      "The middle reading is an edge of both strips. Counting it once gives too little area.",
+      "Adding all widths times the gap counts three rectangles. There are only two gaps."
+    ]
+  },
+  "22a": {
+    "read": "We need the spread of sample means. The given 12 g is the spread of individual bags.",
+    "method": "For independent observations, divide the population standard deviation by the square root of sample size.",
+    "setup": [
+      "\\mathrm{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}"
+    ],
+    "calc": "The square root of 36 is 6. Use it as the divisor.",
+    "math": [
+      "\\mathrm{SE}=\\frac{12}{6}=2\\ \\mathrm g"
+    ],
+    "conclusion": "The sample mean has a standard error of 2 g. This is smaller than the spread of single bags.",
+    "missteps": [
+      "Six is the square root of the sample size. Divide the 12 g by that value.",
+      "The variance of a mean uses n in its denominator. Standard error uses the square root of n."
+    ]
+  },
+  "22b": {
+    "read": "Both groups come from a population with the same spread. Only the sample size changes.",
+    "method": "Work out each standard error in terms of the same population standard deviation.",
+    "setup": [
+      "\\mathrm{SE}_1=\\frac{\\sigma}{5},\\quad\\mathrm{SE}_2=\\frac{\\sigma}{10}"
+    ],
+    "calc": "Divide the new standard error by the old one.",
+    "math": [
+      "\\frac{\\mathrm{SE}_2}{\\mathrm{SE}_1}=\\frac{5}{10}=\\frac12"
+    ],
+    "conclusion": "Quadrupling the sample size halves the standard error.",
+    "missteps": [
+      "The square root of sample size doubles. Because it is the divisor, the error gets smaller.",
+      "A quarter is the factor for the variance of the mean. Take its square root for standard error."
+    ]
+  },
+  "23a": {
+    "read": "At the first endpoint the graph is below the horizontal axis. At the second it is above.",
+    "method": "Check the sign change by multiplying the two values.",
+    "setup": [
+      "f(2)f(3)=(-3)(5)=-15<0"
+    ],
+    "calc": "A continuous line cannot pass from below to above without meeting the axis at least once.",
+    "math": [
+      "2<c<3,\\qquad f(c)=0"
+    ],
+    "conclusion": "There is at least one root inside the interval. More information is needed to locate it precisely.",
+    "missteps": [
+      "The midpoint is a useful place to test next, but nothing tells us its function value is zero.",
+      "A continuous graph can cross several times. Opposite signs establish existence, not uniqueness."
+    ]
+  },
+  "23b": {
+    "read": "We want a root of $x^2-5$. Start at 2 and use the tangent there to improve it.",
+    "method": "Compute the function value and the slope at the same starting point.",
+    "setup": [
+      "f(2)=2^2-5=-1",
+      "f'(x)=2x,\\qquad f'(2)=4"
+    ],
+    "calc": "Use the Newton–Raphson update. Subtracting a negative correction increases the estimate.",
+    "math": [
+      "x_1=x_0-\\frac{f(x_0)}{f'(x_0)}",
+      "x_1=2-\\frac{-1}4=2.25"
+    ],
+    "conclusion": "The next estimate is 2.25. Its square, 5.0625, is closer to 5 than 4 was.",
+    "missteps": [
+      "The function value is negative. Subtracting a negative quarter moves the estimate to the right.",
+      "The slope at two is four. Divide the correction by four rather than by the starting value."
+    ]
+  },
+  "24a": {
+    "read": "A point on the edge must be exactly five metres from the centre.",
+    "method": "Subtract the centre coordinates, then square the two changes.",
+    "setup": [
+      "(x-2)^2+(y-3)^2=25"
+    ],
+    "calc": "For the point $(5,7)$, the changes are three and four.",
+    "math": [
+      "(5-2)^2+(7-3)^2",
+      " =9+16=25"
+    ],
+    "conclusion": "The distance is exactly 5 m. This point lies on the boundary.",
+    "missteps": [
+      "This point is only four metres above the centre. It lies inside the circle.",
+      "This point is five metres across and five metres up. Its diagonal distance exceeds the radius."
+    ]
+  },
+  "24b": {
+    "read": "The shops are eight units apart on a horizontal line. Their midpoint is halfway across.",
+    "method": "A point equally distant from both ends lies on the perpendicular bisector.",
+    "setup": [
+      "M=\\left(\\frac{0+8}{2},0\\right)=(4,0)"
+    ],
+    "calc": "The perpendicular to a horizontal segment is vertical. Every point on that vertical has the same horizontal coordinate.",
+    "math": [
+      "x=4"
+    ],
+    "conclusion": "A kiosk can move up or down along this line without favouring either shop.",
+    "missteps": [
+      "That line runs parallel to the line of shops. Only one point on it is equally distant from both.",
+      "That vertical passes through the second shop. The required line passes through the midpoint."
+    ]
+  },
+  "25a": {
+    "read": "The real part gives the horizontal distance. The imaginary coefficient gives the vertical distance.",
+    "method": "These two perpendicular components form a right triangle. Use the modulus to find its diagonal.",
+    "setup": [
+      "\\lvert a+bi\\rvert=\\sqrt{a^2+b^2}"
+    ],
+    "calc": "Square both components, add and take the square root.",
+    "math": [
+      "\\lvert3+4i\\rvert=\\sqrt{9+16}",
+      "=\\sqrt{25}=5"
+    ],
+    "conclusion": "The point is 5 units from the origin.",
+    "missteps": [
+      "Adding the distances measures a path along two sides. The direct distance is the diagonal.",
+      "Twenty-five is the squared distance. One square root is still needed."
+    ]
+  },
+  "25b": {
+    "read": "A quarter turn anticlockwise takes the positive horizontal direction to the positive imaginary direction.",
+    "method": "Multiply by the imaginary unit to rotate without stretching.",
+    "setup": [
+      "z'=i(2+3i)=2i+3i^2"
+    ],
+    "calc": "The square of the imaginary unit equals negative one. Collect the real part first.",
+    "math": [
+      "z'=2i-3=-3+2i"
+    ],
+    "conclusion": "The point moves from the upper right to the upper left and keeps the same distance from the origin.",
+    "missteps": [
+      "This point is in the lower right. That is where a clockwise quarter turn would land.",
+      "Changing only the imaginary sign reflects the point in the horizontal axis."
+    ]
+  },
+  "26a": {
+    "read": "The tank loses water. As the remaining amount gets smaller, the rate of loss gets smaller too.",
+    "method": "Proportional means that the magnitude of the loss is a fixed positive factor times the remaining volume.",
+    "setup": [
+      "\\text{loss per unit time}=kV"
+    ],
+    "calc": "The rate of change of the water inside the tank is negative while water leaves.",
+    "math": [
+      "\\frac{dV}{dt}=-kV"
+    ],
+    "conclusion": "The negative sign describes loss and the factor V makes the rate depend on the volume.",
+    "missteps": [
+      "A positive derivative would make the volume increase while the water is leaving.",
+      "A constant negative rate would empty equal amounts every minute, regardless of what remains."
+    ]
+  },
+  "26b": {
+    "read": "The tank already holds ten litres. The flow adds three more each minute.",
+    "method": "Integrate the constant rate to get a volume function. The integration constant records the starting amount.",
+    "setup": [
+      "\\frac{dV}{dt}=3\\quad\\Rightarrow\\quad V=3t+C"
+    ],
+    "calc": "Use the initial amount to find C, then evaluate at four minutes.",
+    "math": [
+      "V(0)=10\\quad\\Rightarrow\\quad C=10",
+      "V(4)=3(4)+10=22"
+    ],
+    "conclusion": "The tank contains 22 litres, including the 10 litres already inside.",
+    "missteps": [
+      "Twelve litres is the newly added water. Remember the ten litres in the tank at the start.",
+      "The starting amount is added once. Multiply the rate by the time instead."
+    ]
+  },
+  "27a": {
+    "read": "A passenger’s age determines which of two paths the calculation follows.",
+    "method": "Represent the rule as a question with two possible outcomes.",
+    "setup": [
+      "\\text{Is age}<12\\,?"
+    ],
+    "calc": "Trace two test ages. They should lead to different branches.",
+    "math": [
+      "11<12\\quad\\text{Yes}",
+      "12<12\\quad\\text{No}"
+    ],
+    "conclusion": "Use a diamond for the decision. Label one exit Yes and the other No.",
+    "missteps": [
+      "A rectangle describes a process such as calculating a fare. The age check chooses between two processes.",
+      "An oval marks a start or finish. The age check sits between those points."
+    ]
+  },
+  "27b": {
+    "read": "Start with zero in the total and one in the counter. Test the counter before every addition.",
+    "method": "The sign includes equality, so the last value added is four.",
+    "setup": [
+      "n\\le4\\quad\\Rightarrow\\quad n=1,2,3,4"
+    ],
+    "calc": "Add each counter value to the running total. The next counter value, five, fails the test.",
+    "math": [
+      "0+1=1,\\qquad1+2=3",
+      "3+3=6,\\qquad6+4=10"
+    ],
+    "conclusion": "The printed total is 10. The final value of the counter is 5.",
+    "missteps": [
+      "Six is the total just before the last valid pass. The test still accepts four.",
+      "Fifteen includes five. Check the condition before you add the next number."
+    ]
+  }
+}
