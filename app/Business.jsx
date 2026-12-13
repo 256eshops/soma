@@ -31,11 +31,9 @@ export function Enquiries(ctx){
 export function Admissions(ctx){
  const {db,names,act,busy,cash,intent,me,go}=ctx,[add,toggle]=useState(false),[q,search]=useState(''),[status,set]=useState(intent||''),[product,plan]=useState('')
  const students=db.people.filter(p=>p.kind==='student'&&p.enabled)
+ const studentNames=new Map(db.people.map(p=>[p.login,p.label+' ('+p.login+')']))
+ const studentName=login=>studentNames.get(login)||login||'Unknown student'
  const rows=db.orders.filter(o=>(!status||(status==='expiring'?statusOf(o)==='active'&&Date.parse(o.until_at)<=Date.now()+604800000:statusOf(o)===status))&&(!product||names[o.plan]===product)&&studentName(o.person).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>Number(b.status==='requested')-Number(a.status==='requested'))
- const studentName=login=>{
-  const p=db.people.find(p=>p.login===login)
-  return p?p.label+' ('+login+')':login
- }
  async function handle(action,o){
   const label={grant:'Approve access',decline:'Decline request',revoke:'Revoke access',direct:'Grant access'}[action]
   const grant=action==='direct'||action==='grant'
@@ -58,7 +56,7 @@ export function Admissions(ctx){
  {add&&<Panel title="Direct activation">{!students.length?<p>Add or enable a student in People before granting access.</p>:<form onSubmit={activate}>
  <PersonSelect students={students}/><Plans db={db} names={names} active/>
  <p>School and practice access lasts 30 days. The scenario course lasts 7 days. A school plan includes practice.</p><button disabled={busy}>{busy?'Saving…':'Grant access'}</button></form>}</Panel>}
- <Panel title={db.orders.filter(o=>o.status==='requested').length+' pending requests'} tools={<DownloadCSV name="access" rows={[['Student','Product','Status','Requested','Expires','List price'],...rows.map(o=>[o.person,names[o.plan],statusOf(o),day(o.created),o.until_at?day(o.until_at):'',o.amount])]}/>}>
+ <Panel title={'Enrolment history · '+db.orders.filter(o=>o.status==='requested').length+' pending'} tools={<DownloadCSV name="access" rows={[['Student','Product','Status','Requested','Expires','List price'],...rows.map(o=>[o.person,names[o.plan],statusOf(o),day(o.created),o.until_at?day(o.until_at):'',o.amount])]}/>}>
  <div className="op-tools"><Find value={q} set={search} placeholder="Search name or username"/><Filter name="All statuses" values={['requested','active','expiring','expired','declined','revoked','cancelled']} value={status} set={set}/><Filter name="All products" value={product} set={plan} values={db.prices.map(p=>names[p.plan])}/></div>
  <List rows={rows} empty="No matching requests or activations." render={o=><div key={o.id} className="op-line"><div><b>{studentName(o.person)} · {names[o.plan]}</b><small>{cash(o.amount)} · {day(o.created)} {o.until_at&&' · '+(statusOf(o)==='revoked'?'Revoked '+day(o.handled):'Ends '+day(o.until_at))}</small></div>
  <Badge tone={statusOf(o)==='active'?'green':o.status==='requested'?'amber':'neutral'}>{statusOf(o)}</Badge>
