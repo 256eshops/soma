@@ -1,3 +1,4 @@
+import {ask} from '../lib/confirm.mjs'
 import {Coach} from './Coach'
 import {Maths} from './Maths'
 import {useState} from 'react'
@@ -28,7 +29,7 @@ export function WorkHistory({w,db,go,date,act,busy}){
  <div className="row"><span className="eyebrow">{w.request_id?'Mark My Work · ':''}{date(w.created)}</span><span className="pill">{w.marked?'Reviewed':'Archived'}</span></div>
  <h3>{w.title}</h3><p className="pre"><Maths>{w.task}</Maths></p>{w.answer&&<div className="numbers"><Maths>{w.answer}</Maths></div>}
  <Attachments key={w.id+w.page_count+!!w.clarification} w={w}/>
- {pending&&<p>This is a previous request. Human marking is unavailable. <button className="link" disabled={busy} onClick={()=>confirm('Cancel and remove this unmarked submission?')&&act('cancel',{id:w.request_id},'Request cancelled')}>Cancel submission</button></p>}
+ {pending&&<p>This is a previous request. Human marking is unavailable. <button className="link" disabled={busy} onClick={async()=>await ask('Cancel and remove this unmarked submission?')&&act('cancel',{id:w.request_id},'Request cancelled')}>Cancel submission</button></p>}
  {w.clarification&&<div className="notice">{w.clarification}</div>}
  {w.feedback&&<><h4>Previous feedback</h4><p className="pre"><Maths>{w.feedback}</Maths></p></>}
  </section>
@@ -41,7 +42,7 @@ export function MarkOrder({o,db,act,busy}){
  <label>Marking teacher<select name="reviewer" defaultValue={assigned||''} required><option disabled value="">Select a teacher</option>{teachers.map(t=><option value={t.login} key={t.login}>{t.label} (@{t.login})</option>)}</select></label>
  {!teachers.length&&<p>Create or enable a teacher under People first.</p>}
  <div className="row"><button disabled={busy||!teachers.length}>{assigned?'Reassign teacher':'Approve free review'}</button>
- <button type="button" className="plain" disabled={busy} onClick={()=>confirm('Remove this unmarked submission and its photos?')&&act(assigned?'revoke':'decline',{id:o.id})}>{assigned?'Withdraw':'Decline'}</button></div></form>
+ <button type="button" className="plain" disabled={busy} onClick={async()=>await ask('Remove this unmarked submission and its photos?')&&act(assigned?'revoke':'decline',{id:o.id})}>{assigned?'Withdraw':'Decline'}</button></div></form>
 }
 export function Clarify({w,act,busy}){
  if(!w.request_id)return null

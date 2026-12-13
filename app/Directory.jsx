@@ -1,3 +1,4 @@
+import {ask} from '../lib/confirm.mjs'
 import {studentCode,issueStudent,invitation} from '../lib/invitation.mjs'
 import {useState,useEffect,useRef} from 'react'
 import {Copy,Share2,ShieldCheck,UserPlus,Eye,EyeOff,KeyRound} from 'lucide-react'
@@ -67,7 +68,7 @@ function NewPerson({db,act,busy,close,ready}){
 function Profile({p,db,act,busy,owner,ready}){
  const [copied,notify]=useState('')
  async function replaceCode(){
-  if(!confirm('Issue a new passkey for '+p.label+' ('+p.login+')? The current one will stop working and all devices will sign out.'))return
+  if(!await ask('Issue a new passkey for '+p.label+' ('+p.login+')? The current one will stop working and all devices will sign out.'))return
   const password=studentCode()
   if(await act('reset',{person:p.login,password,student_code:true},'New passkey issued')){
    ready({login:p.login,label:p.label,password})
@@ -81,7 +82,7 @@ function Profile({p,db,act,busy,owner,ready}){
  const student=p.kind==='student'
  function save(action,msg,warning){return async e=>{
   e.preventDefault();const values=fields(e)
-  if(warning&&!confirm(warning))return
+  if(warning&&!await ask(warning))return
   await act(action,{...values,person:p.login},msg)
  }}
  return <div className="op-detail">
@@ -96,8 +97,8 @@ function Profile({p,db,act,busy,owner,ready}){
  <button disabled={busy||!p.enabled} onClick={replaceCode}><KeyRound size={16}/>Issue new passkey</button></div>
  <div role="status">{copied}</div><p>Forgot the passkey? Verify the student first. A new passkey replaces the old one and keeps the same username and progress.</p></div>:<details><summary>Reset password</summary><form onSubmit={save('reset','Temporary password set','Replace this password and sign out all devices?')}><Temporary/><button disabled={busy}>Reset and sign out</button></form></details>}
  <div className="op-tools">{Date.parse(p.locked)>Date.now()&&<button disabled={busy} onClick={()=>act('unlock',{person:p.login})}>Unlock</button>}
- <button className="plain" disabled={busy} onClick={()=>confirm('End all sessions for '+p.login+'?')&&act('signout',{person:p.login},'Signed out on all devices')}>Sign out devices</button>
- <button className={p.enabled?'op-danger':''} disabled={busy} onClick={()=>confirm((p.enabled?'Suspend ':'Restore ')+p.login+'?')&&act('toggle',{person:p.login,current:p.enabled},p.enabled?'Account suspended':'Account restored')}>{p.enabled?'Suspend account':'Restore access'}</button></div></>}
+ <button className="plain" disabled={busy} onClick={async()=>await ask('End all sessions for '+p.login+'?')&&act('signout',{person:p.login},'Signed out on all devices')}>Sign out devices</button>
+ <button className={p.enabled?'op-danger':''} disabled={busy} onClick={async()=>await ask((p.enabled?'Suspend ':'Restore ')+p.login+'?')&&act('toggle',{person:p.login,current:p.enabled},p.enabled?'Account suspended':'Account restored')}>{p.enabled?'Suspend account':'Restore access'}</button></div></>}
  </div>
 }
 export function Directory(ctx){
@@ -121,12 +122,12 @@ function RoleForm({item,act,busy,close}){
  const [missing,warn]=useState(false)
  return <form onSubmit={async e=>{e.preventDefault();let d=fields(e);const grants=new FormData(e.currentTarget).getAll('permission')
  warn(!grants.length);if(!grants.length){e.currentTarget.querySelector('input[type=checkbox]').focus();return}
- if(item&&!confirm('Update this role and sign out its users?'))return
+ if(item&&!await ask('Update this role and sign out its users?'))return
  if(await act('role_save',{label:d.label,kind:item?.code||d.kind,permissions:grants,mode:item?'edit':'new'},'Role saved'))close()}}>
  <div className="op-fields"><label>Display name<input name="label" defaultValue={item?.label} required minLength={2} maxLength={48}/></label>{!item&&<label>Role code<input required name="kind" placeholder="e.g. school_support" pattern="[a-z][a-z0-9_]{2,30}" title="3–31 lowercase letters, numbers or underscores, starting with a letter"/></label>}</div>
  <p role={missing?"alert":undefined} className={missing?"notice":undefined}>Select at least one permission. Staff account management stays with the owner.</p>
  <div className="op-fields">{Object.entries(permissions).map(([key,text])=><label className="op-check" key={key}><input type="checkbox" name="permission" value={key} defaultChecked={item?.perms.includes(key)}/>{text}</label>)}</div>
- <div className="op-tools"><button disabled={busy}>Save role</button>{item&&<button disabled={busy} type="button" className="op-danger" onClick={()=>confirm('Remove this unassigned role?')&&act('role_delete',{kind:item.code})}>Remove role</button>}</div></form>
+ <div className="op-tools"><button disabled={busy}>Save role</button>{item&&<button disabled={busy} type="button" className="op-danger" onClick={async()=>await ask('Remove this unassigned role?')&&act('role_delete',{kind:item.code})}>Remove role</button>}</div></form>
 }
 export function Roles(ctx){
  const [add,toggle]=useState(false),{db}=ctx
@@ -141,7 +142,7 @@ export function Assignments(ctx){
  const state=t=>t.completed?'Complete':isDue(t)?'Overdue':'Open'
  const rows=db.tasks.filter(t=>!status||state(t)===status)
  return <><Heading title="Assignments" sub="Five different answers on a topic complete the task."><Add open={add} set={toggle} label="Set practice"/></Heading>
- {add&&<Panel title="Assign a topic"><form onSubmit={async e=>{e.preventDefault();const d=fields(e);if(bulk&&!confirm('Assign to eligible students in '+d.cohort+'?'))return
+ {add&&<Panel title="Assign a topic"><form onSubmit={async e=>{e.preventDefault();const d=fields(e);if(bulk&&!await ask('Assign to eligible students in '+d.cohort+'?'))return
  if(await act('assign',d,'Practice assigned')){toggle(false);set('')}}}>
  {groups.length>0&&<label className="op-check"><input type="checkbox" checked={bulk} onChange={e=>change(e.target.checked)}/>Assign a whole class</label>}
  {bulk?<label>Class<select name="cohort" required>{groups.map(g=><option key={g}>{g}</option>)}</select></label>:<PersonSelect students={students}/>}
@@ -149,7 +150,7 @@ export function Assignments(ctx){
  <label>Due date<input name="due" type="date" required min={day(Date.now())} defaultValue={day(Date.now()+604800000)}/></label></div>
  <label>Instructions<textarea name="note" required minLength={3} maxLength={300} defaultValue="Attempt five questions and review the steps for each mistake."/></label><button disabled={busy}>Assign practice</button></form></Panel>}
  <Panel title="Practice tasks" tools={<Filter name="All statuses" values={['Open','Overdue','Complete']} value={status} set={set}/>}>
- <List rows={rows} empty="No matching tasks. Completed tasks stay here for 30 days." render={t=><div className="op-line" key={t.id}><div><b>{t.person} · {db.lessons.find(l=>l.id===t.topic)?.title}</b><small>{t.note} · Due {t.due}</small></div><Badge>{state(t)}</Badge>{!t.completed&&(me.kind!=='teacher'||t.issuer===me.login)&&<button disabled={busy} className="plain" onClick={()=>confirm('Withdraw this practice task?')&&act('withdraw',{id:t.id})}>Withdraw</button>}</div>}/></Panel></>
+ <List rows={rows} empty="No matching tasks. Completed tasks stay here for 30 days." render={t=><div className="op-line" key={t.id}><div><b>{t.person} · {db.lessons.find(l=>l.id===t.topic)?.title}</b><small>{t.note} · Due {t.due}</small></div><Badge>{state(t)}</Badge>{!t.completed&&(me.kind!=='teacher'||t.issuer===me.login)&&<button disabled={busy} className="plain" onClick={async()=>await ask('Withdraw this practice task?')&&act('withdraw',{id:t.id})}>Withdraw</button>}</div>}/></Panel></>
 }
 export function Audit({db}){
  const [q,set]=useState(''),[query,search]=useState(''),[history,move]=useState([])

@@ -1,3 +1,4 @@
+import {ask} from '../lib/confirm.mjs'
 import {accessFor,pendingPlan} from '../lib/access.mjs'
 import {programme} from '../lib/foundations.mjs'
 
@@ -28,7 +29,7 @@ export default function Enrolments({db,me,names,prices,cash,act,busy,date}){
   </details>}
   {db.orders.map(o=><div key={o.id} className="card row">
    <div><b>{names[o.plan]}</b><p>{date(o.created)} · {o.status==='complimentary'?(Date.parse(o.until_at)>Date.now()?'Access until '+date(o.until_at):'Expired'):o.status==='requested'?'Awaiting approval':o.status}</p></div>
-   {o.status==='requested'&&<button disabled={busy} className="plain" onClick={()=>{if(o.plan!=='mark'||confirm('Cancel and remove this submission?'))act('cancel',{id:o.id})}}>Cancel request</button>}
+   {o.status==='requested'&&<button disabled={busy} className="plain" onClick={async()=>{if(o.plan!=='mark'||await ask('Cancel and remove this submission?'))act('cancel',{id:o.id})}}>Cancel request</button>}
   </div>)}
  </section>
 }

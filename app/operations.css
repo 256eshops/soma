@@ -93,3 +93,13 @@ button.op-resume{display:flex;align-items:center;gap:.55rem;width:100%;backgroun
 .issued>div+div{border-top:1px solid var(--edge)}
 .issued strong{font:600 1rem/1.6 monospace;overflow-wrap:anywhere}
 .issued+.link{margin:3px 0}
+#soma-review{position:fixed;inset:0;margin:auto;width:min(420px,calc(100vw - 32px));max-height:85vh;overflow:auto;padding:24px;border:1px solid #dfe4f2;border-radius:20px;color:#192343;background:white;box-shadow:0 20px 70px #10205035;box-sizing:border-box}
+#soma-review::backdrop{background:#12204480}
+#soma-review.review-fallback{z-index:9999;box-shadow:0 0 0 200vmax #12204480;height:fit-content;display:block}
+#soma-review h2{font-size:1.3rem;margin:0}
+#soma-review p{font-size:1rem;line-height:1.55;color:#43516d;white-space:pre-line;overflow-wrap:anywhere;margin:14px 0 22px}
+#soma-review div{display:flex;flex-wrap:wrap;gap:10px}
+#soma-review button{flex:1 0 auto;min-height:46px;padding:10px 15px;border-radius:12px}
+.ops .op-box select{min-width:0;width:100%}
+.ops .op-tools select{width:auto}
+.shell main .notice[role=status]{top:76px;z-index:8}
