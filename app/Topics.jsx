@@ -1,3 +1,5 @@
+import ShareQuestion from './ShareQuestion'
+import {questionOrder} from '../lib/share.mjs'
 import {QuestionHint} from './Coach'
 import {schoolOffer} from '../lib/access.mjs'
 import {nextFocus,promise} from '../lib/foundations.mjs'
@@ -89,7 +91,7 @@ function NumberEntry({item,onSubmit,disabled,draft,write}){
  {!item.picked&&<button className="advance" disabled={disabled}>Check answer <Check size={17}/></button>}
  </form>
 }
-export function TopicTest({user,topic,choose,member,school,rowsCount,guided,prices,cash}){
+export function TopicTest({shared={},go,user,topic,choose,member,school,rowsCount,guided,prices,cash}){
  const run=useRef(null)
  const [failed,fail]=useState([]),[saving,save]=useState(0)
  function record(payload){
@@ -101,8 +103,8 @@ export function TopicTest({user,topic,choose,member,school,rowsCount,guided,pric
   setAnswers([...answers,value])
   if(!user)return
   run.current??=crypto.randomUUID()
-  const raw=series&&!written?rows[index][[item.answer,...item.distractors].indexOf(value)+1]:value
-  record({id:topic.id,series,run:run.current,slot:index,value:raw})
+  const raw=series&&!written?rows[order[index]][[item.answer,...item.distractors].indexOf(value)+1]:value
+  record({id:topic.id,series,run:run.current,slot:order[index],value:raw})
  }
  const [mode,change]=useState('free'),[rows,update]=useState(null)
  const [busy,loading]=useState(false),[message,warn]=useState('')
@@ -126,8 +128,16 @@ export function TopicTest({user,topic,choose,member,school,rowsCount,guided,pric
  useEffect(()=>{
   if(!member&&series){reset();update(null);setSeries(0);change('free')}
  },[member,series])
+ const [opening,setOpening]=useState(!!shared.series)
+ useEffect(()=>{
+  if(opening&&member)start(shared.series).finally(()=>setOpening(false))
+ },[opening,member])
  const written=series>CHALLENGE
- const questions=written?writtenQuiz(topic.id,rows,series,answers):quizFor(topic.id,rows,series)
+ const order=questionOrder(rows?.length||FREE_COUNT,series===shared.series?shared.slot:0)
+ const inputs=[]
+ answers.forEach((v,i)=>{inputs[order[i]]=v})
+ const original=written?writtenQuiz(topic.id,rows,series,inputs):quizFor(topic.id,rows,series)
+ const questions=order.map(i=>original[i])
  const item=questions[index],picked=answers[index],last=index===questions.length-1
  const isRight=(q,k)=>written?q.correct:q.answer===answers[k]
  const total=questions.filter(isRight).length
@@ -164,6 +174,9 @@ export function TopicTest({user,topic,choose,member,school,rowsCount,guided,pric
   {busy&&<span role="status">Opening practice…</span>}
   {message&&<p role="alert">{message}</p>}
  </div>
+ if(shared.series&&!member)return <section className="card"><h2>{topic.title}</h2><p>This shared question is included in the Practice pass and Soma Maths school.</p>
+ {!user&&<button onClick={()=>go('Sign in')}>Sign in to answer</button>} <button className="plain" onClick={()=>choose('practice')}>View practice pass</button> <button className="link" onClick={()=>choose('test')}>Try five free questions</button></section>
+ if(opening||(!series&&message&&shared.series))return <section className="card"><p role="status">{message||'Opening shared question…'}</p>{message&&<button onClick={()=>setOpening(true)}>Retry</button>}</section>
  if(mode==='book'&&member)return <BookPractice topic={topic} back={()=>change(series?'member':'free')} choose={choose}/>
  return <section className="quiz-layout">
   <div className="quiz-heading">
@@ -197,7 +210,7 @@ export function TopicTest({user,topic,choose,member,school,rowsCount,guided,pric
     </button>
    })}
    </div>}
-   {selected&&<div ref={feedback} className="answer-area">
+   <ShareQuestion key={active.code} item={active} topic={topic} series={series} slot={order[current]}/>\n   {selected&&<div ref={feedback} className="answer-area">
     {user&&<small role="status">{saving?'Saving progress…':failed.length?'Some answers need saving':'Progress saved'}</small>}
     <Worked key={active.code} item={active} picked={selected}/>
     {review!==null?<button onClick={()=>{setReview(null);window.scrollTo(0,0)}}>Return to question {index+1}<ArrowRight size={18}/></button>:last?<><h3 role="status">{total} out of {questions.length} correct</h3>

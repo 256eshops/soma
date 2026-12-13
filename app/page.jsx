@@ -111,7 +111,7 @@ export default function School(){
  }
  function navigate(next,replace=false){
    if(next.action){
-    const hash='#'+(next.id?next.id+'/':'')+next.action+(next.login?'/login':'')
+    const hash='#'+(next.id?next.id+'/':'')+next.action+(next.slot!=null?'/'+next.series+'/'+(next.slot+1):'')+(next.login?'/login':'')
     if(!location.hash)history.replaceState({topicsY:window.scrollY,topicFilter:filter},'',location.href)
     if(hash!==location.hash)history[replace?'replaceState':'pushState']({fromList:!location.hash||history.state?.fromList,school:['learn','practice'].includes(next.action)?{code:next.code,perfect:next.perfect,plan:next.plan,fromTest:next.fromTest}:undefined},'',hash)
    }
@@ -139,7 +139,7 @@ export default function School(){
  function choose(action,item){
    if(flow.action==='test'&&['learn','practice'].includes(action)){
     history.replaceState({...history.state,testY:window.scrollY},'',location.href)
-    navigate({id:topic.id,action,code:item?.code,perfect:item?.perfect,fromTest:true})
+    navigate({id:topic.id,action,shared:flow,code:item?.code,perfect:item?.perfect,fromTest:true})
    }else navigate({id:topic?.id,action,question:item?.question},true)
  }
  function backToList(){if(flow.id&&history.state?.fromList)history.back();else go('Topics')}
@@ -190,7 +190,7 @@ export default function School(){
     {topic&&<TopicMenu {...{topic,choose,member,school,prices,cash}} close={backToList}/>}</>
    return <div className="narrow">
     <button className="link topic-return" onClick={back}><ArrowLeft size={17}/>{login?practice?'Back to practice pass':studying?'Back to school':'Back to '+topic?.title:returning?'Back to test':'All topics'}</button>
-    {(flow.action==='test'||returning)&&topic&&<div hidden={login||considering}><TopicTest user={me?.login} key={topic.id+(me?.login||"")} rowsCount={catalog} {...{topic,member,school,choose,guided,prices,cash}}/></div>}
+    {(flow.action==='test'||returning)&&topic&&<div hidden={login||considering}><TopicTest shared={flow.shared||flow} go={go} user={me?.login} key={topic.id+(me?.login||"")+'-'+(flow.shared||flow).series+'-'+(flow.shared||flow).slot} rowsCount={catalog} {...{topic,member,school,choose,guided,prices,cash}}/></div>}
     {login?<Account {...ctx} auth={auth} joining={considering} topic={topic} practice={practice}/>:
      practice?<PracticePass {...ctx} {...{topic,choose,back,returning,openSchool}}/>:
      flow.action==='mark'?<MarkWork {...ctx} topic={topic} key={topic.id}/>:
