@@ -92,6 +92,7 @@ revoke all on function soma.check_answer(text,text,text) from public,anon,authen
 create or replace function public.soma(action text, args jsonb default '{}', ticket text default '') returns jsonb
 language plpgsql security definer set search_path='' as $function$
 declare
+ issuing boolean:=coalesce(args->>'student_code'='true',false);
  sub soma.work; u soma.accounts; a soma.accounts; o soma.orders; l soma.content; r soma.roles;
  who text:=lower(trim(args->>'login')); pw text:=args->>'password'; role_name text:=args->>'kind'; token text;
  target text:=args->>'person'; k text:=args->>'id'; plan_id text:=args->>'plan'; amount_due int; result jsonb; vis text[]; is_admin boolean; has_course boolean; has_member boolean;
@@ -106,6 +107,7 @@ begin
  if action='login' then
   select * into a from soma.accounts where login=who and enabled for update;
   if not found or a.locked>now() then return jsonb_build_object('error','Check your credentials or try again later.');end if;
+  if a.kind='student' and length(trim(pw))=8 then pw:=lower(trim(pw));end if;
   if pw is null or octet_length(pw)>70 or extensions.crypt(pw,a.pass) is distinct from a.pass then
    update soma.accounts set failed=case when failed>=5 then 0 else failed+1 end,locked=case when failed>=5 then now()+interval '10 minutes' end where login=who;
    if a.failed>=5 then insert into soma.log(actor,action,subject) values('system','login lock',who);end if;
@@ -135,7 +137,10 @@ begin
  is_admin:=u.kind='admin';roster:='roster'=any(perms);study:='study'=any(perms);
  enrol:='enrol'=any(perms);finance:='finance'=any(perms);reports:='report'=any(perms);
  has_course:=coalesce(u.course>now(),false);has_member:=coalesce(u.member>now(),false);
- if action in ('create','reset','password') and (pw is null or length(trim(pw))<15 or octet_length(pw)>70) then raise exception 'Use at least 15 characters and at most 70 bytes';end if;
+ if issuing and action in ('create','reset') then
+  if action='create' and role_name is distinct from 'student' then raise exception 'Student accounts only';end if;
+  if pw is null or pw !~ '^[abcdefghijkmnpqrstuvwxyz23456789]{8}$' then raise exception 'Generate a new eight-character student code';end if;
+ elsif action in ('create','reset','password') and (pw is null or length(trim(pw))<15 or octet_length(pw)>70) then raise exception 'Use at least 15 characters and at most 70 bytes';end if;
  if action='password' then
   if args->>'old' is null or extensions.crypt(args->>'old',u.pass) is distinct from u.pass then raise exception 'Incorrect current password';end if;
   if extensions.crypt(pw,u.pass)=u.pass then raise exception 'Choose a different password';end if;
@@ -148,13 +153,15 @@ begin
  elsif action='create' and roster then
   if who is null or who !~ '^[a-z0-9_.-]{3,32}$' or nm is null or length(nm)>48 then raise exception 'Check name and username';end if;
   if not exists(select 1 from soma.roles where code=role_name and code<>'admin' and (is_admin or code='student')) then raise exception 'Choose a permitted role';end if;
-  insert into soma.accounts(login,label,kind,pass,rotate,cohort) values(who,nm,role_name,extensions.crypt(pw,extensions.gen_salt('bf',11)),true,case when role_name='student' then nullif(trim(args->>'cohort'),'') end);
+  insert into soma.accounts(login,label,kind,pass,rotate,cohort) values(who,nm,role_name,extensions.crypt(pw,extensions.gen_salt('bf',11)),not issuing,case when role_name='student' then nullif(trim(args->>'cohort'),'') end);
   target:=who;audit:=jsonb_build_object('role',role_name);
  elsif action in ('reset','toggle','profile','signout','change_role','link','unlock') and roster then
   select * into a from soma.accounts where login=target and login<>u.login and kind<>'admin' and (is_admin or kind='student') for update;
   if not found then raise exception 'Account unavailable';end if;
   if action='reset' and is_admin then
-   update soma.accounts set pass=extensions.crypt(pw,extensions.gen_salt('bf',11)),rotate=true,failed=0,locked=null where login=target;
+   if issuing and a.kind<>'student' then raise exception 'Student accounts only';end if;
+   if issuing and extensions.crypt(pw,a.pass)=a.pass then raise exception 'Generate a different code';end if;
+   update soma.accounts set pass=extensions.crypt(pw,extensions.gen_salt('bf',11)),rotate=not issuing,failed=0,locked=null where login=target;
   elsif action='toggle' and is_admin then
    update soma.accounts set enabled=not enabled where login=target and enabled=(args->>'current')::boolean;
    if not found then raise exception 'Account has changed. Refresh first';end if;

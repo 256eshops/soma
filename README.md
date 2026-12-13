@@ -12,7 +12,7 @@ Paid question seeds, lesson content seeds, private content generators and deploy
 
 ## Invite a student
 
-Open People, select Add user and enter the student's name and optional class. Choose Student and create the account. Copy the welcome message or use Share on supported devices. Verify the recipient before sending privately. Dismiss the card and clear your clipboard. The student must replace the temporary password at first sign-in. The owner can reset it under People.
+Open People, select Add user and enter the student's name and optional class. Choose Student and create the account. Copy the welcome message or use Share on supported devices. Verify the recipient before sending privately. Dismiss the card and clear your clipboard. Students use their username and eight-character passkey on every sign-in. Here passkey means a reusable sign-in code, not WebAuthn. The copy card closes after five minutes. Under People the owner can copy the username or issue a new passkey after verifying the student. This ends active sessions and preserves progress. Old passwords remain valid until replaced.
 
 ## Operations
 

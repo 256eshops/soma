@@ -36,6 +36,7 @@ function Staff(ctx){
 }
 function Account({me,auth,act,busy,go,joining,practice,topic}){
  const [warning,warn]=useState('')
+ if(me?.kind==='student'&&!me.rotate)return <div className="narrow"><div className="card"><h2>My account</h2><p>Username · <strong>{me.login}</strong></p><p>Lost your passkey? Ask Soma Maths for a new one. Your username and progress stay the same.</p><button className="plain" disabled={busy} onClick={()=>act('other_sessions',{},'Other devices signed out')}>Sign out other devices</button></div></div>
  return <div className="narrow"><form className="card account-form" onSubmit={async e=>{
  e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f))
  if(!me){auth('login',d);return}
@@ -47,10 +48,10 @@ function Account({me,auth,act,busy,go,joining,practice,topic}){
  {me?<><p>{me.rotate?'Welcome, '+me.label+'. Replace your temporary password to open your workspace.':'Changing your password will sign out your other devices.'}</p>
  <label>{me.rotate?'Temporary password':'Current password'}<input autoComplete="current-password" type="password" name="old" required/></label></>:<>
  <p>Sign in to save practice results and access your workspace.</p><label>Username<input name="login" autoCapitalize="none" autoComplete="username" required/></label></>}
- <label>{me?'New password':'Password'}<input type="password" name="password" minLength={me?15:1} maxLength={70} placeholder={me?'At least 15 characters':''} autoComplete={me?'new-password':'current-password'} required/></label>
+ <label>{me?'New password':'Student passkey or staff password'}<input type="password" name="password" minLength={me?15:1} maxLength={70} placeholder={me?'At least 15 characters':''} autoComplete={me?'new-password':'current-password'} required/></label>
  {me&&<label>Confirm new password<input type="password" required name="confirm" autoComplete="new-password"/></label>}
  {warning&&<p role="alert">{warning}</p>}<button disabled={busy}>{me?'Save password':'Sign in'}</button>
- {!me&&joining?<SomaAccountHelp/>:!me&&<p className="small">Soma Maths issues accounts by invitation. Contact Soma Maths if you need a password reset.</p>}
+ {!me&&joining?<SomaAccountHelp/>:!me&&<p className="small">Soma Maths issues accounts by invitation. Contact Soma Maths if you forget your username or passkey.</p>}
  </form>
  {me&&!me.rotate&&<div className="card"><h3>Account sessions</h3><p>{me.login} · {me.role_label} · {me.sessions} active sessions</p><button className="plain" disabled={busy} onClick={()=>act('other_sessions',{},'Other devices signed out')}>Sign out other devices</button></div>}</div>
 }

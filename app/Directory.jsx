@@ -1,4 +1,4 @@
-import {issueStudent,invitation} from '../lib/invitation.mjs'
+import {studentCode,issueStudent,invitation} from '../lib/invitation.mjs'
 import {useState,useEffect,useRef} from 'react'
 import {Copy,Share2,ShieldCheck,UserPlus,Eye,EyeOff,KeyRound} from 'lucide-react'
 import {permissions,day,isDue} from '../lib/operations.mjs'
@@ -41,10 +41,10 @@ function StudentInvite({issued,close}){
  <p>Share these details privately with <strong>{issued.label}</strong>. They disappear when you leave this page or after five minutes.</p>
  <div className="issued">
  <div><span><small>Username</small><strong>{issued.login}</strong></span><button className="plain" onClick={()=>copy(issued.login,'Username')} aria-label="Copy username"><Copy size={17}/>Copy</button></div>
- <div><span><small>Temporary password</small><strong>{show?issued.password:'•••• •••• •••• ••••'}</strong></span><button className="plain" onClick={()=>copy(issued.password,'Password')} aria-label="Copy temporary password"><Copy size={17}/>Copy</button></div>
+ <div><span><small>Student passkey</small><strong>{show?issued.password:'••••••••'}</strong></span><button className="plain" onClick={()=>copy(issued.password,'Passkey')} aria-label="Copy student passkey"><Copy size={17}/>Copy</button></div>
  </div>
- <button className="link" onClick={()=>reveal(!show)}>{show?<EyeOff size={17}/>:<Eye size={17}/>}{show?'Hide password':'Show password'}</button>
- <p>Copy the sign-in link, username and temporary password together. Paste the message into WhatsApp or email and check the recipient before sending.</p>
+ <button className="link" onClick={()=>reveal(!show)}>{show?<EyeOff size={17}/>:<Eye size={17}/>}{show?'Hide passkey':'Show passkey'}</button>
+ <p>Copy the sign-in link, username and passkey together. Paste the message into WhatsApp or email and check the recipient before sending.</p>
  <div className="op-tools"><button onClick={()=>copy(message,'Welcome message')}><Copy size={17}/>Copy message</button>
  {typeof navigator.share==='function'&&<button className="plain" onClick={share}><Share2 size={17}/>Share</button>}
  <button className="plain" onClick={close}>Done</button></div>
@@ -62,9 +62,22 @@ function NewPerson({db,act,busy,close,ready}){
  }}}>
  <div className="op-fields"><label>Full name<input name="label" required maxLength={48}/></label>{kind!=='student'&&<label>Username<input name="login" required autoComplete="off" autoCapitalize="none" pattern="[A-Za-z0-9_.\-]{3,32}" title="3–32 letters, numbers, dots, hyphens or underscores"/></label>}
  <label>Role<select name="kind" value={kind} onChange={e=>select(e.target.value)}><option value="student">Student</option>{db.roles.filter(r=>!['admin','student'].includes(r.code)).map(r=><option value={r.code} key={r.code}>{r.label}</option>)}</select></label>{kind==='student'&&<Cohort/>}</div>
- {kind==='student'?<p>Soma will generate a username and temporary password. You can copy both after creating the account.</p>:<Temporary/>}<button disabled={busy}><UserPlus size={17}/>Create account</button></form></Panel>
+ {kind==='student'?<p>Soma will generate a username and eight-character passkey. No password change is needed. You can copy both after creating the account.</p>:<Temporary/>}<button disabled={busy}><UserPlus size={17}/>Create account</button></form></Panel>
 }
-function Profile({p,db,act,busy,owner}){
+function Profile({p,db,act,busy,owner,ready}){
+ const [copied,notify]=useState('')
+ async function replaceCode(){
+  if(!confirm('Issue a new passkey for '+p.label+' ('+p.login+')? The current one will stop working and all devices will sign out.'))return
+  const password=studentCode()
+  if(await act('reset',{person:p.login,password,student_code:true},'New passkey issued')){
+   ready({login:p.login,label:p.label,password})
+   window.scrollTo(0,0)
+  }
+ }
+ async function copyLogin(){
+  try{await navigator.clipboard.writeText(p.login);notify('Username copied.')}
+  catch{notify('Select and copy the username above.')}
+ }
  const student=p.kind==='student'
  function save(action,msg,warning){return async e=>{
   e.preventDefault();const values=fields(e)
@@ -78,7 +91,10 @@ function Profile({p,db,act,busy,owner}){
  <p>Confirm consent and identity first. These accounts will see this student’s results.</p>
  <form onSubmit={save('link','Learner links saved')}>{[['guardian','parent','Guardian'],['teacher','teacher','Teacher'],['campus','school','School lead']].map(([key,kind,label])=><label key={key}>{label}<select name={key} defaultValue={p[key]||''}><option value="">No link</option>{db.people.filter(x=>x.kind===kind&&(x.enabled||p[key]===x.login)).map(x=><option key={x.login} value={x.login}>{x.label} ({x.login}){!x.enabled?' · disabled':''}</option>)}</select></label>)}<button disabled={busy}>Save links</button></form></details>}
  {owner&&!student&&<details><summary>Change role</summary><form onSubmit={save('change_role','Role changed and sessions ended','Apply this role and end all current sessions?')}><label>Role<select required name="kind" defaultValue={p.kind}>{db.roles.filter(r=>!['admin','student'].includes(r.code)).map(r=><option key={r.code} value={r.code}>{r.label}</option>)}</select></label><button disabled={busy}>Change role</button></form></details>}
- {owner&&<><details><summary>Reset password</summary><form onSubmit={save('reset','Temporary password set','Replace this password and sign out all devices?')}><Temporary/><button disabled={busy}>Reset and sign out</button></form></details>
+ {owner&&<>{student?<div><h3>Student sign-in</h3><p>Username · <strong>{p.login}</strong></p>
+ <div className="op-tools"><button className="plain" onClick={copyLogin}><Copy size={16}/>Copy username</button>
+ <button disabled={busy||!p.enabled} onClick={replaceCode}><KeyRound size={16}/>Issue new passkey</button></div>
+ <div role="status">{copied}</div><p>Forgot the passkey? Verify the student first. A new passkey replaces the old one and keeps the same username and progress.</p></div>:<details><summary>Reset password</summary><form onSubmit={save('reset','Temporary password set','Replace this password and sign out all devices?')}><Temporary/><button disabled={busy}>Reset and sign out</button></form></details>}
  <div className="op-tools">{Date.parse(p.locked)>Date.now()&&<button disabled={busy} onClick={()=>act('unlock',{person:p.login})}>Unlock</button>}
  <button className="plain" disabled={busy} onClick={()=>confirm('End all sessions for '+p.login+'?')&&act('signout',{person:p.login},'Signed out on all devices')}>Sign out devices</button>
  <button className={p.enabled?'op-danger':''} disabled={busy} onClick={()=>confirm((p.enabled?'Suspend ':'Restore ')+p.login+'?')&&act('toggle',{person:p.login,current:p.enabled},p.enabled?'Account suspended':'Account restored')}>{p.enabled?'Suspend account':'Restore access'}</button></div></>}
@@ -93,12 +109,12 @@ export function Directory(ctx){
  const list=db.people.filter(p=>(!role||roleName(p)===role)&&(!group||p.cohort===group)&&(!state||status(p)===state)&&(p.label+' '+p.login).toLowerCase().includes(q.toLowerCase()))
  return <><Heading title="People" sub={db.people.length+(db.people.length===1?' other account':' other accounts')}><DownloadCSV name="directory" rows={[['Username','Name','Role','Class','Status','Created','Last active'],...list.map(p=>[p.login,p.label,roleName(p),p.cohort,status(p),time(p.created),time(p.last_seen)])]}/><Add open={add} set={v=>{ready(null);toggle(v)}} label={owner?'Add user':'Add student'}/></Heading>
  <datalist id="groups">{classes(db.people).map(c=><option key={c} value={c}/>)}</datalist>
- {issued&&<StudentInvite issued={issued} close={()=>ready(null)}/>}
+ {issued&&<StudentInvite key={issued.login} issued={issued} close={()=>ready(null)}/>}
  {add&&<NewPerson ready={ready} {...ctx} close={()=>{toggle(false);search('');setRole('');setGroup('');filter('')}}/>}
  <Panel><div className="op-tools"><Find value={q} set={search} placeholder="Find by name or username"/>{owner&&<Filter name="All roles" values={db.roles.filter(r=>r.code!=='admin').map(r=>r.label)} value={role} set={setRole}/>}<Filter name="All classes" value={group} set={setGroup} values={classes(db.people)}/><Filter name="All statuses" value={state} set={filter} values={owner?['Active','First sign-in','Locked','Suspended']:['Active','Suspended']}/></div>
  {owner&&!q&&!role&&!group&&!state&&<div className="op-line"><div><b>{me.label} · You</b><small>{me.login}</small></div><Badge>Owner</Badge><ShieldCheck size={19}/></div>}
  <List rows={list} empty={db.people.length?'No matching accounts.':'Use Add user to issue your first student account.'} render={p=><div key={p.login}><button className="op-line" aria-expanded={selected===p.login} onClick={()=>select(selected===p.login?'':p.login)}><div><b>{p.label}</b><small>{p.login} · {roleName(p)} {p.cohort&&' · '+p.cohort}</small></div><Badge tone={status(p)==='Active'?'green':'amber'}>{status(p)}</Badge><span>{selected===p.login?'Close':'Manage'}</span></button>
- {selected===p.login&&<Profile {...ctx} key={JSON.stringify(p)} p={p} owner={owner}/>}</div>}/></Panel></>
+ {selected===p.login&&<Profile {...ctx} ready={d=>{toggle(false);ready(d)}} key={JSON.stringify(p)} p={p} owner={owner}/>}</div>}/></Panel></>
 }
 const scope={student:'Own learning, assignments and access requests',teacher:'Linked students, assignments, submitted work and lessons',parent:'Progress for linked children only',school:'Progress for students linked to this school',admin:'All school tools, staff accounts, role administration and session controls'}
 function RoleForm({item,act,busy,close}){
