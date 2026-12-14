@@ -1,5 +1,6 @@
 'use client'
 import InstallBanner from './InstallBanner'
+import {getTicket,saveTicket,clearTicket,isSessionInvalid,SESSION_KEY} from '../lib/session.mjs'
 import {rememberPage,RESUME_PAGES} from '../lib/resume.mjs'
 import {pages} from '../lib/operations.mjs'
 import {Directory,Roles,Assignments,Audit} from './Directory'
@@ -62,6 +63,8 @@ export default function School(){
  const [intent,setIntent]=useState('')
  const [search,setSearch]=useState(''),[compact,collapse]=useState(false)
  const drawer=useRef(null),opener=useRef(null)
+ const [restoring,setRestoring]=useState(true),[restoreError,setRestoreError]=useState(false)
+ const verified=useRef(''),restoreRequest=useRef(null)
  useEffect(()=>{
    if(!open)return
    const el=drawer.current,old=document.body.style.overflow
@@ -155,29 +158,101 @@ export default function School(){
    }else navigate({id:topic?.id,action,question:item?.question},true)
  }
  function backToList(){if(flow.id&&history.state?.fromList)history.back();else go('Topics')}
- async function act(action,d={},msg='Changes saved'){
- if(busy)return;const current=sessionStorage.getItem('soma');if(!current)return;setBusy(true);setNote('')
- try{let data=await api(action,d);if(current!==sessionStorage.getItem('soma'))return false;setDB(data);if(data.me.rotate){setFlow({});setPage('Account')}else if(!me||me.rotate){setFlow({});setPage(data.me.kind==='student'?'Topics':'Overview')}setNote(msg);return true}catch(e){if(current!==sessionStorage.getItem('soma'))return false;if(e.message==='Sign in again'){setDB(null);sessionStorage.removeItem('soma');go('Sign in')}setNote(e.message);return false}finally{setBusy(false)}
+ function invalidate(ticket){
+  if(!clearTicket(ticket))return
+  verified.current='';restoreRequest.current=null
+  window.dispatchEvent(new Event('soma-signout'))
+  setDB(null);setRestoring(false);setRestoreError(false);setFlow({});setPage('Sign in')
+  setNote('Your session has ended. Please sign in again.')
  }
- async function auth(action,d){setBusy(true);setNote('');try{let {ticket}=await api(action,d);sessionStorage.setItem('soma',ticket);const data=await api('state',{},ticket);if(ticket!==sessionStorage.getItem('soma'))return;setDB(data);if(data.me.rotate){setFlow({});setPage('Account');setOpen(false)}else if(data.me.kind==='student'&&flow.action)navigate({...flow,login:false},true);else go(data.me.kind==='student'?'Topics':'Overview')}catch(e){setNote(e.message)}finally{setBusy(false)}}
+ async function act(action,d={},msg='Changes saved'){
+  if(busy)return;const current=getTicket();if(!current)return;setBusy(true);setNote('')
+  try{
+   const data=await api(action,d,current)
+   if(current!==getTicket())return false
+   setDB(data);verified.current=current
+   if(data.me.rotate){setFlow({});setPage('Account')}
+   setNote(msg);return true
+  }catch(e){
+   if(current!==getTicket())return false
+   if(isSessionInvalid(e))invalidate(current)
+   else setNote(e.message)
+   return false
+  }finally{setBusy(false)}
+ }
+ async function auth(action,d){
+  setBusy(true);setNote('')
+  try{
+   const {ticket}=await api(action,d,'')
+   saveTicket(ticket);verified.current=''
+   const data=await api('state',{},ticket)
+   if(ticket!==getTicket())return
+   verified.current=ticket;setDB(data);setRestoring(false);setRestoreError(false)
+   if(data.me.rotate){setFlow({});setPage('Account');setOpen(false)}
+   else if(data.me.kind==='student'&&flow.action)navigate({...flow,login:false},true)
+   else go(data.me.kind==='student'?'Topics':'Overview')
+  }catch(e){
+   if(getTicket()){setRestoring(true);setRestoreError(true)}
+   else setNote(e.message)
+  }finally{setBusy(false)}
+ }
+ async function restoreSession(){
+  const ticket=getTicket()
+  if(!ticket){setRestoring(false);setRestoreError(false);return}
+  if(verified.current===ticket||restoreRequest.current?.ticket===ticket)return
+  const request={ticket};restoreRequest.current=request
+  setRestoring(true);setRestoreError(false)
+  try{
+   const data=await api('state',{},ticket)
+   if(restoreRequest.current!==request||getTicket()!==ticket)return
+   verified.current=ticket;setDB(data);setRestoring(false)
+   if(data.me.rotate){setFlow({});setPage('Account')}
+   else if(data.me.kind!=='student'){setFlow({});setPage('Overview')}
+   else if(!location.hash)setPage(p=>p==='Sign in'?'Topics':p)
+  }catch(e){
+   if(restoreRequest.current!==request||getTicket()!==ticket)return
+   if(isSessionInvalid(e))invalidate(ticket)
+   else setRestoreError(true)
+  }finally{if(restoreRequest.current===request)restoreRequest.current=null}
+ }
  useEffect(()=>{
-  if(!me)return
   let alive=true
-  const check=async()=>{
-   if(document.hidden)return
-   const ticket=sessionStorage.getItem('soma')
-   try{await api('ping',{},ticket)}catch(e){
-    if(alive&&e.message==='Sign in again'&&ticket===sessionStorage.getItem('soma')){
-     logout();setNote('Your session ended. Please sign in again.')
-    }
-   }
+  let checking=false
+  async function check(){
+   if(!alive||document.hidden||checking)return
+   const ticket=getTicket()
+   if(!ticket){setRestoring(false);return}
+   if(verified.current!==ticket){await restoreSession();return}
+   checking=true
+   try{await api('ping',{},ticket)}
+   catch(e){if(alive&&getTicket()===ticket&&isSessionInvalid(e))invalidate(ticket)}
+   finally{checking=false}
   }
+  function storageChanged(event){
+   if(event.key!==SESSION_KEY&&event.key!==null)return
+   const ticket=getTicket()
+   if(ticket&&ticket===verified.current)return
+   verified.current='';restoreRequest.current=null;setDB(null)
+   window.dispatchEvent(new Event('soma-signout'))
+   if(ticket)restoreSession()
+   else{setRestoring(false);setRestoreError(false);setFlow({});setPage('Topics')}
+  }
+  restoreSession()
+  window.addEventListener('storage',storageChanged)
+  window.addEventListener('online',check)
+  window.addEventListener('focus',check)
   document.addEventListener('visibilitychange',check)
   const timer=setInterval(check,60000)
-  return ()=>{alive=false;clearInterval(timer);document.removeEventListener('visibilitychange',check)}
- },[me])
- function logout(){window.dispatchEvent(new Event('soma-signout'));const t=sessionStorage.getItem('soma');sessionStorage.removeItem('soma');sessionStorage.removeItem('quiz');sessionStorage.removeItem('deadline');setDB(null);changeFilter('All');go('Topics');api('logout',{},t).catch(e=>e.message!=='Sign in again'&&setNote('Signed out here. Server session expires automatically.'))}
- useEffect(()=>{if(sessionStorage.getItem('soma'))act('state',{},'');api('catalog').then(d=>setRates(d.prices)).catch(()=>setNote('Offline • displayed prices may be out of date.'))},[])
+  return ()=>{alive=false;clearInterval(timer);window.removeEventListener('storage',storageChanged);window.removeEventListener('online',check);window.removeEventListener('focus',check);document.removeEventListener('visibilitychange',check)}
+ },[])
+ function logout(){
+  const t=getTicket();clearTicket(t);verified.current='';restoreRequest.current=null
+  window.dispatchEvent(new Event('soma-signout'))
+  try{sessionStorage.removeItem('quiz');sessionStorage.removeItem('deadline')}catch{}
+  setDB(null);setRestoring(false);setRestoreError(false);changeFilter('All');go('Topics')
+  if(t)api('logout',{},t).catch(e=>!isSessionInvalid(e)&&setNote('Signed out on this device. Could not reach the server to revoke this session.'))
+ }
+ useEffect(()=>{api('catalog').then(d=>setRates(d.prices)).catch(()=>setNote('Connection unavailable • displayed prices may be out of date.'))},[])
  const login=flow.login&&!me
  const studying=flow.action==='learn',practice=flow.action==='practice'
  const considering=studying||practice
@@ -210,6 +285,7 @@ export default function School(){
    </div>
  }
 
+ if(restoring)return <main className="narrow" style={{margin:'32px auto',padding:16}}><div className="card" role="status"><h2>{restoreError?'Connection interrupted':'Restoring your session…'}</h2><p>{restoreError?'Your login is still saved. Reconnect to continue without entering your passkey again.':'Opening your Soma Maths account.'}</p>{restoreError&&<div className="row"><button onClick={restoreSession}>Try again</button><button className="plain" onClick={logout}>Sign out</button></div>}</div></main>
  return <div className={'shell'+(compact?' compact':'')}>
  {open&&<button className="shade" tabIndex={-1} aria-label="Close navigation" onClick={()=>setOpen(false)}/>}
  <aside id="navigation" ref={drawer} role={open?'dialog':undefined} aria-modal={open||undefined} aria-label="School menu" className={open?'open':''}>
