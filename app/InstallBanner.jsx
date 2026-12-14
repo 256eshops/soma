@@ -4,7 +4,7 @@ import {Download,Share,X} from 'lucide-react'
 import {mobilePlatform,embeddedBrowser,installedMode,recentlyDismissed,ownInstalledApp,DISMISS_KEY} from '../lib/install.mjs'
 
 export default function InstallBanner(){
- const [mobile,setMobile]=useState(''),[installed,setInstalled]=useState(false)
+ const [mobile,setMobile]=useState(''),[installed,setInstalled]=useState(false),[checked,setChecked]=useState(false)
  const [dismissed,setDismissed]=useState(true),[prompt,setPrompt]=useState(null)
  const [help,setHelp]=useState(false),[embedded,setEmbedded]=useState(false)
  const [busy,setBusy]=useState(false),[status,setStatus]=useState('')
@@ -22,27 +22,27 @@ export default function InstallBanner(){
   checkDismissal()
   async function check(){
    const id=++checkId
-   if(installedMode(nav,match)||nativeInstalled.current){setInstalled(true);return}
+   if(installedMode(nav,match)||nativeInstalled.current){setInstalled(true);setChecked(true);return}
    if(os&&typeof nav.getInstalledRelatedApps==='function'){
     try{
      const apps=await nav.getInstalledRelatedApps()
      if(!alive||id!==checkId)return
-     setInstalled(nativeInstalled.current||installedMode(nav,match)||ownInstalledApp(apps,location.origin))
+     setInstalled(nativeInstalled.current||installedMode(nav,match)||ownInstalledApp(apps,location.origin));setChecked(true)
      return
     }catch{/* A browser without this API can only detect installed display mode. */}
    }
-   if(alive&&id===checkId)setInstalled(nativeInstalled.current||installedMode(nav,match))
+   if(alive&&id===checkId){setInstalled(nativeInstalled.current||installedMode(nav,match));setChecked(true)}
   }
   function available(event){
    if(!os)return
    event.preventDefault()
    nativeInstalled.current=false
    ++checkId
-   setInstalled(false);setPrompt(event);setStatus('')
+   setInstalled(false);setChecked(true);setPrompt(event);setStatus('')
   }
   function completed(){
    nativeInstalled.current=true;++checkId
-   setInstalled(true);setPrompt(null);setHelp(false)
+   setInstalled(true);setChecked(true);setPrompt(null);setHelp(false)
   }
   function resume(){if(document.visibilityState==='visible')check()}
   window.addEventListener('beforeinstallprompt',available)
@@ -81,7 +81,7 @@ export default function InstallBanner(){
    setHelp(true);setStatus('Use your browser menu to install Soma.')
   }finally{setPrompt(null);setBusy(false)}
  }
- if(!mobile||installed||dismissed)return null
+ if(!checked||!mobile||installed||dismissed)return null
  return <section className="install-banner" aria-label="Install Soma Maths">
   <div className="install-row">
    <img src="/soma.svg" alt="" width="48" height="48"/>
