@@ -66,11 +66,22 @@ function offlineClient(){
    leaving=true
    try{sessionStorage.setItem('soma.failover.attempt:'+target,'1')}catch{}
    location.replace(target)
-  }else if(same&&same!==location.href)location.replace(same)
-  else location.reload()
+  }else retryCurrent()
  })
+ // Changing only the hash on an offline document does not fetch the app.
+ // Update the route and explicitly reload; do not leave the user on this page.
+ function retryCurrent(){
+  if(leaving)return
+  leaving=true
+  if(same&&same!==location.href){
+   try{history.replaceState(history.state,'',same)}
+   catch{location.replace(same);return}
+  }
+  location.reload()
+ }
  if(!legacy||!target){
-  status.textContent='Soma Maths cannot connect right now. Check your internet connection and try again.'
+  status.textContent='Soma Maths cannot connect right now. Your previous question is remembered. Check your connection and try again.'
+  window.addEventListener('online',retryCurrent,{once:true})
   return
  }
  const key='soma.failover.attempt:'+target
@@ -101,13 +112,25 @@ function offlineResponse(){
  {status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'}})
 }
 async function navigateOnline(request){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000)
- try{
-  const response=await fetch(request,{signal:controller.signal})
-  if([403,451,502,503,504].includes(response.status))return offlineResponse()
-  return response
- }catch{return offlineResponse()}
- finally{clearTimeout(timer)}
+ // A brief mobile handover or wake from sleep can interrupt a document fetch.
+ // Retry transient failures once, but do not retry explicit access blocks.
+ for(let attempt=0;attempt<2;attempt++){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),attempt===0?10000:15000)
+  const abort=()=>controller.abort()
+  request.signal?.addEventListener('abort',abort,{once:true})
+  try{
+   if(request.signal?.aborted)return offlineResponse()
+   const response=await fetch(request,{signal:controller.signal})
+   if([403,451].includes(response.status))return offlineResponse()
+   if(![502,503,504].includes(response.status))return response
+  }catch{
+   if(request.signal?.aborted)return offlineResponse()
+  }finally{
+   clearTimeout(timer)
+   request.signal?.removeEventListener('abort',abort)
+  }
+ }
+ return offlineResponse()
 }
 self.addEventListener('fetch',event=>{
  const request=event.request
