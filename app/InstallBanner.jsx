@@ -84,8 +84,8 @@ export default function InstallBanner(){
  if(!checked||!mobile||installed||dismissed)return null
  return <section className="install-banner" aria-label="Install Soma Maths">
   <div className="install-row">
-   <img src="/soma.svg" alt="" width="48" height="48"/>
-   <div className="install-copy"><strong>Install Soma Maths</strong><span>Open directly from your home screen.</span></div>
+   <img src="/soma.svg" alt="" width="30" height="30"/>
+   <div className="install-copy"><strong>Install Soma Maths</strong><span>Add to home screen</span></div>
    <button className="install-primary" type="button" onClick={install} disabled={busy} aria-expanded={!prompt?help:undefined}><Download size={16}/>{busy?'Opening…':'Install'}</button>
    <button className="install-close" type="button" aria-label="Dismiss installation banner" onClick={dismiss}><X size={19}/></button>
   </div>
