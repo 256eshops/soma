@@ -2422,7 +2422,7 @@
         ],
         "read": "Find dy/dx at t = 4.",
         "setup": [
-          "\\frac{dy}{dx}=\\frac{33t^2}{24t}=\\frac{9t}{8}"
+          "\\frac{dy}{dx}=\\frac{9t^2}{8t}=\\frac{9t}{8}"
         ],
         "method": "Divide dy/dt by dx/dt.",
         "missteps": [
