@@ -29,3 +29,7 @@ On HTTPS, Soma is installable as a standalone progressive web app. The mobile ba
 ## Brand assets and link previews
 
 The browser uses the Soma SVG favicon and PNG/ICO fallbacks. The installed PWA uses its 192px, 512px and maskable icons. Supported Apple portrait device sizes have generated launch PNGs; other devices use the OS launch screen and the app's branded first paint. The main website exposes absolute Open Graph and Twitter Card image URLs derived from the request host; /social/soma-v2.png is a public 1200 × 630 PNG. Question links retain their own dynamic previews. No database calls or login are needed for the images. Social platforms may cache previews; share a new link or refresh the platform's cache if needed.
+
+## Question preview image delivery
+
+Free questions get pre-rendered 800 × 420 PNGs at /share/free/:topic/:slot/question.png. Member question previews use /share/preview.png with only deliberately shared prompt/choice data. The renderer compresses PNGs when Next's optional Sharp optimizer is installed. It falls back to a simpler card if layout rendering fails, and keeps the original PNG if compression is unavailable. New share links use v=3 to avoid stale social previews. Old share links and /share/image URLs remain valid. Image byte sizes and WhatsApp display should be verified after deployment.
