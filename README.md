@@ -21,3 +21,7 @@ Open People, select Add user and enter the student's name and optional class. Ch
 ## Operations
 
 Roles control access to enrolments, analytics, content and finance. Give staff the minimum permissions required. Student practice is saved for signed-in users. Payments are handled externally. Receipt entries and access grants are separate.
+
+## Mobile installation
+
+On HTTPS, Soma is installable as a standalone progressive web app. The mobile banner uses the browser's native installation prompt when available and explains Add to Home Screen otherwise. It hides in standalone mode, after a supported installation event, or if the browser reports the same installed PWA. Dismissal lasts 24 hours. iOS Safari does not expose reliable installed-app detection from ordinary browser tabs. The service worker never caches authenticated responses, student information or Supabase calls; internet access is required for lessons and practice. No database changes are required.
