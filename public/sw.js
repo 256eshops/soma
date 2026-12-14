@@ -35,9 +35,8 @@ function recoveryTarget(href,record){
 function offlineClient(){
  const legacy=location.origin==='https://somamath.vercel.app'
  const status=document.getElementById('recovery-status')
- const alternate=document.getElementById('alternate')
  const retry=document.getElementById('retry')
- let running=false
+ let running=false,leaving=false
  function saved(){
   for(const name of ['sessionStorage','localStorage']){
    try{const value=JSON.parse(window[name].getItem('soma.resume.v1'));if(value&&Number.isFinite(value.at)&&Date.now()-value.at>=0&&Date.now()-value.at<7*86400000)return value}catch{}
@@ -58,39 +57,47 @@ function offlineClient(){
   const detail=topic?[topic,slot&&('Question '+slot),!slot&&page].filter(Boolean).join(' · '):page||'Topic library'
   previous.textContent='Previous page: '+detail
  }
- retry.addEventListener('click',()=>{
-  if(same&&same!==location.href)location.replace(same)
+ // Manual retry must not depend on the health probe or the blocked host.
+ if(target)retry.href=target
+ else if(same)retry.href=same
+ retry.addEventListener('click',event=>{
+  event.preventDefault()
+  if(target){
+   leaving=true
+   try{sessionStorage.setItem('soma.failover.attempt:'+target,'1')}catch{}
+   location.replace(target)
+  }else if(same&&same!==location.href)location.replace(same)
   else location.reload()
  })
  if(!legacy||!target){
   status.textContent='Soma Maths cannot connect right now. Check your internet connection and try again.'
   return
  }
- alternate.hidden=false
  const key='soma.failover.attempt:'+target
- async function tryAlternate(manual=false){
-  if(running)return
-  if(!manual){try{if(sessionStorage.getItem(key)){status.textContent='The alternate site was already tried in this tab. Retry manually if your connection has improved.';return}}catch{}}
-  running=true;alternate.disabled=true
+ async function tryAlternate(){
+  if(running||leaving)return
+  try{if(sessionStorage.getItem(key)){status.textContent='The alternate site was already tried in this tab. Tap Try again to open it manually.';return}}catch{}
+  running=true
   status.textContent='Checking the alternative Soma Maths address…'
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000)
   try{
    const res=await fetch('https://somamath.agents256.com/api/soma-health',{mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal})
    if(!res.ok||(await res.text()).trim()!=='soma-ok-v1')throw Error('Unavailable')
+   if(leaving)return
    try{sessionStorage.setItem(key,'1')}catch{}
    status.textContent='Connected. Opening your previous page on the new address…'
    location.replace(target)
   }catch{
-   status.textContent='Neither Soma Maths address could be reached. No further automatic redirects will be made. Check your connection or try again manually.'
-  }finally{clearTimeout(timer);running=false;alternate.disabled=false}
+   if(!leaving)status.textContent='Neither Soma Maths address could be reached. Tap Try again to open the new address directly. No further automatic redirects will be made.'
+  }finally{clearTimeout(timer);running=false}
  }
- alternate.addEventListener('click',()=>tryAlternate(true))
  tryAlternate()
 }
 
 function offlineResponse(){
+ const retryHref=self.location.origin==='https://somamath.vercel.app'?'https://somamath.agents256.com/':'/'
  const script='const resumeTarget='+resumeTarget.toString()+';const recoveryTarget='+recoveryTarget.toString()+';('+offlineClient.toString()+')()'
- return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#414ddc"><title>Soma Maths · Connection unavailable</title><style>body{font:17px/1.5 system-ui;color:#151f3c;background:#f6f8fc;padding:28px;max-width:560px;margin:0 auto}h1{line-height:1.2}p{color:#59667f}button{font:inherit;font-weight:650;background:#414ddc;color:white;border:0;border-radius:12px;padding:12px 18px;margin:5px 5px 5px 0;min-height:44px}button:disabled{opacity:.6}button[hidden]{display:none}#alternate{background:white;color:#3442ce;border:1px solid #d9dfed}</style></head><body><h1>Connection unavailable</h1><p id="previous-page"></p><p id="recovery-status" role="status">Checking your connection…</p><button id="retry" type="button">Try again</button><button id="alternate" type="button" hidden>Try alternative address</button><noscript><p>Reconnect to the internet and reload this page.</p></noscript><script>'+script+'</script></body></html>',
+ return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#414ddc"><title>Soma Maths · Connection unavailable</title><style>body{font:17px/1.5 system-ui;color:#151f3c;background:#f6f8fc;padding:28px;max-width:560px;margin:0 auto}h1{line-height:1.2}p{color:#59667f}a.retry{display:inline-block;text-decoration:none;box-sizing:border-box;font:inherit;font-weight:650;background:#414ddc;color:white;border:0;border-radius:12px;padding:12px 18px;margin:5px 5px 5px 0;min-height:44px}</style></head><body><h1>Connection unavailable</h1><p id="previous-page"></p><p id="recovery-status" role="status">Checking your connection…</p><a class="retry" id="retry" href="'+retryHref+'">Try again</a><noscript><p>Reconnect to the internet and reload this page.</p></noscript><script>'+script+'</script></body></html>',
  {status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'}})
 }
 async function navigateOnline(request){
