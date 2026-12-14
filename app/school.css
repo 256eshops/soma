@@ -527,13 +527,12 @@ details.whatsapp-help>summary,details.whatsapp-help[open]>summary{
 .applied-question li::marker,.quality-levels li::marker{font-weight:800;color:var(--accent)}
 .applied-question .small{font-weight:600}
 .quality-levels li{font-size:.9rem}
-.question-share{margin-top:14px;display:grid;justify-items:start}
-.question-share button,.question-share a{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#eef0ff;color:#3543be;border:0;border-radius:12px;font-size:.86rem;font-weight:700;text-decoration:none;padding:10px 14px;min-height:44px}
-.question-share .share-toggle[aria-expanded=true],.question-share button:hover{background:#e2e6ff}
-.share-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;width:100%}
-.share-actions a{background:#08785b;color:white}
-.share-actions small{width:100%;color:#506079;font-size:.81rem;line-height:1.55}
-.share-actions textarea{width:100%;font-size:16px}
+.question-share{margin-top:14px;display:grid;justify-items:start;gap:8px}
+.question-share .share-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#eef0ff;color:#3543be;border:0;border-radius:12px;font-size:.86rem;font-weight:700;padding:10px 14px;min-height:44px}
+.question-share .share-toggle:hover{background:#e2e6ff}
+.share-fallback{width:100%;min-width:0}
+.share-fallback small{color:#506079;font-size:.81rem}
+.share-fallback input{width:100%;font-size:16px;margin:6px 0 0}
 
 /* Compact mobile installation invitation; keep tap targets accessible. */
 .install-banner{max-width:760px;display:block;background:white;border:1px solid #d9dfed;border-radius:12px;padding:3px 8px;margin:0 auto 10px;box-shadow:0 3px 13px #14266505}
