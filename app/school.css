@@ -534,3 +534,29 @@ details.whatsapp-help>summary,details.whatsapp-help[open]>summary{
 .share-actions a{background:#08785b;color:white}
 .share-actions small{width:100%;color:#506079;font-size:.81rem;line-height:1.55}
 .share-actions textarea{width:100%;font-size:16px}
+
+/* Mobile installation invitation: inline, never covers lessons or controls. */
+.install-banner{display:none}
+@media (max-width:1100px){
+ .install-banner{display:block;background:white;border:1px solid #d9dfed;border-radius:16px;padding:12px;margin:0 0 18px;box-shadow:0 3px 13px #14266505}
+ .install-row{display:flex;align-items:center;gap:10px}
+ .install-row>img{width:44px;height:44px;flex:none}
+ .install-copy{flex:1;min-width:0;display:grid;gap:4px}
+ .install-copy strong{font-size:.94rem;color:var(--ink);line-height:1.25}
+ .install-copy span{font-size:.77rem;color:var(--grey);line-height:1.35}
+ .install-banner .install-primary{padding:10px 12px;min-height:44px;gap:5px;white-space:nowrap;font-size:.81rem}
+ .install-banner .install-close{background:transparent;color:var(--grey);padding:0;width:44px;min-height:44px;flex:none}
+ .install-help{background:var(--light);padding:10px 12px;border-radius:10px;margin-top:10px}
+ .install-help p,.install-status{margin:5px 0;font-size:.84rem;line-height:1.55;color:var(--ink)}
+ .install-status{margin-top:9px}
+}
+@media(max-width:390px){
+ .install-row{gap:6px}
+ .install-row>img{width:36px;height:36px}
+ .install-banner{padding:9px}
+ .install-banner .install-primary{padding:8px 9px}
+ .install-copy strong{font-size:.85rem}
+ .install-copy span{font-size:.72rem}
+ .install-primary svg{display:none}
+}
+@media(display-mode:standalone){.install-banner{display:none!important}}
