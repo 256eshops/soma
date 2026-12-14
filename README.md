@@ -25,3 +25,7 @@ Roles control access to enrolments, analytics, content and finance. Give staff t
 ## Mobile installation
 
 On HTTPS, Soma is installable as a standalone progressive web app. The mobile banner uses the browser's native installation prompt when available and explains Add to Home Screen otherwise. It hides in standalone mode, after a supported installation event, or if the browser reports the same installed PWA. Dismissal lasts 24 hours. iOS Safari does not expose reliable installed-app detection from ordinary browser tabs. The service worker never caches authenticated responses, student information or Supabase calls; internet access is required for lessons and practice. No database changes are required.
+
+## Brand assets and link previews
+
+The browser uses the Soma SVG favicon and PNG/ICO fallbacks. The installed PWA uses its 192px, 512px and maskable icons. Supported Apple portrait device sizes have generated launch PNGs; other devices use the OS launch screen and the app's branded first paint. The main website exposes absolute Open Graph and Twitter Card image URLs derived from the request host; /social/soma-v2.png is a public 1200 × 630 PNG. Question links retain their own dynamic previews. No database calls or login are needed for the images. Social platforms may cache previews; share a new link or refresh the platform's cache if needed.
