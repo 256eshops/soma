@@ -181,10 +181,11 @@ export default function School(){
   }finally{setBusy(false)}
  }
  async function auth(action,d){
+  let issued=''
   setBusy(true);setNote('')
   try{
    const {ticket}=await api(action,d,'')
-   saveTicket(ticket);verified.current=''
+   saveTicket(ticket);issued=ticket;verified.current=''
    const data=await api('state',{},ticket)
    if(ticket!==getTicket())return
    verified.current=ticket;setDB(data);setRestoring(false);setRestoreError(false)
@@ -192,7 +193,8 @@ export default function School(){
    else if(data.me.kind==='student'&&flow.action)navigate({...flow,login:false},true)
    else go(data.me.kind==='student'?'Topics':'Overview')
   }catch(e){
-   if(getTicket()){setRestoring(true);setRestoreError(true)}
+   if(issued&&getTicket()===issued&&isSessionInvalid(e))invalidate(issued)
+   else if(issued&&getTicket()===issued){setRestoring(true);setRestoreError(true)}
    else setNote(e.message)
   }finally{setBusy(false)}
  }
