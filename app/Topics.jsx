@@ -1,4 +1,5 @@
 import ShareQuestion from './ShareQuestion'
+import {rememberPage} from '../lib/resume.mjs'
 import {questionOrder} from '../lib/share.mjs'
 import {QuestionHint} from './Coach'
 import {schoolOffer} from '../lib/access.mjs'
@@ -91,7 +92,7 @@ function NumberEntry({item,onSubmit,disabled,draft,write}){
  {!item.picked&&<button className="advance" disabled={disabled}>Check answer <Check size={17}/></button>}
  </form>
 }
-export function TopicTest({shared={},go,user,topic,choose,member,school,rowsCount,guided,prices,cash}){
+export function TopicTest({remember=false,shared={},go,user,topic,choose,member,school,rowsCount,guided,prices,cash}){
  const run=useRef(null)
  const [failed,fail]=useState([]),[saving,save]=useState(0)
  function record(payload){
@@ -153,6 +154,10 @@ export function TopicTest({shared={},go,user,topic,choose,member,school,rowsCoun
  },[picked,index])
  const [review,setReview]=useState(null)
  const current=review??index,active=questions[current],selected=written?active.picked:answers[current]
+ useEffect(()=>{
+  if(!remember||opening||busy||mode==='book'||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
+  rememberPage('#'+topic.id+'/test/'+series+'/'+(order[current]+1),'Topics',location.hash)
+ },[remember,opening,busy,mode,member,shared.series,series,message,topic.id,order[current],active?.code])
 
  const more=member&&<div className="practice-menu">
   <label>More practice
