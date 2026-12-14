@@ -1,4 +1,5 @@
 import {ImageResponse} from 'next/og'
+import BrandMark from '../../BrandMark'
 import {questionPreview} from '../../../lib/question-preview.mjs'
 import {titleFor} from '../../../lib/counts.mjs'
 
@@ -25,7 +26,7 @@ export function GET(request){
   <div style={{display:'flex',width:'100%',height:'100%',background:'#f6f8fc',color:colours.ink,padding:'18px 48px',flexDirection:'column',fontFamily:'sans-serif'}}>
    <div style={{...flex,justifyContent:'space-between',marginBottom:8}}>
     <div style={{...flex,gap:12}}>
-     <div style={{...flex,justifyContent:'center',width:38,height:38,borderRadius:11,background:colours.violet,color:'white',fontWeight:700,fontSize:25}}>S</div>
+     <BrandMark size={38}/>
      <div style={{fontSize:27,fontWeight:700}}>Soma Maths</div>
     </div>
     <div style={{fontSize:23,color:colours.grey}}>A-Level Principal Mathematics</div>
