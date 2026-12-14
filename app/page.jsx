@@ -1,4 +1,5 @@
 'use client'
+import InstallBanner from './InstallBanner'
 import {pages} from '../lib/operations.mjs'
 import {Directory,Roles,Assignments,Audit} from './Directory'
 import {Dashboard,Report,Learners,ProgressReport} from './Reports'
@@ -220,6 +221,7 @@ export default function School(){
  <div className="crumb"><span>{learner?'A-Level Maths':me?.role_label||labels[role]}</span><ChevronRight size={14}/><b>{page==='Topics'&&!inList?login?'Sign in':({test:'Test yourself',practice:'Practice pass',learn:'Maths school',mark:'Mark my work'}[flow.action]):label(page)}</b></div>
  <div className="spacer"/>{me?<button className="plain" aria-label="Refresh" disabled={busy} onClick={()=>act('state',{},'Up to date')}><RefreshCw size={17}/></button>:<button className="signin" onClick={()=>go('Sign in')}>Sign in<ArrowUpRight size={16}/></button>}</header>
  <div className="wrap">
+ <InstallBanner/>
 
  {note&&<div className="notice row" role="status">{note}<button aria-label="Dismiss" className="link" onClick={()=>setNote('')}><X size={19}/></button></div>}
  {me?.rotate||page==='Account'||page==='Sign in'?<Account {...ctx} auth={auth}/>:!learner?<Staff {...ctx} key={page}/>:page==='Topics'?renderTopic():page==='Mark My Work'?<MarkWork {...ctx}/>:page==='Health Check'?<Health {...ctx}/>:page==='Overview'&&me?<div className="ops"><ProgressReport {...ctx}/><details className="card"><summary>Diagnostic check</summary><p>{me.health?'Last score '+me.health.scores.reduce((a,b)=>a+Number(b),0)+' of 6':'Try six questions to find your starting point.'}</p><button onClick={()=>go('Health Check')}>Open diagnostic</button></details></div>:<Lessons {...ctx} key={page}/>}
