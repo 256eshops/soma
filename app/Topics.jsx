@@ -7,16 +7,12 @@ import {schoolOffer} from '../lib/access.mjs'
 import {nextFocus,promise} from '../lib/foundations.mjs'
 import {QuizOffers} from './PracticePass'
 import {TopicArt} from './TopicArt'
-import {readValue,writtenQuiz} from '../lib/written.mjs'
 import {counts,TOPIC_SIZE,ROUNDS,titleFor,following} from '../lib/counts.mjs'
 import {Maths} from './Maths'
 import Worked from './Worked'
 import {useRef,useEffect,useState} from 'react'
 import {BookOpen,ChevronRight,ClipboardCheck,GraduationCap,PenLine,X,CheckCircle2,Search,ArrowRight,Check,RotateCcw} from 'lucide-react'
 import {api,memberSet} from '../lib/api'
-import dynamic from 'next/dynamic'
-import {reference} from '../lib/chapters.mjs'
-const BookPractice=dynamic(()=>import('./BookPractice'),{ssr:false,loading:()=> <p>Opening book practice…</p>})
 import {quizFor,FREE_COUNT,SET_COUNT,CHALLENGE} from '../lib/topic-quiz.mjs'
 
 export function TopicList({rows,filter,changeFilter,select,done,member=false,passLabel,openPass,openSchool,search='',setSearch}){
@@ -76,23 +72,6 @@ export function TopicMenu({topic,choose,close,member,school,prices,cash}){
   </button>)}</div>
  </dialog>
 }
-function NumberEntry({item,onSubmit,disabled,draft,write}){
- const [error,warn]=useState(false)
- return <form className="number-entry" onSubmit={e=>{
-  e.preventDefault()
-  if(disabled||item.picked)return
-  if(readValue(draft)===null){warn(true);return}
-  onSubmit(draft.trim())
- }}>
- <label htmlFor="result">Your answer</label>
- <div className="numeric-line">
- <input id="result" type="text" inputMode="text" spellCheck={false} autoComplete="off" required disabled={disabled||!!item.picked}
-  value={draft} maxLength={32} onChange={e=>{write(e.target.value);warn(false)}} placeholder="Enter a number or fraction" aria-invalid={error} aria-describedby="number-hint"/>
- {item.unit&&<span>{item.unit}</span>}</div>
- <p className="small" id="number-hint">{error?'Use digits, a decimal or a fraction such as 3/4. Leave out the units.':item.picked?(item.correct?'Correct answer':'Check your working below'):'Work on paper first. Enter just the value.'}</p>
- {!item.picked&&<button type="submit" className="advance" disabled={disabled}>Check answer <Check size={17}/></button>}
- </form>
-}
 export function TopicTest({remember=false,shared={},go,user,topic,choose,member,school,rowsCount,guided,prices,cash}){
  const run=useRef(null)
  const [failed,fail]=useState([]),[saving,save]=useState(0)
@@ -105,43 +84,39 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
   setAnswers([...answers,value])
   if(!user)return
   run.current??=crypto.randomUUID()
-  const raw=series&&!written?rows[order[index]][[item.answer,...item.distractors].indexOf(value)+1]:value
-  record({id:topic.id,series,run:run.current,slot:order[index],value:raw})
+  record({id:topic.id,series,run:run.current,slot:order[index],value,bank:'book-2027'})
  }
- const [mode,change]=useState('free'),[rows,update]=useState(null)
+ const [rows,update]=useState(null)
  const [busy,loading]=useState(false),[message,warn]=useState('')
  const [answers,setAnswers]=useState([]),[index,setIndex]=useState(0)
- const [series,setSeries]=useState(0),[draft,write]=useState('')
+ const [series,setSeries]=useState(0)
  function reset(){
-  run.current=null;write('');setAnswers([]);setIndex(0);setReview(null);warn('');window.scrollTo(0,0)
+  run.current=null;setAnswers([]);setIndex(0);setReview(null);warn('');window.scrollTo(0,0)
  }
  async function start(n){
   if(busy)return
   warn('')
-  if(!n){reset();update(null);setSeries(0);change('free');return}
+  if(!n){reset();update(null);setSeries(0);return}
   if(!member)return
   loading(true)
   try{
    const data=await memberSet(topic.id,n)
-   reset();update(data);setSeries(n);change('member')
+   reset();update(data);setSeries(n)
   }catch(e){warn(e.name==='TimeoutError'?'Connection timed out. Try again.':e.message)}
   finally{loading(false)}
  }
  useEffect(()=>{
-  if(!member&&series){reset();update(null);setSeries(0);change('free')}
+  if(!member&&series){reset();update(null);setSeries(0)}
  },[member,series])
  const [opening,setOpening]=useState(!!shared.series)
  useEffect(()=>{
   if(opening&&member)start(shared.series).finally(()=>setOpening(false))
  },[opening,member])
- const written=series>CHALLENGE
  const order=questionOrder(rows?.length||FREE_COUNT,series===shared.series?shared.slot:0)
- const inputs=[]
- answers.forEach((v,i)=>{inputs[order[i]]=v})
- const original=written?writtenQuiz(topic.id,rows,series,inputs):quizFor(topic.id,rows,series)
+ const original=quizFor(topic.id,rows,series)
  const questions=order.map(i=>original[i])
  const item=questions[index],picked=answers[index],last=index===questions.length-1
- const isRight=(q,k)=>written?q.correct:q.answer===answers[k]
+ const isRight=(q,k)=>q.answer===answers[k]
  const total=questions.filter(isRight).length
  const next=following(series)
  const focus=!member&&last&&picked?nextFocus(questions,answers):null
@@ -154,36 +129,32 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
   if(rect.top>window.innerHeight-185)feedback.current.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  },[picked,index])
  const [review,setReview]=useState(null)
- const current=review??index,active=questions[current],selected=written?active.picked:answers[current]
+ const current=review??index,active=questions[current],selected=answers[current]
  useEffect(()=>{
-  if(!remember||opening||busy||mode==='book'||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
+  if(!remember||opening||busy||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
   rememberPage('#'+topic.id+'/test/'+series+'/'+(order[current]+1),'Topics',location.hash)
- },[remember,opening,busy,mode,member,shared.series,series,message,topic.id,order[current],active?.code])
+ },[remember,opening,busy,member,shared.series,series,message,topic.id,order[current],active?.code])
 
  const lastTracked=useRef('')
  useEffect(()=>{
-  if(!remember||opening||busy||mode==='book'||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
+  if(!remember||opening||busy||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
   const key=topic.id+':'+series+':'+order[current]
   if(lastTracked.current===key)return
   lastTracked.current=key
   trackQuestion(topic.id,series,order[current])
- },[remember,opening,busy,mode,member,shared.series,series,message,topic.id,order[current],active?.code])
+ },[remember,opening,busy,member,shared.series,series,message,topic.id,order[current],active?.code])
 
  const more=member&&<div className="practice-menu">
   <label>More practice
-   <select disabled={busy} value={series} onChange={e=>{
-    if(e.target.value==='book'){change('book');window.scrollTo(0,0)}
-    else start(Number(e.target.value))
-   }}>
+   <select disabled={busy} value={series} onChange={e=>start(Number(e.target.value))}>
     <option value={0}>Free test · 5 questions</option>
     <option value={CHALLENGE}>Topic challenge · 5 questions</option>
-    <optgroup label="Write your answer · 75 questions">
-     {Array.from({length:ROUNDS},(_,i)=><option key={i} value={i+1+CHALLENGE}>Written set {i+1} · 5 questions</option>)}
+    <optgroup label="Multiple-choice practice · 75 questions">
+     {Array.from({length:ROUNDS},(_,i)=><option key={i} value={i+1+CHALLENGE}>Practice set {i+1} · 5 questions</option>)}
     </optgroup>
     <optgroup label="Multiple-choice drills · 15 questions">
     {Array.from({length:SET_COUNT},(_,i)=><option key={i} value={i+1}>Drill {i+1} · 3 questions</option>)}
     </optgroup>
-    <option value="book">Practise with my textbook</option>
    </select>
   </label>
   {busy&&<span role="status">Opening practice…</span>}
@@ -192,7 +163,6 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
  if(shared.series&&!member)return <section className="card"><h2>{topic.title}</h2><p>This shared question is included in the Practice pass and Soma Maths school.</p>
  {!user&&<button onClick={()=>go('Sign in')}>Sign in to answer</button>} <button className="plain" onClick={()=>choose('practice')}>View practice pass</button> <button className="link" onClick={()=>choose('test')}>Try five free questions</button></section>
  if(opening||(!series&&message&&shared.series))return <section className="card"><p role="status">{message||'Opening shared question…'}</p>{message&&<button onClick={()=>setOpening(true)}>Retry</button>}</section>
- if(mode==='book'&&member)return <BookPractice topic={topic} back={()=>change(series?'member':'free')} choose={choose}/>
  return <section className="quiz-layout">
   <div className="quiz-heading">
    <TopicArt id={topic.id}/><div><h1>{topic.title}</h1>
@@ -216,7 +186,7 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
     <div className="small">Show your working, then choose your final answer.</div>
    </div>:<h2><Maths>{active.question}</Maths></h2>}
    {guided&&!selected&&<QuestionHint item={active} key={active.code}/>}
-   {written?<NumberEntry key={active.code+String(!!active.picked)} item={active} draft={active.entered??draft} write={write} disabled={busy} onSubmit={v=>{write('');answer(v)}}/>:<div className="options">
+   <div className="options">
    {active.options.map((option,k)=>{
     const good=selected&&active.answer===option,chosen=selected===option
     return <button type="button" key={option} disabled={!!selected||busy} aria-label={option.replaceAll('$','')+(good?' correct':chosen?' incorrect':'')} className={'option'+(chosen?' picked':'')+(good?' correct':'')} onClick={()=>answer(option)}>
@@ -224,7 +194,7 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
      {good?<CheckCircle2 size={21}/>:chosen?<X size={20}/>:<i/>}
     </button>
    })}
-   </div>}
+   </div>
    <ShareQuestion key={active.code} item={active} topic={topic} series={series} slot={order[current]}/>
    {selected&&<div ref={feedback} className="answer-area">
     {user&&<small role="status">{saving?'Saving progress…':failed.length?'Some answers need saving':'Progress saved'}</small>}
@@ -240,6 +210,6 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
   </article>
   <QuizOffers {...{prices,member,school,cash,choose}} topics={rowsCount.topics}
    code={review===null&&focus?.index>=0?focus.code:active.code}/>
-  {picked&&last&&<p className="small">{reference(topic.id)}</p>}
+  {picked&&last&&<p className="small">SomaMath Principal Mathematics · Chapter {Number(topic.id.slice(1))} · Guided solutions edition</p>}
  </section>
 }

@@ -1,0 +1,3701 @@
+{
+  "T01": [
+    {
+      "why": "Multiply trays per crate by number of crates.",
+      "skill": "How many trays are in a bay?",
+      "answer": "80 trays",
+      "question": "A produce store in Kabale packs 16 trays per crate and 5 crates per bay. How many trays are in a bay?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "16\\times5=80"
+        ],
+        "read": "How many trays are in a bay?",
+        "setup": [
+          "N=xy"
+        ],
+        "method": "Multiply trays per crate by number of crates.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 80 trays."
+      },
+      "sourceId": "01.001",
+      "distractors": [
+        "21 trays",
+        "160 trays"
+      ]
+    },
+    {
+      "why": "Use Pythagoras and simplify the radical.",
+      "skill": "Find the exact length of its diagonal in cm.",
+      "answer": "$4\\sqrt2$",
+      "question": "A square mounting frame in Jinja has sides 4 cm. Find the exact length of its diagonal in cm.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "d=\\sqrt{32}=4\\sqrt2"
+        ],
+        "read": "Find the exact length of its diagonal in cm.",
+        "setup": [
+          "d^2=s^2+s^2"
+        ],
+        "method": "Use Pythagoras and simplify the radical.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is $4\\sqrt2$."
+      },
+      "sourceId": "01.002",
+      "distractors": [
+        "$8$",
+        "$4\\sqrt3$"
+      ]
+    },
+    {
+      "why": "Compound interest grows the current balance every year.",
+      "skill": "What is the final balance?",
+      "answer": "2019963.136 UGX",
+      "question": "A group in Bushenyi deposits UGX 1600000 at 6% annual compound interest for 4 years. What is the final balance? (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "B=1600000(1+0.06)^{4}"
+        ],
+        "read": "What is the final balance?",
+        "setup": [
+          "B=A(1+r)^t"
+        ],
+        "method": "Compound interest grows the current balance every year.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 2019963.136 UGX."
+      },
+      "sourceId": "01.063",
+      "distractors": [
+        "1984000 UGX",
+        "384000 UGX"
+      ]
+    },
+    {
+      "why": "Elapsed time divided by half-life gives the exponent.",
+      "skill": "Find the capacity after 9 months.",
+      "answer": "46.2493 Wh",
+      "question": "A backup battery in Mpigi starts with capacity 220 Wh, which halves every 4 months. Find the capacity after 9 months. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "C=220(1/2)^{9/4}"
+        ],
+        "read": "Find the capacity after 9 months.",
+        "setup": [
+          "C=C_0(1/2)^{t/h}"
+        ],
+        "method": "Elapsed time divided by half-life gives the exponent.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 46.2493 Wh."
+      },
+      "sourceId": "01.064",
+      "distractors": [
+        "0.4297 Wh",
+        "55 Wh"
+      ]
+    },
+    {
+      "why": "There are four compounding periods each year.",
+      "skill": "Find the maturity balance.",
+      "answer": "1485517.1055 UGX",
+      "question": "A school in Sembabule deposits UGX 1050000 for 5 years at 7% nominal annual interest compounded quarterly. Find the maturity balance. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "B=1050000(1+0.07/4)^{20}"
+        ],
+        "read": "Find the maturity balance.",
+        "setup": [
+          "B=A(1+r/4)^{4t}"
+        ],
+        "method": "There are four compounding periods each year.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 1485517.1055 UGX."
+      },
+      "sourceId": "01.125",
+      "distractors": [
+        "1472679.3172 UGX",
+        "1145147.3926 UGX"
+      ]
+    }
+  ],
+  "T02": [
+    {
+      "why": "Let width be x, then factor the area equation.",
+      "skill": "Find the width.",
+      "answer": "4 m",
+      "question": "A rectangular nursery in Iganga has area 28 m². Its length is 3 m more than its width. Find the width.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "(x-4)(x+7)=0\\Rightarrow x=4"
+        ],
+        "read": "Find the width.",
+        "setup": [
+          "x(x+3)=28"
+        ],
+        "method": "Let width be x, then factor the area equation.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4 m."
+      },
+      "sourceId": "02.001",
+      "distractors": [
+        "7 m",
+        "10 m"
+      ]
+    },
+    {
+      "why": "Add and subtract the two equations to isolate the first price.",
+      "skill": "Find the price of one bunch.",
+      "answer": "4000 UGX",
+      "question": "At a stall in Ntungamo, two bunches of vegetables and three fruit baskets cost UGX 17000. Three bunches and two baskets cost UGX 18000. Find the price of one bunch.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "x+y=7000,\\ x-y=1000\\Rightarrow x=4000"
+        ],
+        "read": "Find the price of one bunch.",
+        "setup": [
+          "2x+3y=17000,\\quad3x+2y=18000"
+        ],
+        "method": "Add and subtract the two equations to isolate the first price.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4000 UGX."
+      },
+      "sourceId": "02.002",
+      "distractors": [
+        "3000 UGX",
+        "7000 UGX"
+      ]
+    },
+    {
+      "why": "The square is nonnegative; maximum return occurs when it is zero.",
+      "skill": "At what batch count is return greatest?",
+      "answer": "7 batches",
+      "question": "A workshop in Moyo estimates net return (thousand UGX) as $P(x)=102-(x-7)^2$. At what batch count is return greatest?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "x=7"
+        ],
+        "read": "At what batch count is return greatest?",
+        "setup": [
+          "(x-h)^2=0"
+        ],
+        "method": "The square is nonnegative; maximum return occurs when it is zero.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 7 batches."
+      },
+      "sourceId": "02.063",
+      "distractors": [
+        "4 batches",
+        "10 batches"
+      ]
+    },
+    {
+      "why": "Subtract the first equation from the other two, then substitute.",
+      "skill": "Find the third unit price.",
+      "answer": "8 thousand UGX",
+      "question": "A school in Bundibugyo receives quotes in thousand UGX of 19, 39 and 41 for quantities (1,1,1), (2,1,3), (1,3,2). Find the third unit price.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "(20-2z)+\\frac{22-z}{2}+z=19\\Rightarrow z=8"
+        ],
+        "read": "Find the third unit price.",
+        "setup": [
+          "x+y+z=19,\\ x+2z=20,\\ 2y+z=22"
+        ],
+        "method": "Subtract the first equation from the other two, then substitute.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 8 thousand UGX."
+      },
+      "sourceId": "02.064",
+      "distractors": [
+        "4 thousand UGX",
+        "7 thousand UGX"
+      ]
+    },
+    {
+      "why": "Factor the cubic; each factor equals zero at a root.",
+      "skill": "Which are all three zero-error settings?",
+      "answer": "4, 6, 8",
+      "question": "A calibration unit in Zombo models error by $E(x)=x^3-18x^2+104x-192$. Which are all three zero-error settings?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "E(x)=0\\Rightarrow x=4,6,8"
+        ],
+        "read": "Which are all three zero-error settings?",
+        "setup": [
+          "E(x)=(x-4)(x-6)(x-8)"
+        ],
+        "method": "Factor the cubic; each factor equals zero at a root.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4, 6, 8."
+      },
+      "sourceId": "02.125",
+      "distractors": [
+        "4, 7, 8",
+        "5, 6, 9"
+      ]
+    }
+  ],
+  "T03": [
+    {
+      "why": "Average the corresponding coordinates.",
+      "skill": "Find their midpoint.",
+      "answer": "(7, 7)",
+      "question": "Two taps on a plan in Kisoro are A(4,3) and B(10,11). Find their midpoint.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "M=\\left(\\frac{4+10}2,\\frac{3+11}2\\right)"
+        ],
+        "read": "Find their midpoint.",
+        "setup": [
+          "M=\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2}\\right)"
+        ],
+        "method": "Average the corresponding coordinates.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is (7, 7)."
+      },
+      "sourceId": "03.001",
+      "distractors": [
+        "(10, 7)",
+        "(7, 11)"
+      ]
+    },
+    {
+      "why": "Equate the two y expressions.",
+      "skill": "Find their intersection.",
+      "answer": "(3, 10)",
+      "question": "Two paths in Pallisa follow $y=2x+4$ and $y=-x+13$. Find their intersection.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "3x=9\\Rightarrow x=3,\\ y=10"
+        ],
+        "read": "Find their intersection.",
+        "setup": [
+          "2x+4=-x+13"
+        ],
+        "method": "Equate the two y expressions.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is (3, 10)."
+      },
+      "sourceId": "03.002",
+      "distractors": [
+        "(4, 10)",
+        "(3, 11)"
+      ]
+    },
+    {
+      "why": "Use perpendicular point-to-line distance.",
+      "skill": "Find the shortest distance to the road.",
+      "answer": "2 m",
+      "question": "An access road in Kyenjojo is $3x+4y=14$. A store is at (4,3); coordinates are metres. Find the shortest distance to the road.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "D=\\frac{|3(4)+4(3)-14|}{5}"
+        ],
+        "read": "Find the shortest distance to the road.",
+        "setup": [
+          "D=\\frac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}"
+        ],
+        "method": "Use perpendicular point-to-line distance.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 2 m."
+      },
+      "sourceId": "03.063",
+      "distractors": [
+        "1.4286 m",
+        "10 m"
+      ]
+    },
+    {
+      "why": "Move two-fifths of the way along AB.",
+      "skill": "Find P.",
+      "answer": "(10, 7)",
+      "question": "A service corridor in Moroto joins A(4,3) and B(19,13). P divides AB internally in ratio 2:3. Find P.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P=(4,3)+\\frac25(15,10)"
+        ],
+        "read": "Find P.",
+        "setup": [
+          "P=A+\\frac25(B-A)"
+        ],
+        "method": "Move two-fifths of the way along AB.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is (10, 7)."
+      },
+      "sourceId": "03.064",
+      "distractors": [
+        "(13, 9)",
+        "(9, 6)"
+      ]
+    },
+    {
+      "why": "The three lines enclose a right triangle.",
+      "skill": "Find the enclosed area.",
+      "answer": "48 m²",
+      "question": "A drainage basin in Kole is bounded by $x=4$, $y=3$ and $2x+3y=41$. Coordinates are metres. Find the enclosed area.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "A=\\frac12(12)(8)"
+        ],
+        "read": "Find the enclosed area.",
+        "setup": [
+          "\\Delta x=12,\\quad\\Delta y=8"
+        ],
+        "method": "The three lines enclose a right triangle.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 48 m²."
+      },
+      "sourceId": "03.125",
+      "distractors": [
+        "96 m²",
+        "32 m²"
+      ]
+    }
+  ],
+  "T04": [
+    {
+      "why": "Evaluate each fraction using the same value of x.",
+      "skill": "Find their sum at x = 1.",
+      "answer": "1.1",
+      "question": "Equipment rates in Hoima are $\\frac{3}{x+4}$ and $\\frac{4}{x+7}$. Find their sum at x = 1. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "R(1)=\\frac{3}{5}+\\frac{4}{8}"
+        ],
+        "read": "Find their sum at x = 1.",
+        "setup": [
+          "R(x)=\\frac{3}{x+4}+\\frac{4}{x+7}"
+        ],
+        "method": "Evaluate each fraction using the same value of x.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 1.1."
+      },
+      "sourceId": "04.001",
+      "distractors": [
+        "0.5385",
+        "1.4"
+      ]
+    },
+    {
+      "why": "Clear denominators and substitute the root of the first factor.",
+      "skill": "Find P in $R=\\frac P{x+4}+\\frac Q{x+7}$.",
+      "answer": "3",
+      "question": "A pump response in Nakasongola is $R(x)=\\frac{7x+37}{(x+4)(x+7)}$. Find P in $R=\\frac P{x+4}+\\frac Q{x+7}$.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "x=-4:\\quad 9=3P"
+        ],
+        "read": "Find P in $R=\\frac P{x+4}+\\frac Q{x+7}$.",
+        "setup": [
+          "7x+37=P(x+7)+Q(x+4)"
+        ],
+        "method": "Clear denominators and substitute the root of the first factor.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 3."
+      },
+      "sourceId": "04.002",
+      "distractors": [
+        "4",
+        "7"
+      ]
+    },
+    {
+      "why": "Compare coefficients after clearing the denominator.",
+      "skill": "Find B₁ in $\\frac{A_1}{x+4}+\\frac{B_1}{(x+4)^2}$.",
+      "answer": "4",
+      "question": "A signal model in Kamuli is $\\frac{3x+16}{(x+4)^2}$. Find B₁ in $\\frac{A_1}{x+4}+\\frac{B_1}{(x+4)^2}$.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "A_1=3,\\quad B_1=16-12"
+        ],
+        "read": "Find B₁ in $\\frac{A_1}{x+4}+\\frac{B_1}{(x+4)^2}$.",
+        "setup": [
+          "3x+16=A_1(x+4)+B_1"
+        ],
+        "method": "Compare coefficients after clearing the denominator.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4."
+      },
+      "sourceId": "04.063",
+      "distractors": [
+        "3",
+        "16"
+      ]
+    },
+    {
+      "why": "Divide the numerator and retain the remainder over the divisor.",
+      "skill": "Which is the correct polynomial-plus-proper-fraction form?",
+      "answer": "$3x+4+\\frac{4}{x+4}$",
+      "question": "An efficiency model in Kaliro uses $\\frac{3x^2+16x+20}{x+4}$. Which is the correct polynomial-plus-proper-fraction form?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "I=3x+4+\\frac{4}{x+4}"
+        ],
+        "read": "Which is the correct polynomial-plus-proper-fraction form?",
+        "setup": [
+          "3x^2+16x+20=(3x+4)(x+4)+4"
+        ],
+        "method": "Divide the numerator and retain the remainder over the divisor.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is $3x+4+\\frac{4}{x+4}$."
+      },
+      "sourceId": "04.064",
+      "distractors": [
+        "$3x+4-\\frac{4}{x+4}$",
+        "$3x+8$"
+      ]
+    },
+    {
+      "why": "Use a linear numerator over the irreducible quadratic.",
+      "skill": "Choose its partial fractions.",
+      "answer": "$\\frac{3}{x+4}+\\frac{4x+4}{x^2+9}$",
+      "question": "An energy experiment in Lira uses $R=\\frac{7x^2+20x+43}{(x+4)(x^2+9)}$. Choose its partial fractions.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P=3,\\quad Q=4,\\quad S=4"
+        ],
+        "read": "Choose its partial fractions.",
+        "setup": [
+          "N=P(x^2+9)+(Qx+S)(x+4)"
+        ],
+        "method": "Use a linear numerator over the irreducible quadratic.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is $\\frac{3}{x+4}+\\frac{4x+4}{x^2+9}$."
+      },
+      "sourceId": "04.125",
+      "distractors": [
+        "$\\frac{3}{x+4}+\\frac{4x-4}{x^2+9}$",
+        "$\\frac{3}{x+4}+\\frac{8}{x^2+9}$"
+      ]
+    }
+  ],
+  "T05": [
+    {
+      "why": "Use sine: opposite over hypotenuse.",
+      "skill": "Find the vertical height reached.",
+      "answer": "4.6029 m",
+      "question": "A ladder in Apac is 10.5 m long and inclined at 26° to the ground. Find the vertical height reached. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "h=10.5\\sin26^\\circ"
+        ],
+        "read": "Find the vertical height reached.",
+        "setup": [
+          "\\sin\\theta=h/s"
+        ],
+        "method": "Use sine: opposite over hypotenuse.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4.6029 m."
+      },
+      "sourceId": "05.001",
+      "distractors": [
+        "9.4373 m",
+        "5.1212 m"
+      ]
+    },
+    {
+      "why": "Sine is positive in quadrant II.",
+      "skill": "Find its exact vertical coordinate in metres.",
+      "answer": "$\\frac{4\\sqrt3}{2}$",
+      "question": "A rotating arm in Tororo has length 4 m and angle 120° anticlockwise from the positive horizontal axis. Find its exact vertical coordinate in metres.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "y=4\\sin120^\\circ=4\\frac{\\sqrt3}{2}"
+        ],
+        "read": "Find its exact vertical coordinate in metres.",
+        "setup": [
+          "y=r\\sin\\theta"
+        ],
+        "method": "Sine is positive in quadrant II.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is $\\frac{4\\sqrt3}{2}$."
+      },
+      "sourceId": "05.002",
+      "distractors": [
+        "$-\\frac{4\\sqrt3}{2}$",
+        "$\\frac{4}2$"
+      ]
+    },
+    {
+      "why": "Apply the cosine rule.",
+      "skill": "Find the distance between their ends.",
+      "answer": "10.1991 m",
+      "question": "Two paths from a point in Kaberamaido are 14 m and 15 m long with included angle 41°. Find the distance between their ends. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "d=\\sqrt{421-420\\cos41^\\circ}"
+        ],
+        "read": "Find the distance between their ends.",
+        "setup": [
+          "d^2=u^2+v^2-2uv\\cos\\theta"
+        ],
+        "method": "Apply the cosine rule.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 10.1991 m."
+      },
+      "sourceId": "05.063",
+      "distractors": [
+        "20.5183 m",
+        "27.1658 m"
+      ]
+    },
+    {
+      "why": "Rewrite the varying part as a single cosine.",
+      "skill": "Find the maximum output.",
+      "answer": "19",
+      "question": "A device in Bugiri has output $P(\\theta)=14+4\\cos\\theta+3\\sin\\theta$. Find the maximum output.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P_{\\max}=14+R"
+        ],
+        "read": "Find the maximum output.",
+        "setup": [
+          "R=\\sqrt{4^2+3^2}"
+        ],
+        "method": "Rewrite the varying part as a single cosine.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 19."
+      },
+      "sourceId": "05.064",
+      "distractors": [
+        "21",
+        "9"
+      ]
+    },
+    {
+      "why": "Express horizontal distances as height times cotangent.",
+      "skill": "Estimate the tower height.",
+      "answer": "5.5 m",
+      "question": "Two points in Kabale on the same side of a tower are 4.6997 m apart, with angles of elevation 31° and 51°. Estimate the tower height. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "H=\\frac{4.6997}{\\cot31^\\circ-\\cot51^\\circ}"
+        ],
+        "read": "Estimate the tower height.",
+        "setup": [
+          "s=H(\\cot31^\\circ-\\cot51^\\circ)"
+        ],
+        "method": "Express horizontal distances as height times cotangent.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 5.5 m."
+      },
+      "sourceId": "05.125",
+      "distractors": [
+        "2.8239 m",
+        "5.8036 m"
+      ]
+    }
+  ],
+  "T06": [
+    {
+      "why": "Add all observations and divide by their number.",
+      "skill": "Find the mean.",
+      "answer": "17.25 min",
+      "question": "A health centre in Kayunga records eight registration times (min): 5, 9, 15, 16, 19, 24, 24, 26. Find the mean. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\bar x=\\frac{138}8"
+        ],
+        "read": "Find the mean.",
+        "setup": [
+          "\\bar x=\\frac{\\sum x}{n}"
+        ],
+        "method": "Add all observations and divide by their number.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 17.25 min."
+      },
+      "sourceId": "06.001",
+      "distractors": [
+        "19.7143 min",
+        "26 min"
+      ]
+    },
+    {
+      "why": "Subtract the squared mean from the mean of the squares.",
+      "skill": "Find the population variance.",
+      "answer": "26 min²",
+      "question": "A mill in Koboko records six repair times (min): 4, 7, 7, 16, 16, 16. Treat the records as the entire population. Find the population variance.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\sigma^2=\\frac{882}6-\\left(\\frac{66}6\\right)^2"
+        ],
+        "read": "Find the population variance.",
+        "setup": [
+          "\\sigma^2=\\frac{\\sum x^2}{n}-\\bar x^2"
+        ],
+        "method": "Subtract the squared mean from the mean of the squares.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 26 min²."
+      },
+      "sourceId": "06.002",
+      "distractors": [
+        "5.099 min²",
+        "31.2 min²"
+      ]
+    },
+    {
+      "why": "Weight class midpoints by frequencies.",
+      "skill": "Estimate the mean.",
+      "answer": "20.4545 min",
+      "question": "A survey in Nakaseke groups walking times (min) into [0,10), [10,20), [20,30), [30,40) with frequencies 6, 9, 12, 6. Estimate the mean. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\bar x\\approx\\frac{675}{33}"
+        ],
+        "read": "Estimate the mean.",
+        "setup": [
+          "\\bar x\\approx\\frac{\\sum fm}{\\sum f}"
+        ],
+        "method": "Weight class midpoints by frequencies.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 20.4545 min."
+      },
+      "sourceId": "06.063",
+      "distractors": [
+        "20 min",
+        "168.75 min"
+      ]
+    },
+    {
+      "why": "Divide frequency by class width.",
+      "skill": "Find the frequency density of [15,35).",
+      "answer": "0.75",
+      "question": "Delivery delays in Mukono are grouped into [0,5), [5,15), [15,35), [35,50) min with counts 8, 12, 15, 4. Find the frequency density of [15,35). (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\text{Density}=15/(35-15)"
+        ],
+        "read": "Find the frequency density of [15,35).",
+        "setup": [
+          "\\text{Density}=f/\\text{width}"
+        ],
+        "method": "Divide frequency by class width.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.75."
+      },
+      "sourceId": "06.064",
+      "distractors": [
+        "1",
+        "15"
+      ]
+    },
+    {
+      "why": "Find the class containing the 0.9N-th observation and interpolate.",
+      "skill": "Estimate the 90th percentile by linear interpolation.",
+      "answer": "35.6364 min",
+      "question": "Waiting times in Iganga are grouped into [0,10), [10,20), [20,30), [30,40) min with counts 8, 12, 17, 11. Estimate the 90th percentile by linear interpolation. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P_{90}=30+10\\frac{43.2-37}{11}"
+        ],
+        "read": "Estimate the 90th percentile by linear interpolation.",
+        "setup": [
+          "0.9N=43.2"
+        ],
+        "method": "Find the class containing the 0.9N-th observation and interpolate.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 35.6364 min."
+      },
+      "sourceId": "06.125",
+      "distractors": [
+        "30 min",
+        "40 min"
+      ]
+    }
+  ],
+  "T07": [
+    {
+      "why": "Find the mean of the response variable before fitting a model.",
+      "skill": "Find the mean typing speed.",
+      "answer": "12.1667 words/min",
+      "question": "Six trainees in Gulu practise for 1, 2, 3, 4, 5 and 6 hours; their typing speeds are 8, 9, 12, 12, 14, 18 words/min respectively. Find the mean typing speed. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\bar y=\\frac{73}6"
+        ],
+        "read": "Find the mean typing speed.",
+        "setup": [
+          "\\bar y=\\frac{\\sum y}n"
+        ],
+        "method": "Find the mean of the response variable before fitting a model.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 12.1667 words/min."
+      },
+      "sourceId": "07.001",
+      "distractors": [
+        "14.6 words/min",
+        "18 words/min"
+      ]
+    },
+    {
+      "why": "Compute the slope and intercept, then substitute.",
+      "skill": "Predict the output at x = 4.5 using a least-squares line.",
+      "answer": "14.0238",
+      "question": "Six workshop teams in Kiboga record training sessions x = 1,2,3,4,5,6 and outputs y = 8, 9, 12, 12, 14, 18. Predict the output at x = 4.5 using a least-squares line. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\hat y=(12.1667-b\\times3.5)+4.5b"
+        ],
+        "read": "Predict the output at x = 4.5 using a least-squares line.",
+        "setup": [
+          "b=S_{xy}/S_{xx}=32.5/17.5"
+        ],
+        "method": "Compute the slope and intercept, then substitute.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 14.0238."
+      },
+      "sourceId": "07.002",
+      "distractors": [
+        "8.3571",
+        "12.1667"
+      ]
+    },
+    {
+      "why": "Square and sum the rank differences.",
+      "skill": "Find Spearman's rank correlation coefficient.",
+      "answer": "-0.1429",
+      "question": "Two judges in Rukungiri rank seven projects. A: 1, 2, 3, 4, 5, 6, 7; B: 5, 6, 3, 4, 1, 2, 7. There are no ties. Find Spearman's rank correlation coefficient. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "r_s=1-\\frac{6(64)}{7(49-1)}"
+        ],
+        "read": "Find Spearman's rank correlation coefficient.",
+        "setup": [
+          "r_s=1-\\frac{6\\sum d_i^2}{n(n^2-1)}"
+        ],
+        "method": "Square and sum the rank differences.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is -0.1429."
+      },
+      "sourceId": "07.063",
+      "distractors": [
+        "0.8134",
+        "0.1429"
+      ]
+    },
+    {
+      "why": "Count concordant and discordant pairs.",
+      "skill": "Find Kendall's tau.",
+      "answer": "-0.1429",
+      "question": "Two supervisors in Kitgum rank seven repairs. A: 1, 2, 3, 4, 5, 6, 7; B: 2, 7, 6, 1, 5, 3, 4. There are no ties. Find Kendall's tau. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\tau=\\frac{-3}{21}"
+        ],
+        "read": "Find Kendall's tau.",
+        "setup": [
+          "C=9,\\quad D=12"
+        ],
+        "method": "Count concordant and discordant pairs.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is -0.1429."
+      },
+      "sourceId": "07.064",
+      "distractors": [
+        "0.4286",
+        "0.5714"
+      ]
+    },
+    {
+      "why": "Use the cross-deviation and squared-deviation sums.",
+      "skill": "Calculate Pearson's correlation coefficient.",
+      "answer": "0.9649",
+      "question": "A harvest team in Kisoro records labour hours x = 1,2,3,4,5,6 and crates y = 8, 9, 12, 12, 14, 18. Calculate Pearson's correlation coefficient. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "r=\\frac{32.5}{\\sqrt{17.5\\times64.8333}}"
+        ],
+        "read": "Calculate Pearson's correlation coefficient.",
+        "setup": [
+          "S_{xx}=17.5,\\ S_{yy}=64.8333,\\ S_{xy}=32.5"
+        ],
+        "method": "Use the cross-deviation and squared-deviation sums.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.9649."
+      },
+      "sourceId": "07.125",
+      "distractors": [
+        "1.8571",
+        "0.5013"
+      ]
+    }
+  ],
+  "T08": [
+    {
+      "why": "The forces are perpendicular.",
+      "skill": "Find the resultant magnitude.",
+      "answer": "41.6173 N",
+      "question": "Two ropes at a depot in Mpigi pull with 24 N east and 34 N north. Find the resultant magnitude. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "R=\\sqrt{24^2+34^2}"
+        ],
+        "read": "Find the resultant magnitude.",
+        "setup": [
+          "R=\\sqrt{F_x^2+F_y^2}"
+        ],
+        "method": "The forces are perpendicular.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 41.6173 N."
+      },
+      "sourceId": "08.001",
+      "distractors": [
+        "58 N",
+        "10 N"
+      ]
+    },
+    {
+      "why": "Use Newton's second law, then the velocity equation.",
+      "skill": "Find its speed after 4 s.",
+      "answer": "10.6667 m/s",
+      "question": "A 9 kg trolley in Sembabule is pulled by 24 N along a smooth horizontal floor from rest. Find its speed after 4 s. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "v=0+(24/9)(4)"
+        ],
+        "read": "Find its speed after 4 s.",
+        "setup": [
+          "a=F/m=24/9"
+        ],
+        "method": "Use Newton's second law, then the velocity equation.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 10.6667 m/s."
+      },
+      "sourceId": "08.002",
+      "distractors": [
+        "2.6667 m/s",
+        "96 m/s"
+      ]
+    },
+    {
+      "why": "Subtract friction from the pull.",
+      "skill": "Find the acceleration.",
+      "answer": "2.6667 m/s²",
+      "question": "A 9 kg crate in Pakwach slides on a rough horizontal floor with kinetic friction coefficient 0.13. Pull is 35.466 N; g = 9.8 m/s². Find the acceleration. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "a=\\frac{35.466-11.466}{9}"
+        ],
+        "read": "Find the acceleration.",
+        "setup": [
+          "f=\\mu mg=11.466"
+        ],
+        "method": "Subtract friction from the pull.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 2.6667 m/s²."
+      },
+      "sourceId": "08.063",
+      "distractors": [
+        "3.9407 m/s²",
+        "1.274 m/s²"
+      ]
+    },
+    {
+      "why": "Resolve weight down the slope and friction up the slope.",
+      "skill": "Find acceleration down the ramp.",
+      "answer": "3.151 m/s²",
+      "question": "A 9 kg sack slides down a 26° ramp in Mubende with kinetic friction coefficient 0.13; g = 9.8 m/s². Find acceleration down the ramp. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "a=9.8(\\sin26^\\circ-0.13\\cos26^\\circ)"
+        ],
+        "read": "Find acceleration down the ramp.",
+        "setup": [
+          "ma=mg\\sin\\theta-\\mu mg\\cos\\theta"
+        ],
+        "method": "Resolve weight down the slope and friction up the slope.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 3.151 m/s²."
+      },
+      "sourceId": "08.064",
+      "distractors": [
+        "4.296 m/s²",
+        "5.4411 m/s²"
+      ]
+    },
+    {
+      "why": "Add Newton's second law equations to eliminate tension.",
+      "skill": "Find their acceleration after release.",
+      "answer": "1.4 m/s²",
+      "question": "At a store in Hoima, masses 9 kg and 12 kg hang from a light string over a smooth pulley; g = 9.8 m/s². Find their acceleration after release. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "a=\\frac{(12-9)9.8}{21}"
+        ],
+        "read": "Find their acceleration after release.",
+        "setup": [
+          "12g-T=12a,\\ T-9g=9a"
+        ],
+        "method": "Add Newton's second law equations to eliminate tension.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 1.4 m/s²."
+      },
+      "sourceId": "08.125",
+      "distractors": [
+        "2.45 m/s²",
+        "9.8 m/s²"
+      ]
+    }
+  ],
+  "T09": [
+    {
+      "why": "Divide favourable outcomes by all outcomes.",
+      "skill": "Find the probability of choosing beans.",
+      "answer": "0.2857",
+      "question": "A cooperative in Bundibugyo has 6 bags of beans and 15 bags of other produce. One bag is chosen uniformly. Find the probability of choosing beans. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P(B)=\\frac{6}{21}"
+        ],
+        "read": "Find the probability of choosing beans.",
+        "setup": [
+          "P(B)=n(B)/n(S)"
+        ],
+        "method": "Divide favourable outcomes by all outcomes.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.2857."
+      },
+      "sourceId": "09.001",
+      "distractors": [
+        "0.7143",
+        "0.4"
+      ]
+    },
+    {
+      "why": "Update the counts after the first selection.",
+      "skill": "Find the probability both are damaged.",
+      "answer": "0.0714",
+      "question": "Of 21 bags in Zombo, 6 are damaged. Two are selected without replacement. Find the probability both are damaged. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P=\\frac{6}{21}\\times\\frac{5}{20}"
+        ],
+        "read": "Find the probability both are damaged.",
+        "setup": [
+          "P(D_1\\cap D_2)=P(D_1)P(D_2\\mid D_1)"
+        ],
+        "method": "Update the counts after the first selection.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.0714."
+      },
+      "sourceId": "09.002",
+      "distractors": [
+        "0.0816",
+        "0.2857"
+      ]
+    },
+    {
+      "why": "Multiply the individual survival probabilities.",
+      "skill": "Find the probability neither fails.",
+      "answer": "0.5846",
+      "question": "Two independent lamps in Masaka have failure probabilities 0.26 and 0.21. Find the probability neither fails. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P=(1-0.26)(1-0.21)"
+        ],
+        "read": "Find the probability neither fails.",
+        "setup": [
+          "P(\\text{neither})=(1-p)(1-q)"
+        ],
+        "method": "Multiply the individual survival probabilities.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.5846."
+      },
+      "sourceId": "09.063",
+      "distractors": [
+        "0.0546",
+        "0.9454"
+      ]
+    },
+    {
+      "why": "Restrict the denominator to borrowers.",
+      "skill": "Find the probability a borrower uses the reading room.",
+      "answer": "0.6667",
+      "question": "A library in Arua surveys 27 members: 9 borrow, 10 use the reading room, 6 do both. Find the probability a borrower uses the reading room. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P(R\\mid B)=\\frac{6}{9}"
+        ],
+        "read": "Find the probability a borrower uses the reading room.",
+        "setup": [
+          "P(R\\mid B)=P(R\\cap B)/P(B)"
+        ],
+        "method": "Restrict the denominator to borrowers.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.6667."
+      },
+      "sourceId": "09.064",
+      "distractors": [
+        "0.2222",
+        "0.3704"
+      ]
+    },
+    {
+      "why": "Use total probability and Bayes' theorem.",
+      "skill": "Given a defective item, find the probability it came from B.",
+      "answer": "0.764",
+      "question": "A shop in Apac sources 41% from A, the remainder from B. Defect rates are 4% and 9% respectively. Given a defective item, find the probability it came from B. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P(B\\mid D)=\\frac{(1-0.41)0.09}{P(D)}"
+        ],
+        "read": "Given a defective item, find the probability it came from B.",
+        "setup": [
+          "P(D)=0.41(0.04)+(1-0.41)(0.09)"
+        ],
+        "method": "Use total probability and Bayes' theorem.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.764."
+      },
+      "sourceId": "09.125",
+      "distractors": [
+        "0.09",
+        "0.0695"
+      ]
+    }
+  ],
+  "T10": [
+    {
+      "why": "Velocity is the derivative of displacement.",
+      "skill": "Find its velocity at t = 4 s.",
+      "answer": "28 m/s",
+      "question": "A test cart in Moroto has displacement $s(t)=3t^2+4t$ metres. Find its velocity at t = 4 s.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "v(4)=6(4)+4"
+        ],
+        "read": "Find its velocity at t = 4 s.",
+        "setup": [
+          "v(t)=\\frac{ds}{dt}=6t+4"
+        ],
+        "method": "Velocity is the derivative of displacement.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 28 m/s."
+      },
+      "sourceId": "10.001",
+      "distractors": [
+        "64 m/s",
+        "24 m/s"
+      ]
+    },
+    {
+      "why": "Differentiate the profile to obtain its local gradient.",
+      "skill": "Find the tangent gradient at x = 4.",
+      "answer": "28",
+      "question": "A curved drain in Kole has profile $y=3x^2+4x$ metres. Find the tangent gradient at x = 4.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "m=6(4)+4"
+        ],
+        "read": "Find the tangent gradient at x = 4.",
+        "setup": [
+          "\\frac{dy}{dx}=6x+4"
+        ],
+        "method": "Differentiate the profile to obtain its local gradient.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 28."
+      },
+      "sourceId": "10.002",
+      "distractors": [
+        "64",
+        "16"
+      ]
+    },
+    {
+      "why": "Use the product rule.",
+      "skill": "Find its rate of change at t = 4.",
+      "answer": "83",
+      "question": "A machine in Soroti has output $Q(t)=(4+t)(3+t^2)$. Find its rate of change at t = 4.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "Q'(4)=3+4^2+2(4)(4+4)"
+        ],
+        "read": "Find its rate of change at t = 4.",
+        "setup": [
+          "Q'=(u'v+uv')=(3+t^2)+2t(4+t)"
+        ],
+        "method": "Use the product rule.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 83."
+      },
+      "sourceId": "10.063",
+      "distractors": [
+        "64",
+        "19"
+      ]
+    },
+    {
+      "why": "Use the quotient rule and simplify the numerator.",
+      "skill": "Find the derivative at x = 1.",
+      "answer": "0.52",
+      "question": "An efficiency model in Kumi is $E(x)=\\frac{4x+3}{x+4}$ for x ≥ 0. Find the derivative at x = 1. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "E'(1)=\\frac{13}{25}"
+        ],
+        "read": "Find the derivative at x = 1.",
+        "setup": [
+          "E'=\\frac{4(x+4)-(4x+3)}{(x+4)^2}"
+        ],
+        "method": "Use the quotient rule and simplify the numerator.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.52."
+      },
+      "sourceId": "10.064",
+      "distractors": [
+        "0.8",
+        "0.76"
+      ]
+    },
+    {
+      "why": "Express the area in one variable and locate the maximum using differentiation.",
+      "skill": "Find the maximum area.",
+      "answer": "49 m²",
+      "question": "A school in Kayunga uses 28 m of fencing to enclose all four sides of a rectangle. Find the maximum area.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "A'=0\\Rightarrow x=7;\\quad A''=-2<0"
+        ],
+        "read": "Find the maximum area.",
+        "setup": [
+          "A=x(14-x),\\quad A'=14-2x"
+        ],
+        "method": "Express the area in one variable and locate the maximum using differentiation.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 49 m²."
+      },
+      "sourceId": "10.125",
+      "distractors": [
+        "98 m²",
+        "196 m²"
+      ]
+    }
+  ],
+  "T11": [
+    {
+      "why": "Integrate the rate and use the initial volume.",
+      "skill": "Find the volume after 5 min.",
+      "answer": "61.5 L",
+      "question": "A tank in Kaliro has volume rate $\\frac{dV}{dt}=4+3t$ L/min and initial volume 4 L. Find the volume after 5 min. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "V(5)=4(5)+\\frac{3}2(5)^2+4"
+        ],
+        "read": "Find the volume after 5 min.",
+        "setup": [
+          "V(t)=4t+\\frac{3}2t^2+4"
+        ],
+        "method": "Integrate the rate and use the initial volume.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 61.5 L."
+      },
+      "sourceId": "11.001",
+      "distractors": [
+        "57.5 L",
+        "99 L"
+      ]
+    },
+    {
+      "why": "Integrate the flow rate over the given interval.",
+      "skill": "Find the volume collected.",
+      "answer": "40 L",
+      "question": "A rainwater system in Lira receives water at $r(t)=4+3t$ L/min from t = 0 to t = 4. Find the volume collected.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "V=\\left[4t+\\frac{3}2t^2\\right]_0^{4}"
+        ],
+        "read": "Find the volume collected.",
+        "setup": [
+          "V=\\int_0^{4}(4+3t)\\,dt"
+        ],
+        "method": "Integrate the flow rate over the given interval.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 40 L."
+      },
+      "sourceId": "11.002",
+      "distractors": [
+        "64 L",
+        "16 L"
+      ]
+    },
+    {
+      "why": "Integrate the upper curve minus the lower boundary.",
+      "skill": "Calculate its area.",
+      "answer": "64 m²",
+      "question": "A channel cross-section in Mityana is bounded by $y=3x^2$, y = 0, x = 0 and x = 4, in metres. Calculate its area.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "A=\\left[\\frac{3x^3}{3}\\right]_0^{4}"
+        ],
+        "read": "Calculate its area.",
+        "setup": [
+          "A=\\int_0^{4}3x^2\\,dx"
+        ],
+        "method": "Integrate the upper curve minus the lower boundary.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 64 m²."
+      },
+      "sourceId": "11.063",
+      "distractors": [
+        "48 m²",
+        "192 m²"
+      ]
+    },
+    {
+      "why": "Find intersections x=0 and x=h, then integrate upper minus lower.",
+      "skill": "Find their enclosed area.",
+      "answer": "4.5 m²",
+      "question": "A land model in Kasese has curves $y=3x$ and $y=x^2$ with coordinates in metres. Find their enclosed area. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "A=\\left[\\frac{3x^2}{2}-\\frac{x^3}{3}\\right]_0^{3}"
+        ],
+        "read": "Find their enclosed area.",
+        "setup": [
+          "A=\\int_0^{3}(3x-x^2)\\,dx"
+        ],
+        "method": "Find intersections x=0 and x=h, then integrate upper minus lower.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4.5 m²."
+      },
+      "sourceId": "11.064",
+      "distractors": [
+        "9 m²",
+        "13.5 m²"
+      ]
+    },
+    {
+      "why": "Integrate the circular cross-sectional area πy².",
+      "skill": "Find its volume.",
+      "answer": "37.6991 m³",
+      "question": "A vessel in Gulu is formed by rotating $y=\\frac{3x}{4}$ from x = 0 to x = 4 about the x-axis. Dimensions are metres. Find its volume. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "V=\\frac{\\pi 3^2}{4^2}\\left[\\frac{x^3}{3}\\right]_0^{4}"
+        ],
+        "read": "Find its volume.",
+        "setup": [
+          "V=\\pi\\int_0^{4}\\left(\\frac{3x}{4}\\right)^2\\,dx"
+        ],
+        "method": "Integrate the circular cross-sectional area πy².",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 37.6991 m³."
+      },
+      "sourceId": "11.125",
+      "distractors": [
+        "113.0973 m³",
+        "50.2655 m³"
+      ]
+    }
+  ],
+  "T12": [
+    {
+      "why": "Fix the first project and permute the remaining projects.",
+      "skill": "How many arrangements are possible?",
+      "answer": "120",
+      "question": "A school in Bugiri has 6 different exhibition projects to place in a row. One named project must stand first. How many arrangements are possible?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "N=5!=120"
+        ],
+        "read": "How many arrangements are possible?",
+        "setup": [
+          "N=(6-1)!"
+        ],
+        "method": "Fix the first project and permute the remaining projects.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 120."
+      },
+      "sourceId": "12.001",
+      "distractors": [
+        "720",
+        "24"
+      ]
+    },
+    {
+      "why": "The posts are distinct, so order matters and repetition is not allowed.",
+      "skill": "How many appointments are possible?",
+      "answer": "990",
+      "question": "In Kabale, 11 students are eligible for 3 distinct leadership posts; each can hold at most one. How many appointments are possible?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "N=990"
+        ],
+        "read": "How many appointments are possible?",
+        "setup": [
+          "{}^{11}P_{3}=\\frac{(11)!}{(8)!}"
+        ],
+        "method": "The posts are distinct, so order matters and repetition is not allowed.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 990."
+      },
+      "sourceId": "12.002",
+      "distractors": [
+        "165",
+        "1331"
+      ]
+    },
+    {
+      "why": "Divide permutations by the factorials for identical beads.",
+      "skill": "How many different colour sequences are possible?",
+      "answer": "462",
+      "question": "A craft club in Jinja uses 6 identical black beads and 5 identical white beads to make a straight string. How many different colour sequences are possible?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "N=462"
+        ],
+        "read": "How many different colour sequences are possible?",
+        "setup": [
+          "N=\\frac{(11)!}{6!5!}"
+        ],
+        "method": "Divide permutations by the factorials for identical beads.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 462."
+      },
+      "sourceId": "12.063",
+      "distractors": [
+        "55440",
+        "30"
+      ]
+    },
+    {
+      "why": "Order matters and the number of available characters decreases after each position.",
+      "skill": "How many codes are possible?",
+      "answer": "7920",
+      "question": "A workshop in Bushenyi creates 4-character codes from 11 different letters and digits, with no repeated character. How many codes are possible?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "N=\\frac{11!}{7!}"
+        ],
+        "read": "How many codes are possible?",
+        "setup": [
+          "N={}^{11}P_{4}"
+        ],
+        "method": "Order matters and the number of available characters decreases after each position.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 7920."
+      },
+      "sourceId": "12.064",
+      "distractors": [
+        "14641",
+        "330"
+      ]
+    },
+    {
+      "why": "Add the mutually exclusive cases of two, three and four science students.",
+      "skill": "How many committees are eligible?",
+      "answer": "265",
+      "question": "A youth group in Mpigi has 6 science students and 5 arts students. A committee of 4 must have at least 2 science students. How many committees are eligible?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "N=265"
+        ],
+        "read": "How many committees are eligible?",
+        "setup": [
+          "N=\\binom{6}2\\binom{5}2+\\binom{6}3\\binom{5}1+\\binom{6}4"
+        ],
+        "method": "Add the mutually exclusive cases of two, three and four science students.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 265."
+      },
+      "sourceId": "12.125",
+      "distractors": [
+        "330",
+        "150"
+      ]
+    }
+  ],
+  "T13": [
+    {
+      "why": "The deposits form an arithmetic progression.",
+      "skill": "Find total savings through week 6.",
+      "answer": "66000 UGX",
+      "question": "A student in Mukono saves UGX 6000 in week 1 and increases each weekly deposit by UGX 2000. Find total savings through week 6.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "S_{6}=\\frac{6}2[2(6000)+(6-1)2000]"
+        ],
+        "read": "Find total savings through week 6.",
+        "setup": [
+          "S_n=\\frac n2[2a+(n-1)d]"
+        ],
+        "method": "The deposits form an arithmetic progression.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 66000 UGX."
+      },
+      "sourceId": "13.001",
+      "distractors": [
+        "16000 UGX",
+        "54000 UGX"
+      ]
+    },
+    {
+      "why": "Use the finite geometric series sum.",
+      "skill": "Find the total allocation in the first 6 months.",
+      "answer": "39797.8528 UGX",
+      "question": "A project in Iganga allocates UGX 6000 in month 1, multiplying each monthly allocation by 1.04. Find the total allocation in the first 6 months. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "S_{6}=6000\\frac{1.04^{6}-1}{1.04-1}"
+        ],
+        "read": "Find the total allocation in the first 6 months.",
+        "setup": [
+          "S_n=a\\frac{r^n-1}{r-1}"
+        ],
+        "method": "Use the finite geometric series sum.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 39797.8528 UGX."
+      },
+      "sourceId": "13.002",
+      "distractors": [
+        "7299.9174 UGX",
+        "7591.9141 UGX"
+      ]
+    },
+    {
+      "why": "The ratio lies between zero and one, so the infinite geometric series converges.",
+      "skill": "Find the total modelled effort over infinitely many stages.",
+      "answer": "22 h",
+      "question": "A repair project in Ntungamo uses 11 hours initially, and each subsequent stage takes 0.5 times as long as the previous stage. Find the total modelled effort over infinitely many stages.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "S_\\infty=\\frac{11}{1-0.5}"
+        ],
+        "read": "Find the total modelled effort over infinitely many stages.",
+        "setup": [
+          "S_\\infty=\\frac a{1-r}"
+        ],
+        "method": "The ratio lies between zero and one, so the infinite geometric series converges.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 22 h."
+      },
+      "sourceId": "13.063",
+      "distractors": [
+        "16.5 h",
+        "23 h"
+      ]
+    },
+    {
+      "why": "Use the first four terms of the binomial expansion.",
+      "skill": "Find the third-order binomial approximation.",
+      "answer": "1.0253",
+      "question": "A factory in Moyo needs to estimate $(1+x)^{5}$ for x = 0.005 using terms up to x³. Find the third-order binomial approximation. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "1+5(0.005)+10(0.005)^2+10(0.005)^3"
+        ],
+        "read": "Find the third-order binomial approximation.",
+        "setup": [
+          "1+5x+10x^2+10x^3"
+        ],
+        "method": "Use the first four terms of the binomial expansion.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 1.0253."
+      },
+      "sourceId": "13.064",
+      "distractors": [
+        "1.0252",
+        "1.0251"
+      ]
+    },
+    {
+      "why": "Solve for the first month using the arithmetic term, then sum the deposits.",
+      "skill": "Find the cumulative contributions when the target is first reached.",
+      "answer": "66000 UGX",
+      "question": "A group in Bundibugyo contributes UGX 6000 in month 1 and raises each payment by UGX 2000. The target monthly payment is UGX 16000. Find the cumulative contributions when the target is first reached.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "S=\\frac{6}2(6000+16000)"
+        ],
+        "read": "Find the cumulative contributions when the target is first reached.",
+        "setup": [
+          "n=1+\\frac{16000-6000}{2000}=6"
+        ],
+        "method": "Solve for the first month using the arithmetic term, then sum the deposits.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 66000 UGX."
+      },
+      "sourceId": "13.125",
+      "distractors": [
+        "16000 UGX",
+        "96000 UGX"
+      ]
+    }
+  ],
+  "T14": [
+    {
+      "why": "All probabilities in a distribution must sum to one.",
+      "skill": "Find q.",
+      "answer": "0.53",
+      "question": "At a desk in Kitgum, the number of large orders X is 0, 1 or 2 with probabilities 0.11, 0.36 and q respectively. Find q. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "q=1-0.11-0.36"
+        ],
+        "read": "Find q.",
+        "setup": [
+          "0.11+0.36+q=1"
+        ],
+        "method": "All probabilities in a distribution must sum to one.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.53."
+      },
+      "sourceId": "14.001",
+      "distractors": [
+        "0.47",
+        "0.89"
+      ]
+    },
+    {
+      "why": "Multiply each possible value by its probability and sum.",
+      "skill": "Find E(X).",
+      "answer": "4.26",
+      "question": "A distributor in Kisoro dispatches X units, taking values 0, 3, 6 with probabilities 0.11, 0.36, 0.53. Find E(X). (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "E(X)=0(0.11)+3(0.36)+6(0.53)"
+        ],
+        "read": "Find E(X).",
+        "setup": [
+          "E(X)=\\sum xp(x)"
+        ],
+        "method": "Multiply each possible value by its probability and sum.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4.26."
+      },
+      "sourceId": "14.002",
+      "distractors": [
+        "3",
+        "3.18"
+      ]
+    },
+    {
+      "why": "The probabilities must sum to one.",
+      "skill": "Find k.",
+      "answer": "0.3333",
+      "question": "A demand model in Pallisa assigns $P(X=x)=kx$ for x = 1, 2, …, 2. Find k. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "k\\frac{2(2+1)}2=1"
+        ],
+        "read": "Find k.",
+        "setup": [
+          "k\\sum_{x=1}^{2}x=1"
+        ],
+        "method": "The probabilities must sum to one.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.3333."
+      },
+      "sourceId": "14.063",
+      "distractors": [
+        "0.5",
+        "0.25"
+      ]
+    },
+    {
+      "why": "A probability density must have total area one.",
+      "skill": "Find k.",
+      "answer": "0.3333",
+      "question": "Waiting time in Kyenjojo has density f(x) = k for 0 ≤ x ≤ 3 min, zero otherwise. Find k. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "k(3)=1"
+        ],
+        "read": "Find k.",
+        "setup": [
+          "\\int_0^{3} k\\,dx=1"
+        ],
+        "method": "A probability density must have total area one.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.3333."
+      },
+      "sourceId": "14.064",
+      "distractors": [
+        "3",
+        "0.1667"
+      ]
+    },
+    {
+      "why": "Integrate the density across its support and equate to one.",
+      "skill": "Find k.",
+      "answer": "0.125",
+      "question": "Processing time in Moroto has density $f(x)=kx$ on 0 ≤ x ≤ 4, zero otherwise. Find k. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "k\\frac{4^2}{2}=1"
+        ],
+        "read": "Find k.",
+        "setup": [
+          "\\int_0^{4}kx\\,dx=1"
+        ],
+        "method": "Integrate the density across its support and equate to one.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.125."
+      },
+      "sourceId": "14.125",
+      "distractors": [
+        "0.25",
+        "0.0625"
+      ]
+    }
+  ],
+  "T15": [
+    {
+      "why": "Use the binomial probability formula.",
+      "skill": "Find the probability of exactly two defects.",
+      "answer": "0.302",
+      "question": "A production line in Mubende independently produces defective units with probability 0.2. A sample of 9 units is checked. Find the probability of exactly two defects. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P(X=2)=\\binom{9}2(0.2)^2(1-0.2)^{7}"
+        ],
+        "read": "Find the probability of exactly two defects.",
+        "setup": [
+          "X\\sim B(9,0.2)"
+        ],
+        "method": "Use the binomial probability formula.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.302."
+      },
+      "sourceId": "15.001",
+      "distractors": [
+        "0.04",
+        "0.315"
+      ]
+    },
+    {
+      "why": "At most one means zero or one, so add those probabilities.",
+      "skill": "Find the probability of an acceptable week.",
+      "answer": "0.4362",
+      "question": "In Hoima each of 9 independent deliveries is late with probability 0.2. A week is acceptable if at most one delivery is late. Find the probability of an acceptable week. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "(1-0.2)^{9}+9(0.2)(1-0.2)^{8}"
+        ],
+        "read": "Find the probability of an acceptable week.",
+        "setup": [
+          "P(X\\le1)=P(X=0)+P(X=1)"
+        ],
+        "method": "At most one means zero or one, so add those probabilities.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.4362."
+      },
+      "sourceId": "15.002",
+      "distractors": [
+        "0.302",
+        "0.8658"
+      ]
+    },
+    {
+      "why": "Use the Poisson formula with the one-hour mean.",
+      "skill": "Find the probability of exactly three requests in an hour.",
+      "answer": "0.2138",
+      "question": "A service office in Nakasongola receives requests according to a Poisson process at mean rate 2.5 per hour. Find the probability of exactly three requests in an hour. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P(X=3)=e^{-2.5}\\frac{2.5^3}{3!}"
+        ],
+        "read": "Find the probability of exactly three requests in an hour.",
+        "setup": [
+          "P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!}"
+        ],
+        "method": "Use the Poisson formula with the one-hour mean.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.2138."
+      },
+      "sourceId": "15.063",
+      "distractors": [
+        "0.2565",
+        "0.0821"
+      ]
+    },
+    {
+      "why": "Standardise using the mean and standard deviation, then use the normal CDF.",
+      "skill": "Find the probability a package weighs less than 30 g.",
+      "answer": "0.1587",
+      "question": "Package masses in Kamuli are normally distributed with mean 34 g and standard deviation 4 g. Find the probability a package weighs less than 30 g. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P(X<30)=\\Phi\\left(\\frac{30-34}{4}\\right)=\\Phi(-1)"
+        ],
+        "read": "Find the probability a package weighs less than 30 g.",
+        "setup": [
+          "Z=\\frac{X-\\mu}{\\sigma}"
+        ],
+        "method": "Standardise using the mean and standard deviation, then use the normal CDF.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.1587."
+      },
+      "sourceId": "15.064",
+      "distractors": [
+        "0.8413",
+        "0.5"
+      ]
+    },
+    {
+      "why": "Use the 95th percentile of the standard normal distribution.",
+      "skill": "Find the time exceeded by only 5% of clients.",
+      "answer": "40.5794 min",
+      "question": "Waiting times in Kaliro are normally distributed with mean 34 min and standard deviation 4 min. Find the time exceeded by only 5% of clients. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "t=34+1.64485362695(4)"
+        ],
+        "read": "Find the time exceeded by only 5% of clients.",
+        "setup": [
+          "\\Phi^{-1}(0.95)\\approx1.644854"
+        ],
+        "method": "Use the 95th percentile of the standard normal distribution.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 40.5794 min."
+      },
+      "sourceId": "15.125",
+      "distractors": [
+        "27.4206 min",
+        "41.84 min"
+      ]
+    }
+  ],
+  "T16": [
+    {
+      "why": "Divide absolute error by the true value and multiply by 100.",
+      "skill": "Find the percentage error.",
+      "answer": "0.2885 %",
+      "question": "A shop in Arua checks a scale against a certified 104 g mass. Its display is 104.3 g. Find the percentage error. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\frac{104.3-104}{104}\\times100"
+        ],
+        "read": "Find the percentage error.",
+        "setup": [
+          "\\%\\text{ error}=\\frac{|m-t|}{t}\\times100"
+        ],
+        "method": "Divide absolute error by the true value and multiply by 100.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.2885 %."
+      },
+      "sourceId": "16.001",
+      "distractors": [
+        "0.2876 %",
+        "0.3 %"
+      ]
+    },
+    {
+      "why": "The upper bounds of both positive dimensions are 0.5 cm above the recorded values.",
+      "skill": "Find the upper bound of the area.",
+      "answer": "123.25 cm²",
+      "question": "A carpenter in Apac records length 14 cm and width 8 cm, each to the nearest centimetre. Find the upper bound of the area. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "A<(14.5)(8.5)"
+        ],
+        "read": "Find the upper bound of the area.",
+        "setup": [
+          "l<14.5,\\quad w<8.5"
+        ],
+        "method": "The upper bounds of both positive dimensions are 0.5 cm above the recorded values.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 123.25 cm²."
+      },
+      "sourceId": "16.002",
+      "distractors": [
+        "112 cm²",
+        "101.25 cm²"
+      ]
+    },
+    {
+      "why": "Differentiate A=LW and add the magnitudes of the two first-order contributions.",
+      "skill": "Use first-order error propagation to estimate maximum absolute area error.",
+      "answer": "1.36 m²",
+      "question": "A room in Tororo measures (14 ± 0.1) m by (8 ± 0.04) m. Use first-order error propagation to estimate maximum absolute area error. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\Delta A\\approx 8(0.1)+14(0.04)"
+        ],
+        "read": "Use first-order error propagation to estimate maximum absolute area error.",
+        "setup": [
+          "\\Delta A\\approx W\\Delta L+L\\Delta W"
+        ],
+        "method": "Differentiate A=LW and add the magnitudes of the two first-order contributions.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 1.36 m²."
+      },
+      "sourceId": "16.063",
+      "distractors": [
+        "0.004 m²",
+        "0.14 m²"
+      ]
+    },
+    {
+      "why": "Relative area error is approximately twice relative radius error.",
+      "skill": "Estimate the maximum percentage area error using differentials.",
+      "answer": "1.4286 %",
+      "question": "A circular cover in Kaberamaido has radius (14 ± 0.1) cm. Estimate the maximum percentage area error using differentials. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "100\\frac{dA}{A}\\approx200\\frac{0.1}{14}"
+        ],
+        "read": "Estimate the maximum percentage area error using differentials.",
+        "setup": [
+          "A=\\pi r^2,\\quad dA=2\\pi r\\,dr"
+        ],
+        "method": "Relative area error is approximately twice relative radius error.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 1.4286 %."
+      },
+      "sourceId": "16.064",
+      "distractors": [
+        "0.7143 %",
+        "0.0051 %"
+      ]
+    },
+    {
+      "why": "Multiply the three upper bounds, since all dimensions are positive.",
+      "skill": "Find the maximum possible volume.",
+      "answer": "343.4929 m³",
+      "question": "A concrete form in Bugiri measures (14 ± 0.1) m by (8 ± 0.04) m by (3 ± 0.03) m. Find the maximum possible volume. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "V_{\\max}=(14.1)(8.04)(3.03)"
+        ],
+        "read": "Find the maximum possible volume.",
+        "setup": [
+          "V_{\\max}=L_{\\max}W_{\\max}H_{\\max}"
+        ],
+        "method": "Multiply the three upper bounds, since all dimensions are positive.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 343.4929 m³."
+      },
+      "sourceId": "16.125",
+      "distractors": [
+        "336 m³",
+        "328.6127 m³"
+      ]
+    }
+  ],
+  "T17": [
+    {
+      "why": "Subtract the coordinates of A from B, then take the magnitude.",
+      "skill": "Find the displacement magnitude.",
+      "answer": "7.0711 m",
+      "question": "A mast in Kumi has base A(4, 3, 4) and top B(7, 7, 9); units are metres. Find the displacement magnitude. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "|AB|=\\sqrt{3^2+4^2+5^2}"
+        ],
+        "read": "Find the displacement magnitude.",
+        "setup": [
+          "\\overrightarrow{AB}=(3,4,5)"
+        ],
+        "method": "Subtract the coordinates of A from B, then take the magnitude.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 7.0711 m."
+      },
+      "sourceId": "17.001",
+      "distractors": [
+        "12 m",
+        "13.3791 m"
+      ]
+    },
+    {
+      "why": "Add corresponding components.",
+      "skill": "Find its total displacement.",
+      "answer": "(7, -1, 9)",
+      "question": "A drone in Kayunga makes displacements u = (4, 3, 4) and v = (3, -4, 5). Find its total displacement.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "=(7,-1,9)"
+        ],
+        "read": "Find its total displacement.",
+        "setup": [
+          "\\mathbf u+\\mathbf v=(4,3,4)+(3,-4,5)"
+        ],
+        "method": "Add corresponding components.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is (7, -1, 9)."
+      },
+      "sourceId": "17.002",
+      "distractors": [
+        "(1, 7, -1)",
+        "(7, 7, 9)"
+      ]
+    },
+    {
+      "why": "Multiply corresponding components and add, retaining signs.",
+      "skill": "Find their scalar product.",
+      "answer": "20",
+      "question": "A survey in Koboko uses vectors u = (4, 3, 4) and v = (3, -4, 5). Find their scalar product.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "=4(3)+3(-4)+4(5)"
+        ],
+        "read": "Find their scalar product.",
+        "setup": [
+          "\\mathbf u\\cdot\\mathbf v=u_xv_x+u_yv_y+u_zv_z"
+        ],
+        "method": "Multiply corresponding components and add, retaining signs.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 20."
+      },
+      "sourceId": "17.063",
+      "distractors": [
+        "44",
+        "45.2769"
+      ]
+    },
+    {
+      "why": "Expand the cross product determinant.",
+      "skill": "Find their vector product u × v.",
+      "answer": "(31, -8, -25)",
+      "question": "A modelling exercise in Nakaseke uses vectors u = (4, 3, 4) and v = (3, -4, 5). Find their vector product u × v.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "=(31,-8,-25)"
+        ],
+        "read": "Find their vector product u × v.",
+        "setup": [
+          "\\mathbf u\\times\\mathbf v=\\begin{vmatrix}\\mathbf i&\\mathbf j&\\mathbf k\\\\4&3&4\\\\3&-4&5\\end{vmatrix}"
+        ],
+        "method": "Expand the cross product determinant.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is (31, -8, -25)."
+      },
+      "sourceId": "17.064",
+      "distractors": [
+        "(-31, 8, 25)",
+        "(-1, -8, -25)"
+      ]
+    },
+    {
+      "why": "Subtract initial coordinates from final coordinates.",
+      "skill": "Find its direction vector from A to B.",
+      "answer": "(3, 8, 15)",
+      "question": "A cable in Mukono joins A(4, 3, 4) to B(7, 11, 19). Find its direction vector from A to B.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\mathbf d=(7,11,19)-(4,3,4)"
+        ],
+        "read": "Find its direction vector from A to B.",
+        "setup": [
+          "\\mathbf d=B-A"
+        ],
+        "method": "Subtract initial coordinates from final coordinates.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is (3, 8, 15)."
+      },
+      "sourceId": "17.125",
+      "distractors": [
+        "(7, 11, 19)",
+        "(-3, -8, -15)"
+      ]
+    }
+  ],
+  "T18": [
+    {
+      "why": "Differentiate the exponential using the chain rule.",
+      "skill": "Find its initial rate of change.",
+      "answer": "-7.2",
+      "question": "A temperature model in Kasese follows $T(t)=20+24e^{-0.3t}$. Find its initial rate of change. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "T'(0)=-0.3(24)"
+        ],
+        "read": "Find its initial rate of change.",
+        "setup": [
+          "T'=-0.3(24)e^{-0.3t}"
+        ],
+        "method": "Differentiate the exponential using the chain rule.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is -7.2."
+      },
+      "sourceId": "18.001",
+      "distractors": [
+        "7.2",
+        "-24"
+      ]
+    },
+    {
+      "why": "For logarithms, differentiate the inside and divide by the inside.",
+      "skill": "Find the derivative at x = 4.",
+      "answer": "1.6842",
+      "question": "A response model in Gulu follows $R(x)=4\\ln(3+x^2)$. Find the derivative at x = 4. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "R'(4)=\\frac{32}{19}"
+        ],
+        "read": "Find the derivative at x = 4.",
+        "setup": [
+          "R'=\\frac{8x}{3+x^2}"
+        ],
+        "method": "For logarithms, differentiate the inside and divide by the inside.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 1.6842."
+      },
+      "sourceId": "18.002",
+      "distractors": [
+        "0.2105",
+        "0.4211"
+      ]
+    },
+    {
+      "why": "Differentiate twice using the chain rule and evaluate at zero.",
+      "skill": "Find the second derivative at t = 0.",
+      "answer": "-36",
+      "question": "A periodic signal in Kiboga follows $S(t)=4\\sin(3t)+4\\cos(3t)$ with angles in radians. Find the second derivative at t = 0.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "S''(0)=-36"
+        ],
+        "read": "Find the second derivative at t = 0.",
+        "setup": [
+          "S''=-36\\sin(3t)-36\\cos(3t)"
+        ],
+        "method": "Differentiate twice using the chain rule and evaluate at zero.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is -36."
+      },
+      "sourceId": "18.063",
+      "distractors": [
+        "36",
+        "-35"
+      ]
+    },
+    {
+      "why": "Divide dy/dt by dx/dt.",
+      "skill": "Find dy/dx at t = 4.",
+      "answer": "4.5",
+      "question": "A curve in Rukungiri is parameterised by $x=4t^2,\\ y=3t^3$. Find dy/dx at t = 4. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\frac{dy}{dx}\\bigg|_{t=4}=\\frac{36}{8}"
+        ],
+        "read": "Find dy/dx at t = 4.",
+        "setup": [
+          "\\frac{dy}{dx}=\\frac{33t^2}{24t}=\\frac{9t}{8}"
+        ],
+        "method": "Divide dy/dt by dx/dt.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4.5."
+      },
+      "sourceId": "18.064",
+      "distractors": [
+        "144",
+        "0.2222"
+      ]
+    },
+    {
+      "why": "Differentiate implicitly and use the positive y-coordinate.",
+      "skill": "Find dy/dx at x = 4 on the positive-y branch.",
+      "answer": "-0.5774",
+      "question": "A circular model in Kitgum satisfies $x^2+y^2=64$. Find dy/dx at x = 4 on the positive-y branch. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\frac{dy}{dx}=-\\frac{4}{\\sqrt{64-16}}"
+        ],
+        "read": "Find dy/dx at x = 4 on the positive-y branch.",
+        "setup": [
+          "2x+2y\\frac{dy}{dx}=0"
+        ],
+        "method": "Differentiate implicitly and use the positive y-coordinate.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is -0.5774."
+      },
+      "sourceId": "18.125",
+      "distractors": [
+        "0.5774",
+        "-1.7321"
+      ]
+    }
+  ],
+  "T19": [
+    {
+      "why": "Energy is the definite integral of power.",
+      "skill": "Calculate energy from t = 0 to t = 4.",
+      "answer": "30.9349 J",
+      "question": "A device in Bushenyi produces power $P(t)=4e^{3t/10}$ W, with t in seconds. Calculate energy from t = 0 to t = 4. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "E=\\frac{40}{3}(e^{12/10}-1)"
+        ],
+        "read": "Calculate energy from t = 0 to t = 4.",
+        "setup": [
+          "E=\\int_0^{4}4e^{3t/10}\\,dt"
+        ],
+        "method": "Energy is the definite integral of power.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 30.9349 J."
+      },
+      "sourceId": "19.001",
+      "distractors": [
+        "9.2805 J",
+        "44.2682 J"
+      ]
+    },
+    {
+      "why": "The period is 2π/b, and the cosine term integrates to zero over a full cycle.",
+      "skill": "Find net volume over one full cosine cycle.",
+      "answer": "8.3776 L",
+      "question": "A flow model in Mpigi is $q(t)=4\\cos(3t)+4$ L/s, with t in seconds and angles in radians. Find net volume over one full cosine cycle. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "V=\\left[\\frac{4}{3}\\sin(3t)+4t\\right]_0^{2\\pi/3}=\\frac{8\\pi}{3}"
+        ],
+        "read": "Find net volume over one full cosine cycle.",
+        "setup": [
+          "T=\\frac{2\\pi}{3}"
+        ],
+        "method": "The period is 2π/b, and the cosine term integrates to zero over a full cycle.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 8.3776 L."
+      },
+      "sourceId": "19.002",
+      "distractors": [
+        "16.7552 L",
+        "25.1327 L"
+      ]
+    },
+    {
+      "why": "Substitute u=b+t², so du=2t dt.",
+      "skill": "Find cumulative intake from t = 0 to t = 4.",
+      "answer": "3.6917 units",
+      "question": "A machine in Sembabule has intake rate $r(t)=\\frac{4t}{3+t^2}$ units/s. Find cumulative intake from t = 0 to t = 4. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\frac{4}2\\ln\\left(\\frac{3+4^2}{3}\\right)"
+        ],
+        "read": "Find cumulative intake from t = 0 to t = 4.",
+        "setup": [
+          "\\int\\frac{4t}{3+t^2}dt=\\frac{4}2\\ln(3+t^2)+C"
+        ],
+        "method": "Substitute u=b+t², so du=2t dt.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 3.6917 units."
+      },
+      "sourceId": "19.063",
+      "distractors": [
+        "7.3833 units",
+        "5.8889 units"
+      ]
+    },
+    {
+      "why": "Use integration by parts, taking u=t and dv=e^t dt.",
+      "skill": "Find the definite integral.",
+      "answer": "164.6843",
+      "question": "A lab in Pakwach integrates the signal $S(t)=4te^t$ on 0 ≤ t ≤ 3. Find the definite integral. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\left[4(t-1)e^t\\right]_0^{3}=4[(3-1)e^{3}+1]"
+        ],
+        "read": "Find the definite integral.",
+        "setup": [
+          "\\int 4te^t\\,dt=4(t-1)e^t+C"
+        ],
+        "method": "Use integration by parts, taking u=t and dv=e^t dt.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 164.6843."
+      },
+      "sourceId": "19.064",
+      "distractors": [
+        "160.6843",
+        "241.0264"
+      ]
+    },
+    {
+      "why": "Resolve into partial fractions before integration.",
+      "skill": "Find its integral from 0 to 4.",
+      "answer": "0.6166",
+      "question": "An experiment in Mubende uses $R(x)=\\frac{4}{(x+3)(x+4)}$. Find its integral from 0 to 4. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\int_0^{4}R\\,dx=4\\ln\\frac{28}{24}"
+        ],
+        "read": "Find its integral from 0 to 4.",
+        "setup": [
+          "R=\\frac{4}{x+3}-\\frac{4}{x+4}"
+        ],
+        "method": "Resolve into partial fractions before integration.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.6166."
+      },
+      "sourceId": "19.125",
+      "distractors": [
+        "3.3892",
+        "2.7726"
+      ]
+    }
+  ],
+  "T20": [
+    {
+      "why": "Use impulse equals change in momentum.",
+      "skill": "Find its average net force.",
+      "answer": "6.75 N",
+      "question": "A 9 kg cart in Moyo accelerates in a straight line from 9 m/s to 12 m/s in 4 seconds. Find its average net force. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "F=\\frac{9(12-9)}{4}"
+        ],
+        "read": "Find its average net force.",
+        "setup": [
+          "F\\Delta t=m(v-u)"
+        ],
+        "method": "Use impulse equals change in momentum.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 6.75 N."
+      },
+      "sourceId": "20.001",
+      "distractors": [
+        "27 N",
+        "7.75 N"
+      ]
+    },
+    {
+      "why": "Work against gravity is mgh, and power is work per time.",
+      "skill": "Find average mechanical power.",
+      "answer": "110.25 W",
+      "question": "A warehouse in Bundibugyo lifts a 9 kg crate vertically through 5 m at constant speed in 4 s. Take g = 9.8 m/s². Find average mechanical power. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P=\\frac{9(9.8)(5)}{4}"
+        ],
+        "read": "Find average mechanical power.",
+        "setup": [
+          "W=mgh=9(9.8)(5)"
+        ],
+        "method": "Work against gravity is mgh, and power is work per time.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 110.25 W."
+      },
+      "sourceId": "20.002",
+      "distractors": [
+        "441 W",
+        "11.25 W"
+      ]
+    },
+    {
+      "why": "Resolve initial velocity and use the full flight time.",
+      "skill": "Find its horizontal range.",
+      "answer": "7.2978 m",
+      "question": "At an athletics practice in Zombo, a ball leaves level ground at 9 m/s at 31° and lands at the same height. Ignore air resistance, g = 9.8 m/s². Find its horizontal range. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "R=\\frac{9^2\\sin(2\\times31^\\circ)}{9.8}"
+        ],
+        "read": "Find its horizontal range.",
+        "setup": [
+          "T=\\frac{2u\\sin\\theta}{g},\\quad R=u\\cos\\theta\\,T"
+        ],
+        "method": "Resolve initial velocity and use the full flight time.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 7.2978 m."
+      },
+      "sourceId": "20.063",
+      "distractors": [
+        "4.2569 m",
+        "7.0848 m"
+      ]
+    },
+    {
+      "why": "Conservation of linear momentum applies.",
+      "skill": "Find their common speed.",
+      "answer": "5.4 m/s",
+      "question": "A 9 kg cart in Masaka moving at 9 m/s meets a stationary 6 kg cart and they couple. External impulse is negligible. Find their common speed. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "v=\\frac{81}{15}"
+        ],
+        "read": "Find their common speed.",
+        "setup": [
+          "9(9)=(9+6)v"
+        ],
+        "method": "Conservation of linear momentum applies.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 5.4 m/s."
+      },
+      "sourceId": "20.064",
+      "distractors": [
+        "9 m/s",
+        "13.5 m/s"
+      ]
+    },
+    {
+      "why": "Centripetal acceleration is speed squared divided by radius.",
+      "skill": "Find the centripetal force.",
+      "answer": "145.8 N",
+      "question": "A 9 kg vehicle in Arua moves uniformly at 9 m/s around a circular track of radius 5 m. Find the centripetal force. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "F=\\frac{9(9)^2}{5}"
+        ],
+        "read": "Find the centripetal force.",
+        "setup": [
+          "F=ma=m\\frac{v^2}{r}"
+        ],
+        "method": "Centripetal acceleration is speed squared divided by radius.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 145.8 N."
+      },
+      "sourceId": "20.125",
+      "distractors": [
+        "16.2 N",
+        "729 N"
+      ]
+    }
+  ],
+  "T21": [
+    {
+      "why": "There are two strips; the middle ordinate counts twice.",
+      "skill": "Estimate its area using the trapezium rule.",
+      "answer": "39 m²",
+      "question": "A drainage strip in Kyenjojo has widths 4, 7 and 8 m at equally spaced stations 3 m apart. Estimate its area using the trapezium rule.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "A\\approx\\frac{3}2[4+2(7)+8]"
+        ],
+        "read": "Estimate its area using the trapezium rule.",
+        "setup": [
+          "A\\approx\\frac h2(y_0+2y_1+y_2)"
+        ],
+        "method": "There are two strips; the middle ordinate counts twice.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 39 m²."
+      },
+      "sourceId": "21.001",
+      "distractors": [
+        "57 m²",
+        "18 m²"
+      ]
+    },
+    {
+      "why": "Weight the two endpoints by one-half and each interior ordinate by one.",
+      "skill": "Estimate the area using the trapezium rule.",
+      "answer": "624.75 m²",
+      "question": "A site in Moroto has offsets 4, 16.9, 31.6, 48.1, 66.4, 86.5 m at stations 3 m apart. Estimate the area using the trapezium rule. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "A\\approx 3[(4+86.5)/2+163]"
+        ],
+        "read": "Estimate the area using the trapezium rule.",
+        "setup": [
+          "A\\approx h[(y_0+y_n)/2+\\sum y_i]"
+        ],
+        "method": "Weight the two endpoints by one-half and each interior ordinate by one.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 624.75 m²."
+      },
+      "sourceId": "21.002",
+      "distractors": [
+        "760.5 m²",
+        "135.75 m²"
+      ]
+    },
+    {
+      "why": "Calculate the ordinates at equal time intervals and apply the trapezium rule.",
+      "skill": "Estimate water collected.",
+      "answer": "624.75 L",
+      "question": "An inflow model in Kole is $r(t)=4+4t+t^2/10$ L/min for 0 ≤ t ≤ 15. Use 5 equal trapezia. Estimate water collected. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "V\\approx 3[(4+86.5)/2+163]"
+        ],
+        "read": "Estimate water collected.",
+        "setup": [
+          "h=15/5=3,\\quad y_i=r(ih)"
+        ],
+        "method": "Calculate the ordinates at equal time intervals and apply the trapezium rule.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 624.75 L."
+      },
+      "sourceId": "21.063",
+      "distractors": [
+        "622.5 L",
+        "760.5 L"
+      ]
+    },
+    {
+      "why": "Calculate the trapezium estimate and subtract the analytical integral.",
+      "skill": "Find the signed error: estimate minus exact integral.",
+      "answer": "2.25",
+      "question": "A model in Soroti requires $\\int_0^{15}(4+4x+x^2/10)dx$. Use 5 trapezia. Find the signed error: estimate minus exact integral. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "T-I=624.75-622.5"
+        ],
+        "read": "Find the signed error: estimate minus exact integral.",
+        "setup": [
+          "I=\\left[4x+\\frac{4x^2}{2}+\\frac{x^3}{30}\\right]_0^{15}"
+        ],
+        "method": "Calculate the trapezium estimate and subtract the analytical integral.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 2.25."
+      },
+      "sourceId": "21.064",
+      "distractors": [
+        "-2.25",
+        "624.75"
+      ]
+    },
+    {
+      "why": "Halve the spacing and recalculate the interior ordinates.",
+      "skill": "Estimate the area using 10 equal trapezia.",
+      "answer": "623.0625",
+      "question": "A curved profile in Kumi is $y=4+4x+x^2/10$ for 0 ≤ x ≤ 15. Estimate the area using 10 equal trapezia. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "T\\approx 1.5[(4+86.5)/2+370.125]"
+        ],
+        "read": "Estimate the area using 10 equal trapezia.",
+        "setup": [
+          "h=15/10=1.5"
+        ],
+        "method": "Halve the spacing and recalculate the interior ordinates.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 623.0625."
+      },
+      "sourceId": "21.125",
+      "distractors": [
+        "624.75",
+        "622.5"
+      ]
+    }
+  ],
+  "T22": [
+    {
+      "why": "The variance of an independent sample mean is σ²/n.",
+      "skill": "Find the standard error of the sample mean.",
+      "answer": "1.1508 g",
+      "question": "A processor in Kamuli has population mean mass 54 g and standard deviation 7 g. An independent random sample of 37 packs is taken. Find the standard error of the sample mean. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "SE=\\frac{7}{\\sqrt{37}}"
+        ],
+        "read": "Find the standard error of the sample mean.",
+        "setup": [
+          "SE=\\frac{\\sigma}{\\sqrt n}"
+        ],
+        "method": "The variance of an independent sample mean is σ²/n.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 1.1508 g."
+      },
+      "sourceId": "22.001",
+      "distractors": [
+        "0.1892 g",
+        "7 g"
+      ]
+    },
+    {
+      "why": "Standardise with the standard error, not individual standard deviation.",
+      "skill": "Find P(sample mean > 56).",
+      "answer": "0.0411",
+      "question": "Individual service times in Kaliro have mean 54 min and SD 7 min. An independent random sample of 37 is used; assume its mean is approximately normal. Find P(sample mean > 56). (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P(\\bar X>56)=1-\\Phi\\left(\\frac{2}{SE}\\right)"
+        ],
+        "read": "Find P(sample mean > 56).",
+        "setup": [
+          "SE=7/\\sqrt{37}"
+        ],
+        "method": "Standardise with the standard error, not individual standard deviation.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.0411."
+      },
+      "sourceId": "22.002",
+      "distractors": [
+        "0.9589",
+        "0.3875"
+      ]
+    },
+    {
+      "why": "Use the z-interval with known population SD.",
+      "skill": "Find the upper endpoint of the 95% confidence interval for the population mean.",
+      "answer": "56.2556 min",
+      "question": "A random sample of 37 observations in Lira has mean 54 min. Known population SD is 7 min. Find the upper endpoint of the 95% confidence interval for the population mean. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "U=54+1.96\\frac{7}{\\sqrt{37}}"
+        ],
+        "read": "Find the upper endpoint of the 95% confidence interval for the population mean.",
+        "setup": [
+          "\\bar x\\pm1.96\\frac{\\sigma}{\\sqrt n}"
+        ],
+        "method": "Use the z-interval with known population SD.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 56.2556 min."
+      },
+      "sourceId": "22.063",
+      "distractors": [
+        "51.7444 min",
+        "67.72 min"
+      ]
+    },
+    {
+      "why": "Rearrange the margin-of-error inequality and round up.",
+      "skill": "Find the smallest integer sample size.",
+      "answer": "48",
+      "question": "A survey in Mityana needs a 95% confidence interval for a population mean with margin at most 2. Known SD is 7. Find the smallest integer sample size.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "n\\ge\\left(\\frac{1.96(7)}{2}\\right)^2"
+        ],
+        "read": "Find the smallest integer sample size.",
+        "setup": [
+          "1.96\\frac{7}{\\sqrt n}\\le 2"
+        ],
+        "method": "Rearrange the margin-of-error inequality and round up.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 48."
+      },
+      "sourceId": "22.064",
+      "distractors": [
+        "47",
+        "49"
+      ]
+    },
+    {
+      "why": "The interval extends one margin of error on either side of the mean.",
+      "skill": "Find the width of its 95% confidence interval.",
+      "answer": "4.5111",
+      "question": "A random sample of 37 packs in Kasese has mean 54 g and known population SD 7 g. Find the width of its 95% confidence interval. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "W=2ME"
+        ],
+        "read": "Find the width of its 95% confidence interval.",
+        "setup": [
+          "ME=1.96\\frac{7}{\\sqrt{37}}"
+        ],
+        "method": "The interval extends one margin of error on either side of the mean.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4.5111."
+      },
+      "sourceId": "22.125",
+      "distractors": [
+        "2.2556",
+        "27.44"
+      ]
+    }
+  ],
+  "T23": [
+    {
+      "why": "Evaluate f at the midpoint and keep the sign-changing half.",
+      "skill": "After one bisection, which bracket contains the root?",
+      "answer": "[4, 5.5]",
+      "question": "A device in Kaberamaido requires the positive root of $x^2=19$. The starting bracket is [4, 7]. After one bisection, which bracket contains the root?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "f(m)=m^2-19=11.25"
+        ],
+        "read": "After one bisection, which bracket contains the root?",
+        "setup": [
+          "m=\\frac{4+7}2=5.5"
+        ],
+        "method": "Evaluate f at the midpoint and keep the sign-changing half.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is [4, 5.5]."
+      },
+      "sourceId": "23.001",
+      "distractors": [
+        "[5.5, 7]",
+        "[7, 8]"
+      ]
+    },
+    {
+      "why": "Substitute the initial estimate into the iteration formula.",
+      "skill": "Find x₁.",
+      "answer": "4.375",
+      "question": "A measurement in Bugiri requires $\\sqrt{19}$. Starting at x₀ = 4, use $x_{n+1}=\\frac12(x_n+19/x_n)$. Find x₁. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "x_1=\\frac12(4+19/4)"
+        ],
+        "read": "Find x₁.",
+        "setup": [
+          "x_1=\\frac12(x_0+19/x_0)"
+        ],
+        "method": "Substitute the initial estimate into the iteration formula.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4.375."
+      },
+      "sourceId": "23.002",
+      "distractors": [
+        "8.75",
+        "4.75"
+      ]
+    },
+    {
+      "why": "Use Newton's formula twice, retaining unrounded iterates.",
+      "skill": "Find x₂.",
+      "answer": "4.3589",
+      "question": "A calibration model in Kabale uses Newton–Raphson to solve $f(x)=x^2-19=0$ with x₀ = 4. Find x₂. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "x_1\\approx 4.375,\\quad x_2=\\frac12(x_1+19/x_1)"
+        ],
+        "read": "Find x₂.",
+        "setup": [
+          "x_{n+1}=x_n-\\frac{x_n^2-19}{2x_n}=\\frac12(x_n+19/x_n)"
+        ],
+        "method": "Use Newton's formula twice, retaining unrounded iterates.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4.3589."
+      },
+      "sourceId": "23.063",
+      "distractors": [
+        "4.375",
+        "5.3589"
+      ]
+    },
+    {
+      "why": "At a fixed point, the next estimate equals the current estimate.",
+      "skill": "Find the limiting fixed point.",
+      "answer": "1",
+      "question": "A service index in Jinja is defined by $x_{n+1}=\\frac{4+x_n}{5}$ with x₀ = 0. Find the limiting fixed point.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "(5-1)x=4"
+        ],
+        "read": "Find the limiting fixed point.",
+        "setup": [
+          "x=\\frac{4+x}{5}"
+        ],
+        "method": "At a fixed point, the next estimate equals the current estimate.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 1."
+      },
+      "sourceId": "23.064",
+      "distractors": [
+        "0.8",
+        "0.6667"
+      ]
+    },
+    {
+      "why": "Apply the recurrence and check the absolute difference after each update.",
+      "skill": "How many updates are required?",
+      "answer": "4 updates",
+      "question": "A technician in Bushenyi uses $x_{n+1}=\\frac12(x_n+19/x_n)$ from x₀ = 4, stopping when consecutive estimates differ by less than 0.000001. How many updates are required?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "x_{4}\\approx4.35889894,\\quad |x_{4}-x_{3}|\\approx0.000000000"
+        ],
+        "read": "How many updates are required?",
+        "setup": [
+          "|x_{n+1}-x_n|<10^{-6}"
+        ],
+        "method": "Apply the recurrence and check the absolute difference after each update.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4 updates."
+      },
+      "sourceId": "23.125",
+      "distractors": [
+        "3 updates",
+        "5 updates"
+      ]
+    }
+  ],
+  "T24": [
+    {
+      "why": "Use the distance from any point on the circle to its centre.",
+      "skill": "Which is its Cartesian equation?",
+      "answer": "$(x-4)^2+(y-4)^2=36$",
+      "question": "A circular garden in Nakaseke has centre (4,4) and radius 6 m. Which is its Cartesian equation?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "(x-4)^2+(y-4)^2=36"
+        ],
+        "read": "Which is its Cartesian equation?",
+        "setup": [
+          "(x-h)^2+(y-k)^2=r^2"
+        ],
+        "method": "Use the distance from any point on the circle to its centre.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is $(x-4)^2+(y-4)^2=36$."
+      },
+      "sourceId": "24.001",
+      "distractors": [
+        "$(x+4)^2+(y+4)^2=36$",
+        "$(x-4)^2+(y-4)^2=6$"
+      ]
+    },
+    {
+      "why": "Complete the square separately in x and y.",
+      "skill": "Find its centre.",
+      "answer": "(4, 4)",
+      "question": "A plan in Mukono gives the circle $x^2+y^2-8x-8y+(-4)=0$. Find its centre.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\text{Centre}=(4,4)"
+        ],
+        "read": "Find its centre.",
+        "setup": [
+          "(x-4)^2+(y-4)^2=16+16-(-4)"
+        ],
+        "method": "Complete the square separately in x and y.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is (4, 4)."
+      },
+      "sourceId": "24.002",
+      "distractors": [
+        "(-4, -4)",
+        "(8, 8)"
+      ]
+    },
+    {
+      "why": "The radius through P is horizontal, so the tangent is vertical.",
+      "skill": "Choose the tangent equation at P.",
+      "answer": "$x=10$",
+      "question": "A circular enclosure in Iganga has centre (4,4) and radius 6. Contact point P is (10,4). Choose the tangent equation at P.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "x=10"
+        ],
+        "read": "Choose the tangent equation at P.",
+        "setup": [
+          "P-C=(6,0)"
+        ],
+        "method": "The radius through P is horizontal, so the tangent is vertical.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is $x=10$."
+      },
+      "sourceId": "24.063",
+      "distractors": [
+        "$y=4$",
+        "$x=4$"
+      ]
+    },
+    {
+      "why": "Compare with the standard parabola y²=4px.",
+      "skill": "Find the focus.",
+      "answer": "(2, 0)",
+      "question": "A reflector model in Ntungamo follows $y^2=4(2)x$ with centimetre coordinates. Find the focus.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "F=(2,0)"
+        ],
+        "read": "Find the focus.",
+        "setup": [
+          "y^2=4px,\\quad p=2"
+        ],
+        "method": "Compare with the standard parabola y²=4px.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is (2, 0)."
+      },
+      "sourceId": "24.064",
+      "distractors": [
+        "(-2, 0)",
+        "(0, 2)"
+      ]
+    },
+    {
+      "why": "For an ellipse c²=a²−b² and eccentricity is c/a.",
+      "skill": "Find its eccentricity.",
+      "answer": "0.9035",
+      "question": "An elliptical garden in Moyo follows $\\frac{x^2}{49}+\\frac{y^2}{9}=1$ in metre coordinates. Find its eccentricity. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "e=\\frac{\\sqrt{49-9}}{7}"
+        ],
+        "read": "Find its eccentricity.",
+        "setup": [
+          "c^2=49-9"
+        ],
+        "method": "For an ellipse c²=a²−b² and eccentricity is c/a.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 0.9035."
+      },
+      "sourceId": "24.125",
+      "distractors": [
+        "0.4286",
+        "1.088"
+      ]
+    }
+  ],
+  "T25": [
+    {
+      "why": "Add the real parts and imaginary parts separately.",
+      "skill": "Find z + w.",
+      "answer": "8 - 2i",
+      "question": "A lab in Rukungiri represents signals by complex numbers z = 4 + 3i and w = 4 - 5i. Find z + w.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "=8+(-2)i"
+        ],
+        "read": "Find z + w.",
+        "setup": [
+          "z+w=(4+4)+(3-5)i"
+        ],
+        "method": "Add the real parts and imaginary parts separately.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 8 - 2i."
+      },
+      "sourceId": "25.001",
+      "distractors": [
+        "0 + 8i",
+        "8 + 8i"
+      ]
+    },
+    {
+      "why": "Expand the product, using i²=−1.",
+      "skill": "Find zw.",
+      "answer": "31 - 8i",
+      "question": "An electronics club in Kitgum uses z = 4 + 3i and w = 4 - 5i. Find zw.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "=(16+15)+(12-20)i"
+        ],
+        "read": "Find zw.",
+        "setup": [
+          "zw=(4+3i)(4-5i)"
+        ],
+        "method": "Expand the product, using i²=−1.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 31 - 8i."
+      },
+      "sourceId": "25.002",
+      "distractors": [
+        "1 - 8i",
+        "31 + 32i"
+      ]
+    },
+    {
+      "why": "The modulus is the distance from the origin.",
+      "skill": "Find the modulus of z.",
+      "answer": "5",
+      "question": "An instrument in Kisoro gives complex output z = 4 + 3i. Find the modulus of z.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "|z|=\\sqrt{4^2+3^2}"
+        ],
+        "read": "Find the modulus of z.",
+        "setup": [
+          "|z|=\\sqrt{(\\Re z)^2+(\\Im z)^2}"
+        ],
+        "method": "The modulus is the distance from the origin.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 5."
+      },
+      "sourceId": "25.063",
+      "distractors": [
+        "7",
+        "25"
+      ]
+    },
+    {
+      "why": "Multiplication by i rotates a complex number by 90° anticlockwise.",
+      "skill": "Find the new coordinate.",
+      "answer": "-3 + 4i",
+      "question": "A model in Pallisa rotates complex coordinate z = 4 + 3i by multiplying it by i. Find the new coordinate.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "iz=-3+4i"
+        ],
+        "read": "Find the new coordinate.",
+        "setup": [
+          "iz=i(4+3i)"
+        ],
+        "method": "Multiplication by i rotates a complex number by 90° anticlockwise.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is -3 + 4i."
+      },
+      "sourceId": "25.064",
+      "distractors": [
+        "3 - 4i",
+        "3 + 4i"
+      ]
+    },
+    {
+      "why": "Rearrange to a negative square and use i²=−1.",
+      "skill": "Choose the two roots.",
+      "answer": "4 ± 4i",
+      "question": "A filter model in Kyenjojo uses $(z-4)^2+16=0$. Choose the two roots.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "z-4=\\pm4i"
+        ],
+        "read": "Choose the two roots.",
+        "setup": [
+          "(z-4)^2=-16"
+        ],
+        "method": "Rearrange to a negative square and use i²=−1.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 4 ± 4i."
+      },
+      "sourceId": "25.125",
+      "distractors": [
+        "4 ± 4",
+        "-4 ± 4i"
+      ]
+    }
+  ],
+  "T26": [
+    {
+      "why": "Integrate and find the constant from the initial condition.",
+      "skill": "Find y at t = 5.",
+      "answer": "61.5",
+      "question": "A model in Pakwach satisfies $\\frac{dy}{dt}=4+3t$ with y(0) = 4. Find y at t = 5. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "y(5)=4(5)+\\frac{3}2(5)^2+4"
+        ],
+        "read": "Find y at t = 5.",
+        "setup": [
+          "y=4t+\\frac{3}2t^2+C,\\quad C=4"
+        ],
+        "method": "Integrate and find the constant from the initial condition.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 61.5."
+      },
+      "sourceId": "26.001",
+      "distractors": [
+        "57.5",
+        "99"
+      ]
+    },
+    {
+      "why": "Separate variables, integrate and apply the initial value.",
+      "skill": "Find P at t = 4.",
+      "answer": "79.6828",
+      "question": "A controlled model in Mubende satisfies $\\frac{dP}{dt}=0.3P$ with P(0) = 24. Find P at t = 4. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P(4)=24e^{1.2}"
+        ],
+        "read": "Find P at t = 4.",
+        "setup": [
+          "\\ln P=0.3t+C\\Rightarrow P=24e^{0.3t}"
+        ],
+        "method": "Separate variables, integrate and apply the initial value.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 79.6828."
+      },
+      "sourceId": "26.002",
+      "distractors": [
+        "52.8",
+        "3.3201"
+      ]
+    },
+    {
+      "why": "Separate variables for the temperature excess above 20°C.",
+      "skill": "When does the temperature reach 30°C?",
+      "answer": "2.9182 h",
+      "question": "A laboratory model in Hoima satisfies $\\frac{dT}{dt}=-0.3(T-20)$ with T(0) = 44°C. Time is in hours. When does the temperature reach 30°C? (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "10=24e^{-0.3t}\\Rightarrow t=\\frac{\\ln(24/10)}{0.3}"
+        ],
+        "read": "When does the temperature reach 30°C?",
+        "setup": [
+          "T=20+24e^{-0.3t}"
+        ],
+        "method": "Separate variables for the temperature excess above 20°C.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 2.9182 h."
+      },
+      "sourceId": "26.063",
+      "distractors": [
+        "-0.7438 h",
+        "0.2626 h"
+      ]
+    },
+    {
+      "why": "Multiply by the integrating factor e^(bt) and use the initial condition.",
+      "skill": "Find y at t = 1.",
+      "answer": "6.6515",
+      "question": "A device in Nakasongola satisfies $\\frac{dy}{dt}+3y=21$ with y(0) = 0. Find y at t = 1. (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "y=7(1-e^{-3t})\\Rightarrow y(1)=7(1-e^{-3})"
+        ],
+        "read": "Find y at t = 1.",
+        "setup": [
+          "\\frac{d}{dt}(e^{3t}y)=21e^{3t}"
+        ],
+        "method": "Multiply by the integrating factor e^(bt) and use the initial condition.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 6.6515."
+      },
+      "sourceId": "26.064",
+      "distractors": [
+        "0.3485",
+        "7"
+      ]
+    },
+    {
+      "why": "Separate variables and use partial fractions to solve the logistic equation.",
+      "skill": "When does it reach half the limiting population?",
+      "answer": "8.283",
+      "question": "An adoption model in Kamuli satisfies $\\frac{dP}{dt}=0.3P(1-P/104)$ with P(0) = 8. When does it reach half the limiting population? (Round to 4 decimal places.)",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "P=104/2\\Rightarrow t=\\frac{\\ln(96/8)}{0.3}"
+        ],
+        "read": "When does it reach half the limiting population?",
+        "setup": [
+          "P(t)=\\frac{104}{1+(96/8)e^{-0.3t}}"
+        ],
+        "method": "Separate variables and use partial fractions to solve the logistic equation.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 8.283."
+      },
+      "sourceId": "26.125",
+      "distractors": [
+        "8.5498",
+        "0.7455"
+      ]
+    }
+  ],
+  "T27": [
+    {
+      "why": "Trace the process total = quantity × unit price.",
+      "skill": "What total is output?",
+      "answer": "20000 UGX",
+      "question": "A school kiosk in Masaka enters quantity 5 and unit price UGX 4000 into a receipt algorithm. What total is output?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "\\text{total}=q\\times p=20000"
+        ],
+        "read": "What total is output?",
+        "setup": [
+          "q=5,\\quad p=4000"
+        ],
+        "method": "Trace the process total = quantity × unit price.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 20000 UGX."
+      },
+      "sourceId": "27.001",
+      "distractors": [
+        "4005 UGX",
+        "4000 UGX"
+      ]
+    },
+    {
+      "why": "Evaluate the decision condition and follow its yes or no branch.",
+      "skill": "What is the output?",
+      "answer": "REVISE",
+      "question": "A group in Arua has UGX 8000 available and an order costing UGX 20000. The algorithm outputs APPROVE if cost ≤ budget and REVISE otherwise. What is the output?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "20000 >8000"
+        ],
+        "read": "What is the output?",
+        "setup": [
+          "\\text{cost}=20000,\\quad\\text{budget}=8000"
+        ],
+        "method": "Evaluate the decision condition and follow its yes or no branch.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is REVISE."
+      },
+      "sourceId": "27.002",
+      "distractors": [
+        "APPROVE",
+        "No output"
+      ]
+    },
+    {
+      "why": "The loop adds every integer from 1 through n inclusive.",
+      "skill": "What value of S is output when the loop ends?",
+      "answer": "15",
+      "question": "A club in Apac starts S = 0 and i = 1. While i ≤ 5, it adds i to S and increases i by 1. What value of S is output when the loop ends?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "S=\\frac{5(5+1)}2"
+        ],
+        "read": "What value of S is output when the loop ends?",
+        "setup": [
+          "S=1+2+\\cdots+5"
+        ],
+        "method": "The loop adds every integer from 1 through n inclusive.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 15."
+      },
+      "sourceId": "27.063",
+      "distractors": [
+        "10",
+        "30"
+      ]
+    },
+    {
+      "why": "Trace the running maximum; never replace it with a smaller value.",
+      "skill": "Find the final output M.",
+      "answer": "7",
+      "question": "A store in Tororo enters four stock counts: 4, 3, 7, 4. Its algorithm starts M at the first count and replaces M whenever a later count exceeds it. Find the final output M.",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "M_2=4,\\ M_3=7,\\ M_4=7"
+        ],
+        "read": "Find the final output M.",
+        "setup": [
+          "M_1=4"
+        ],
+        "method": "Trace the running maximum; never replace it with a smaller value.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 7."
+      },
+      "sourceId": "27.064",
+      "distractors": [
+        "3",
+        "18"
+      ]
+    },
+    {
+      "why": "Each pass adds the same deposit. Round up to reach the threshold.",
+      "skill": "How many weeks are required?",
+      "answer": "2 weeks",
+      "question": "A club in Kaberamaido saves UGX 4000 weekly from zero. Its loop stops when savings reach at least UGX 8000. How many weeks are required?",
+      "solution": {
+        "calc": "Substitute the given quantities and simplify. Round only the final result.",
+        "math": [
+          "w\\ge 8000/4000\\Rightarrow w=2"
+        ],
+        "read": "How many weeks are required?",
+        "setup": [
+          "S_w=4000w"
+        ],
+        "method": "Each pass adds the same deposit. Round up to reach the threshold.",
+        "missteps": [
+          "Check the substitution and calculation.",
+          "Check the formula and units."
+        ],
+        "conclusion": "The correct result is 2 weeks."
+      },
+      "sourceId": "27.125",
+      "distractors": [
+        "1 weeks",
+        "3 weeks"
+      ]
+    }
+  ]
+}

@@ -28,7 +28,7 @@ test('WhatsApp includes each free prompt and choices without student or solution
   for(const option of item.options)assert.ok(msg.includes(readable(option)))
   for(const task of item.tasks||[])assert.ok(msg.includes(readable(task)))
  }
- assert.match(questionMessage(quizFor('T01')[0],'Numerical concepts','link'),/A\. 24\nB\. 32\nC\. 64/)
+ assert.ok(questionMessage(quizFor('T01')[0],'Numerical concepts','link').includes(readable(quizFor('T01')[0].question)))
  assert.equal(readable('$\\frac1{2x}$'),'1/(2x)')
  assert.ok(!questionMessage({question:'Calculate',answer:'secret',entered:'secret',unit:'kg'},'Maths','link').includes('secret'))
 })

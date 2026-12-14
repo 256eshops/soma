@@ -42,7 +42,7 @@ export function PracticePass({topic,prices,catalog,access,me,date,cash,go,choose
     <h2>{offer?cash(offer.amount):'Practice pass'} {offer&&<small>/ 30 days</small>}</h2>
     <p>Practise at your own pace. No school subscription required.</p>
    </>}
-   <ul>{[topic?TOPIC_SIZE+' questions in '+topic.title:TOPIC_SIZE+' questions per topic',(TOPIC_SIZE-WRITTEN)+' multiple-choice questions and '+WRITTEN+' written practice questions per topic','Instant answer checks and step-by-step solutions'].map(t=><li key={t}><Check size={18}/>{t}</li>)}</ul>
+   <ul>{[topic?TOPIC_SIZE+' questions in '+topic.title:TOPIC_SIZE+' questions per topic',TOPIC_SIZE+' multiple-choice questions per topic','Instant answer checks and step-by-step solutions'].map(t=><li key={t}><Check size={18}/>{t}</li>)}</ul>
    {active?<button onClick={resume}>{topic?'Continue with '+topic.title:'Choose a topic'}<ArrowRight size={18}/></button>:<WhatsAppOffer offer={offer} topicTitle={topic?.title}/>}
    {!active&&<button className="link" onClick={resume}>{returning?'Continue my test':topic?'Try '+FREE_COUNT+' free questions':'Browse free questions'}</button>}
   </div>

@@ -7,7 +7,7 @@ test('every free question gets its own crawlable URL and preview',()=>{
  for(const id of Object.keys(bank))for(const [slot,item] of quizFor(id).entries()){
   const url=new URL(questionShareUrl(origin,item,id,0,slot))
   assert.equal(url.hash,'')
-  assert.equal(url.searchParams.get('v'),'3')
+  assert.equal(url.searchParams.get('v'),'4')
   assert.equal(url.searchParams.has('q'),false)
   const p=questionPreview(url)
   assert.equal(p.hash,'#'+id+'/test/0/'+(slot+1))
