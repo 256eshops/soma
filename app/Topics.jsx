@@ -1,4 +1,5 @@
 import ShareQuestion from './ShareQuestion'
+import {trackQuestion} from '../lib/learning-analytics'
 import {rememberPage} from '../lib/resume.mjs'
 import {questionOrder} from '../lib/share.mjs'
 import {QuestionHint} from './Coach'
@@ -157,6 +158,15 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
  useEffect(()=>{
   if(!remember||opening||busy||mode==='book'||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
   rememberPage('#'+topic.id+'/test/'+series+'/'+(order[current]+1),'Topics',location.hash)
+ },[remember,opening,busy,mode,member,shared.series,series,message,topic.id,order[current],active?.code])
+
+ const lastTracked=useRef('')
+ useEffect(()=>{
+  if(!remember||opening||busy||mode==='book'||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
+  const key=topic.id+':'+series+':'+order[current]
+  if(lastTracked.current===key)return
+  lastTracked.current=key
+  trackQuestion(topic.id,series,order[current])
  },[remember,opening,busy,mode,member,shared.series,series,message,topic.id,order[current],active?.code])
 
  const more=member&&<div className="practice-menu">
