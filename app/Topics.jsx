@@ -210,7 +210,8 @@ export function TopicTest({shared={},go,user,topic,choose,member,school,rowsCoun
     </button>
    })}
    </div>}
-   <ShareQuestion key={active.code} item={active} topic={topic} series={series} slot={order[current]}/>\n   {selected&&<div ref={feedback} className="answer-area">
+   <ShareQuestion key={active.code} item={active} topic={topic} series={series} slot={order[current]}/>
+   {selected&&<div ref={feedback} className="answer-area">
     {user&&<small role="status">{saving?'Saving progress…':failed.length?'Some answers need saving':'Progress saved'}</small>}
     <Worked key={active.code} item={active} picked={selected}/>
     {review!==null?<button onClick={()=>{setReview(null);window.scrollTo(0,0)}}>Return to question {index+1}<ArrowRight size={18}/></button>:last?<><h3 role="status">{total} out of {questions.length} correct</h3>
