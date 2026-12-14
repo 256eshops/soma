@@ -1,5 +1,6 @@
 'use client'
 import InstallBanner from './InstallBanner'
+import {rememberPage,RESUME_PAGES} from '../lib/resume.mjs'
 import {pages} from '../lib/operations.mjs'
 import {Directory,Roles,Assignments,Audit} from './Directory'
 import {Dashboard,Report,Learners,ProgressReport} from './Reports'
@@ -108,12 +109,13 @@ export default function School(){
    if(p==='Topics'){setSearch('');changeFilter('All')}
    if(learner&&p==='Sign in'&&flow.action){navigate({...flow,login:true},true);return}
    if(flow.id||location.hash)history.replaceState({},'',location.pathname+location.search)
-   setFlow({});setPage(p);setOpen(false);setNote('');window.scrollTo(0,0)
+   rememberPage('',learner?p:'Topics');setFlow({});setPage(p);setOpen(false);setNote('');window.scrollTo(0,0)
  }
  function navigate(next,replace=false){
    if(next.action){
     const hash='#'+(next.id?next.id+'/':'')+next.action+(next.slot!=null?'/'+next.series+'/'+(next.slot+1):'')+(next.login?'/login':'')
     if(!location.hash)history.replaceState({topicsY:window.scrollY,topicFilter:filter},'',location.href)
+    rememberPage(hash)
     if(hash!==location.hash)history[replace?'replaceState':'pushState']({fromList:!location.hash||history.state?.fromList,school:['learn','practice'].includes(next.action)?{code:next.code,perfect:next.perfect,plan:next.plan,fromTest:next.fromTest}:undefined},'',hash)
    }
    setFlow(next);setPage('Topics');setOpen(false);setNote('')
@@ -121,6 +123,7 @@ export default function School(){
  }
  function readRoute(){
    setOpen(false);setNote('');const match=routeFor(location.hash)
+   rememberPage(match?location.hash:'')
    if(match&&(!match.id||titles.some(([id])=>id===match.id))){
     setFlow({...(['learn','practice'].includes(match.action)?history.state?.school:{}),...match})
    }else{
@@ -133,6 +136,14 @@ export default function School(){
  }
  useEffect(()=>{if(!learner||me?.rotate)return
    if(location.hash)readRoute()
+   else{
+    const url=new URL(location.href),resume=url.searchParams.get('resume')
+    if(resume&&RESUME_PAGES.includes(resume)){
+     url.searchParams.delete('resume')
+     history.replaceState(history.state,'',url.href)
+     setPage(resume);rememberPage('',resume)
+    }else rememberPage('')
+   }
    window.addEventListener('popstate',readRoute)
    return ()=>window.removeEventListener('popstate',readRoute)
  },[learner,me?.rotate])
@@ -191,7 +202,7 @@ export default function School(){
     {topic&&<TopicMenu {...{topic,choose,member,school,prices,cash}} close={backToList}/>}</>
    return <div className="narrow">
     <button className="link topic-return" onClick={back}><ArrowLeft size={17}/>{login?practice?'Back to practice pass':studying?'Back to school':'Back to '+topic?.title:returning?'Back to test':'All topics'}</button>
-    {(flow.action==='test'||returning)&&topic&&<div hidden={login||considering}><TopicTest shared={flow.shared||flow} go={go} user={me?.login} key={topic.id+(me?.login||"")+'-'+(flow.shared||flow).series+'-'+(flow.shared||flow).slot} rowsCount={catalog} {...{topic,member,school,choose,guided,prices,cash}}/></div>}
+    {(flow.action==='test'||returning)&&topic&&<div hidden={login||considering}><TopicTest remember={flow.action==='test'&&!login} shared={flow.shared||flow} go={go} user={me?.login} key={topic.id+(me?.login||"")+'-'+(flow.shared||flow).series+'-'+(flow.shared||flow).slot} rowsCount={catalog} {...{topic,member,school,choose,guided,prices,cash}}/></div>}
     {login?<Account {...ctx} auth={auth} joining={considering} topic={topic} practice={practice}/>:
      practice?<PracticePass {...ctx} {...{topic,choose,back,returning,openSchool}}/>:
      flow.action==='mark'?<MarkWork {...ctx} topic={topic} key={topic.id}/>:
