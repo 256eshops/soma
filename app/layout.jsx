@@ -1,5 +1,6 @@
 import {headers} from 'next/headers'
 import LaunchSplash from './LaunchSplash'
+import SomaAnalytics from './SomaAnalytics'
 import {SITE_NAME,SITE_TITLE,SITE_DESCRIPTION,SOCIAL_IMAGE,SOCIAL_ALT,BRAND_COLOUR,splashAssets,siteOrigin} from '../lib/brand.mjs'
 import 'katex/dist/katex.min.css'
 import '@fontsource-variable/plus-jakarta-sans'
@@ -14,7 +15,7 @@ export async function generateMetadata(){
  return {
   metadataBase:new URL(origin),
   title:SITE_TITLE,description:SITE_DESCRIPTION,applicationName:SITE_NAME,
-  manifest:'/manifest.webmanifest',
+  manifest:'/manifest.webmanifest',referrer:'strict-origin',
   icons:{icon:[{url:'/favicon.ico',sizes:'32x32'},{url:'/favicon.svg',type:'image/svg+xml',sizes:'any'},{url:'/pwa/icon/32',type:'image/png',sizes:'32x32'},{url:'/pwa/icon/48',type:'image/png',sizes:'48x48'}],apple:[{url:'/pwa/icon/180',sizes:'180x180',type:'image/png'}]},
   appleWebApp:{capable:true,title:SITE_NAME,statusBarStyle:'default',startupImage:splashAssets().map(({href,media})=>({url:href,media}))},
   openGraph:{type:'website',siteName:SITE_NAME,title:SITE_TITLE,description:SITE_DESCRIPTION,url:origin+'/',images:[{url:image,width:1200,height:630,type:'image/png',alt:SOCIAL_ALT}]},
@@ -22,4 +23,4 @@ export async function generateMetadata(){
  }
 }
 export const viewport={themeColor:BRAND_COLOUR}
-export default function Layout({children}){return <html lang="en"><body><LaunchSplash/>{children}</body></html>}
+export default function Layout({children}){return <html lang="en"><body><LaunchSplash/>{children}<SomaAnalytics/></body></html>}
