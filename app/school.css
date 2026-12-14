@@ -536,9 +536,9 @@ details.whatsapp-help>summary,details.whatsapp-help[open]>summary{
 .share-actions textarea{width:100%;font-size:16px}
 
 /* Mobile installation invitation: inline, never covers lessons or controls. */
-.install-banner{display:none}
-@media (max-width:1100px){
- .install-banner{display:block;background:white;border:1px solid #d9dfed;border-radius:16px;padding:12px;margin:0 0 18px;box-shadow:0 3px 13px #14266505}
+.install-banner{max-width:760px;margin-inline:auto}
+@media (min-width:0px){
+ .install-banner{display:block;background:white;border:1px solid #d9dfed;border-radius:16px;padding:12px;margin:0 auto 18px;box-shadow:0 3px 13px #14266505}
  .install-row{display:flex;align-items:center;gap:10px}
  .install-row>img{width:44px;height:44px;flex:none}
  .install-copy{flex:1;min-width:0;display:grid;gap:4px}
