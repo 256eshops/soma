@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import katex from 'katex'
-import {bank,quizFor} from '../lib/topic-quiz.mjs'
+import {bank,legacyQuizFor as quizFor} from '../lib/topic-quiz.mjs'
 import {comparisons} from '../lib/comparisons.mjs'
 import fs from 'node:fs'
 

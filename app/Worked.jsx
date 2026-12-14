@@ -5,9 +5,9 @@ import solutions from '../lib/solutions.json'
 import {Formula,Maths} from './Maths'
 import Sketch from './Sketch'
 
-function WrittenGuide({id,solution,tasks}){
+function WrittenGuide({id,solution,tasks,book}){
  const [checked,update]=useState([])
- const tank=id==='11a'
+ const tank=!book&&id==='11a'
  const items=[
  ['Interpretation',tank?'Identify $2t$ as a rate in L/min and 0 to 3 minutes as the interval. The question asks for a volume.':solution.read],
  ['Generating ideas and choosing a method',tank?'Set up the definite integral with both limits, or use the area of the triangle.':solution.method],
@@ -45,7 +45,7 @@ export default function Worked({item,picked}){
  const [open,toggle]=useState(null)
  const solution=item.solution||solutions[item.code]
  const right=item.written?item.correct:picked===item.answer
- const comment=right&&item.tasks?'Cover the choices and explain how your working supports the decision.':right?(item.code==='11a'?'You found the total volume. To show why, explain why the shaded region is a triangle and give your answer in litres.':solution.conclusion):solution.missteps[item.distractors.indexOf(picked)]
+ const comment=right&&item.tasks?'Cover the choices and explain how your working supports the decision.':right?((!item.sourceId&&item.code==='11a')?'You found the total volume. To show why, explain why the shaded region is a triangle and give your answer in litres.':solution.conclusion):solution.missteps[item.distractors.indexOf(picked)]
  const target='steps-'+item.code
  return <>
  <div className="quick-solution">
@@ -59,22 +59,22 @@ export default function Worked({item,picked}){
  </div>
  <section id={target} hidden={!open} className="full-solution">
  {open!==null&&<>
-  {(!right||item.tasks||item.code==='11a')&&<div className={'teacher-hint '+(right?'got-it':'')}><h4><MessageCircle size={17}/>{right?'Check your reasoning':item.written?'You entered ':'You chose '} {!right&&<Maths>{picked}</Maths>}</h4><p><Maths>{comment}</Maths></p></div>}
+  {(!right||item.tasks||(!item.sourceId&&item.code==='11a'))&&<div className={'teacher-hint '+(right?'got-it':'')}><h4><MessageCircle size={17}/>{right?'Check your reasoning':item.written?'You entered ':'You chose '} {!right&&<Maths>{picked}</Maths>}</h4><p><Maths>{comment}</Maths></p></div>}
   <ol className="worked-steps">
    <li><h3>Read the question</h3><p><Maths>{solution.read}</Maths></p></li>
-   <li><h3>{item.code==='11a'?'Turn the flow into a volume':'Choose the method'}</h3>
+   <li><h3>{(!item.sourceId&&item.code==='11a')?'Turn the flow into a volume':'Choose the method'}</h3>
     <p><Maths>{solution.method}</Maths></p><Steps lines={solution.setup}/>
     {solution.extra&&<p><Maths>{solution.extra[0][1]}</Maths></p>}
-    {item.visual?<PracticeVisual {...item.visual}/>:<Sketch id={item.code}/>}
+    {!item.sourceId&&(item.visual?<PracticeVisual {...item.visual}/>:<Sketch id={item.code}/>)}
    </li>
-   <li><h3>{item.code==='11a'?'Integrate and use both limits':'Work it out'}</h3>
+   <li><h3>{(!item.sourceId&&item.code==='11a')?'Integrate and use both limits':'Work it out'}</h3>
     <p><Maths>{solution.calc}</Maths></p>
     <Steps lines={solution.math}/>
     {solution.extra?.slice(1).map(([heading,detail])=><details key={heading}><summary>{heading}</summary><p><Maths>{detail}</Maths></p></details>)}
    </li>
    <li><h3>Explain your answer</h3><p><Maths>{solution.conclusion}</Maths></p></li>
   </ol>
-  <WrittenGuide id={item.code} solution={solution} tasks={item.tasks}/>
+  <WrittenGuide id={item.code} solution={solution} tasks={item.tasks} book={!!item.sourceId}/>
  </>}
  </section>
  </>
