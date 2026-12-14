@@ -89,7 +89,7 @@ function NumberEntry({item,onSubmit,disabled,draft,write}){
   value={draft} maxLength={32} onChange={e=>{write(e.target.value);warn(false)}} placeholder="Enter a number or fraction" aria-invalid={error} aria-describedby="number-hint"/>
  {item.unit&&<span>{item.unit}</span>}</div>
  <p className="small" id="number-hint">{error?'Use digits, a decimal or a fraction such as 3/4. Leave out the units.':item.picked?(item.correct?'Correct answer':'Check your working below'):'Work on paper first. Enter just the value.'}</p>
- {!item.picked&&<button className="advance" disabled={disabled}>Check answer <Check size={17}/></button>}
+ {!item.picked&&<button type="submit" className="advance" disabled={disabled}>Check answer <Check size={17}/></button>}
  </form>
 }
 export function TopicTest({remember=false,shared={},go,user,topic,choose,member,school,rowsCount,guided,prices,cash}){
@@ -196,7 +196,7 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
     <span aria-live="polite">Question <b>{current+1}</b> of {questions.length}</span>
    </div>
    <div className="segments" role="group" aria-label="Review answered questions">
-    {questions.map((q,k)=><button key={k} className={(k===current?'here ':'')+(answers[k]?(isRight(q,k)?'right':'wrong'):'')} disabled={k>index||busy} aria-current={k===current?'step':undefined}
+    {questions.map((q,k)=><button type="button" key={k} className={(k===current?'here ':'')+(answers[k]?(isRight(q,k)?'right':'wrong'):'')} disabled={k>index||busy} aria-current={k===current?'step':undefined}
      aria-label={'Question '+(k+1)+(answers[k]?(isRight(q,k)?', correct':', incorrect'):'')} onClick={()=>setReview(k===index?null:k)}><i/></button>)}
    </div>
    {active.tasks?<div className="applied-question">
@@ -209,7 +209,7 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
    {written?<NumberEntry key={active.code+String(!!active.picked)} item={active} draft={active.entered??draft} write={write} disabled={busy} onSubmit={v=>{write('');answer(v)}}/>:<div className="options">
    {active.options.map((option,k)=>{
     const good=selected&&active.answer===option,chosen=selected===option
-    return <button key={option} disabled={!!selected||busy} aria-label={option.replaceAll('$','')+(good?' correct':chosen?' incorrect':'')} className={'option'+(chosen?' picked':'')+(good?' correct':'')} onClick={()=>answer(option)}>
+    return <button type="button" key={option} disabled={!!selected||busy} aria-label={option.replaceAll('$','')+(good?' correct':chosen?' incorrect':'')} className={'option'+(chosen?' picked':'')+(good?' correct':'')} onClick={()=>answer(option)}>
      <span className="letter">{'ABC'[k]}</span><span><Maths displayFractions>{option}</Maths></span>
      {good?<CheckCircle2 size={21}/>:chosen?<X size={20}/>:<i/>}
     </button>
@@ -225,7 +225,7 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
       {member&&(next?<button disabled={busy} onClick={()=>start(next)}>{'Start '+titleFor(next).toLowerCase()}<ArrowRight size={16}/></button>:<button onClick={()=>choose('menu')}>Back to topic</button>)}
       <button className="link" onClick={reset}><RotateCcw size={16}/>Try again</button></div>
      {more}
-    </>:<button disabled={busy} className="advance" onClick={()=>{setIndex(index+1);window.scrollTo(0,0)}}>Next question<ArrowRight size={18}/></button>}
+    </>:<button disabled={busy} className="advance" type="button" onClick={event=>{event.preventDefault();const nextIndex=index+1;if(nextIndex>=questions.length)return;rememberPage('#'+topic.id+'/test/'+series+'/'+(order[nextIndex]+1),'Topics',location.hash);setIndex(nextIndex);window.scrollTo(0,0)}}>Next question<ArrowRight size={18}/></button>}
    </div>}
   </article>
   <QuizOffers {...{prices,member,school,cash,choose}} topics={rowsCount.topics}
