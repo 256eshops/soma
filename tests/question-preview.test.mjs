@@ -7,6 +7,7 @@ test('every free question gets its own crawlable URL and preview',()=>{
  for(const id of Object.keys(bank))for(const [slot,item] of quizFor(id).entries()){
   const url=new URL(questionShareUrl(origin,item,id,0,slot))
   assert.equal(url.hash,'')
+  assert.equal(url.searchParams.get('v'),'2')
   assert.equal(url.searchParams.has('q'),false)
   const p=questionPreview(url)
   assert.equal(p.hash,'#'+id+'/test/0/'+(slot+1))
@@ -25,6 +26,7 @@ test('member preview contains only deliberately shared public question fields',(
  assert.equal(p.prompt,item.question)
  assert.doesNotMatch(url.href+html,/SECRET/)
  assert.match(html,/Find x &lt; 5 &amp; solve\./)
+ assert.match(html,/Tap to see answer and more questions/)
  assert.match(html,/location\.replace\("\/#T01\/test\/1\/3"\)/)
 })
 test('reject invalid topic, series, slot and missing member prompt',()=>{
