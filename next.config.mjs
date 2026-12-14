@@ -1,1 +1,1 @@
-export default {output:"export",images:{unoptimized:true},devIndicators:false,experimental:{cpus:2}}
+export default {images:{unoptimized:true},devIndicators:false,experimental:{cpus:2}}
