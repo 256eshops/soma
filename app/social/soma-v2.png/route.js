@@ -26,10 +26,16 @@ export function GET(){
      <div style={{display:'flex',alignSelf:'flex-start',background:'#414ddc',color:'white',padding:'13px 22px',borderRadius:13,fontSize:24,fontWeight:700}}>Start learning →</div>
     </div>
     <div style={{display:'flex',flex:1,flexDirection:'column',background:'white',border:'2px solid #d9dfed',borderRadius:26,padding:26,gap:16}}>
-     <div style={{...flex,justifyContent:'space-between',fontSize:19,color:'#59667f'}}><div style={{display:'flex',background:'#e1f7ec',color:'#067357',padding:'7px 10px',borderRadius:8,fontWeight:700}}>Free test</div><div style={{display:'flex'}}>Question 1 of 5</div></div>
+     <div style={{...flex,justifyContent:'space-between',fontSize:19,color:'#59667f'}}><div style={{display:'flex',background:'#e1f7ec',color:'#067357',padding:'7px 10px',borderRadius:8,fontWeight:700}}>Integration 2</div><div style={{display:'flex'}}>Sample question</div></div>
      <div style={{display:'flex',gap:6}}>{Array.from({length:5},(_,i)=><div key={i} style={{height:7,flex:1,background:i===0?'#414ddc':'#e6eaf4',borderRadius:5}}/>)}</div>
-     <div style={{display:'flex',fontSize:27,fontWeight:700,lineHeight:1.3}}>A square garden has an area of 72 m². What is its exact side length?</div>
-     {['6√2 m','36 m','8√2 m'].map((s,i)=><div key={s} style={{...flex,border:'2px solid #d9dfed',borderRadius:12,padding:'10px 12px',gap:12,fontSize:23,fontWeight:600}}>
+     <div style={{display:'flex',flexDirection:'column',gap:8,fontSize:27,fontWeight:700,lineHeight:1.3}}>
+      <div style={{display:'flex'}}>Evaluate the integral.</div>
+      <div style={{...flex,justifyContent:'center',gap:8,fontSize:34,fontWeight:600}}>
+       <div style={{display:'flex',alignItems:'center',gap:2}}><div style={{display:'flex',fontSize:62,lineHeight:1,fontWeight:400}}>∫</div><div style={{display:'flex',flexDirection:'column',justifyContent:'space-between',height:52,fontSize:19,lineHeight:1}}><div style={{display:'flex'}}>e</div><div style={{display:'flex'}}>1</div></div></div>
+       <div style={{display:'flex'}}>2 ln x dx</div>
+      </div>
+     </div>
+     {['0','4','2'].map((s,i)=><div key={s} style={{...flex,border:'2px solid #d9dfed',borderRadius:12,padding:'10px 12px',gap:12,fontSize:23,fontWeight:600}}>
       <div style={{...flex,justifyContent:'center',width:32,height:32,borderRadius:8,background:'#f1f4fa',color:'#536481',fontSize:19}}>{'ABC'[i]}</div><div style={{display:'flex'}}>{s}</div><div style={{marginLeft:'auto',width:18,height:18,border:'2px solid #c8d0e1',borderRadius:20}}/>
      </div>)}
     </div>
