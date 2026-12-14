@@ -1,7 +1,7 @@
 'use client'
 import InstallBanner from './InstallBanner'
 import {getTicket,saveTicket,clearTicket,isSessionInvalid,SESSION_KEY} from '../lib/session.mjs'
-import {rememberPage,RESUME_PAGES} from '../lib/resume.mjs'
+import {rememberPage,RESUME_PAGES,resumeQuestion,readRememberedPage} from '../lib/resume.mjs'
 import {pages} from '../lib/operations.mjs'
 import {Directory,Roles,Assignments,Audit} from './Directory'
 import {Dashboard,Report,Learners,ProgressReport} from './Reports'
@@ -138,7 +138,11 @@ export default function School(){
    setPage('Topics')
  }
  useEffect(()=>{if(!learner||me?.rotate)return
-   if(location.hash)readRoute()
+   if(location.hash){
+    const resume=resumeQuestion(location.hash,readRememberedPage())
+    if(resume&&resume!==location.hash)history.replaceState(history.state,'',resume)
+    readRoute()
+   }
    else{
     const url=new URL(location.href),resume=url.searchParams.get('resume')
     if(resume&&RESUME_PAGES.includes(resume)){
