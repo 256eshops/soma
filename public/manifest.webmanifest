@@ -2,28 +2,28 @@
   "id": "/",
   "name": "Soma Maths Uganda",
   "short_name": "Soma Maths",
-  "description": "Understand A-Level Principal Mathematics with questions, worked solutions and lessons.",
+  "description": "Understand A-Level Principal Mathematics instead of cramming it. Practise real-life questions and learn step by step.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f6f8fc",
-  "theme_color": "#414ddc",
+  "theme_color": "#404ee5",
   "lang": "en",
   "icons": [
     {
-      "src": "/pwa/icon/192",
+      "src": "/pwa/icon/192?v=2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa/icon/512",
+      "src": "/pwa/icon/512?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa/icon/maskable",
+      "src": "/pwa/icon/maskable?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
