@@ -4,7 +4,11 @@ Soma Maths Uganda is a Next.js school for A-level Principal Mathematics.
 
 ## Run and deploy
 
-Use Node 22 or 24. Run `npm ci`, `npm test` and `npm run dev`. Import the repository into Vercel as a Next.js project. Run `npm run build` for a static export in `out`.
+Use Node 22 or 24. Run `npm ci`, `npm test` and `npm run dev`. Import the repository into Vercel as a Next.js project. Run `npm run build` and `npm start` for a production Next.js server. Vercel must use the Next.js framework preset with the default output directory (not `out`). The question-preview route needs a server runtime; the existing browser-based school backend and its access controls are unchanged.
+
+## Share questions
+
+Share question opens WhatsApp with just the question URL. The public preview includes its question and displayed choices or tasks, but no student response, solution or session token. Free previews are derived from the public question bank; member previews carry only the explicitly shared question text in the URL and are not independently authenticated. The recipient still needs the appropriate access to attempt a member question. Existing hash links continue to open the school, but only the new share URLs produce question-specific previews. No Supabase migration or new environment variables are needed.
 
 The app connects to the existing Soma backend using a browser publishable key. Deployments share school data. No environment variables are required for the existing Soma backend. For another provisioned backend set both values from .env.example in Vercel project settings, then redeploy. For local development copy .env.example to .env.local. Never put a privileged key in the client.
 
