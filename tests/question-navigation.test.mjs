@@ -14,7 +14,8 @@ test('refresh restores last question for the same topic route only',()=>{
 })
 test('next question is a local non-submit button and records the destination first',()=>{
  const code=readFileSync(new URL('../app/Topics.jsx',import.meta.url),'utf8')
- const next=code.match(/<button[^<>]*>Next question/)[0]
+ const next=code.split('\n').find(line=>line.includes('>Next question'))
+ assert.ok(next)
  assert.match(next,/type="button"/)
  assert.match(next,/event.preventDefault\(\)/)
  assert.ok(next.indexOf('rememberPage(')<next.indexOf('setIndex(nextIndex)'))
