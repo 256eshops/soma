@@ -107,3 +107,11 @@ main{margin-left:232px}header{display:flex;align-items:center;background:white;p
 .book-zoom .book-sheet{width:190%}
 .book-practice .row{gap:3px;flex-wrap:wrap}
 .book-practice>.link:first-child{padding-left:0}
+
+/* Branded first paint, removed as soon as React hydrates; fail-open without JS. */
+.soma-launch{position:fixed;inset:0;z-index:1000;background:#f6f8fc;color:#151f3c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;pointer-events:none;animation:soma-launch-exit .18s ease 2s forwards}
+.soma-launch img{width:112px;height:112px}
+.soma-launch strong{font-size:clamp(1.8rem,5vw,2.7rem);font-weight:800;letter-spacing:-.04em}
+.soma-launch span{color:#59667f;font-size:.95rem}
+@keyframes soma-launch-exit{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.soma-launch{animation-duration:0s}}
