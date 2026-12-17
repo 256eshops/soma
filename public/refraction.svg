@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="veil" x1=".24" y1=".3" x2=".55" y2=".95">
+   <stop stop-color="white" stop-opacity=".44"/>
+   <stop offset=".25" stop-color="white" stop-opacity=".1"/>
+   <stop offset=".62" stop-color="white" stop-opacity="0"/>
+   <stop offset="1" stop-color="white" stop-opacity=".18"/>
+  </linearGradient>
+  <linearGradient id="edge">
+   <stop stop-color="white" stop-opacity="0"/>
+   <stop offset=".46" stop-color="white" stop-opacity=".1"/>
+   <stop offset=".67" stop-color="white" stop-opacity=".73"/>
+   <stop offset="1" stop-color="white" stop-opacity=".05"/>
+  </linearGradient>
+ </defs>
+ <path d="M65 285C316 248 448 317 608 129S829 6 910 60V280H65Z" fill="url(#veil)" stroke="url(#edge)" stroke-width="1.5"/>
+ <path d="M-10 215C152 170 242 316 518 220S709 94 910 145V280H-10Z" fill="url(#veil)" stroke="url(#edge)"/>
+ <path d="M300 280C570 128 728 410 920 31V290H300Z" fill="url(#veil)" stroke="url(#edge)"/>
+</svg>

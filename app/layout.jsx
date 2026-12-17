@@ -9,6 +9,7 @@ import './school.css'
 import './operations.css'
 import './student.css'
 import './eclipse.css'
+import './liquid.css'
 
 export async function generateMetadata(){
  const h=await headers()

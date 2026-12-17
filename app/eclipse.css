@@ -100,7 +100,7 @@
   & .theme-switch svg:first-child {color:var(--muted)}
   & .theme-switch svg:last-child {color:var(--accent)}
   & :is(button:not([class]):not([aria-pressed]),.advance,.entry-submit,.signin,.plain,.week-card button,
-    .week-card form button:first-of-type,.grade-tabs button[aria-pressed=true],.whatsapp-help button,.whatsapp-routes a) {
+    .week-card form button:first-of-type,.whatsapp-help button,.whatsapp-routes a) {
    background:var(--glass);color:var(--ink);border-color:var(--line);border-radius:999px;box-shadow:var(--gloss)
   }
   & :is(.entry-submit,.advance,.signin,.grade-tabs button[aria-pressed=true]) {color:var(--accent)}

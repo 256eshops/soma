@@ -26,6 +26,7 @@ import Manage from './Manage'
 import MarkWork from './MarkWork'
 import Lessons from './Lessons'
 import {TopicList,TopicMenu,TopicTest} from './Topics'
+const catalogOffline='Connection unavailable • displayed prices may be out of date.'
 const navigation={Roles:ShieldCheck,Analytics:ChartPie,Assignments:ClipboardCheck,Enquiries:NotebookPen,Finance:BriefcaseBusiness,Topics:Library,'Practice pass':ClipboardCheck,Overview:House,'Scenario course':BookOpen,'Maths school':GraduationCap,'Mark My Work':FilePenLine,'My work':NotebookPen,Enrolments:Wallet,People:Users,Content:Library,Offers:BriefcaseBusiness,Clinics:CalendarDays,Activity:ChartNoAxesCombined,Marking:ClipboardCheck,Learners:Users,'Lesson library':BookOpenCheck,Account:Settings,'Sign in':UserRound}
 const guest=['Practice pass','Maths school','Scenario course','Mark My Work']
 const student=['Overview',...guest,'My work','Enrolments']
@@ -239,7 +240,7 @@ export default function School(){
   setDB(null);setRestoring(false);setRestoreError(false);changeFilter('All');go('Topics')
   if(t)api('logout',{},t).catch(e=>!isSessionInvalid(e)&&setNote('Signed out on this device. Could not reach the server to revoke this session.'))
  }
- useEffect(()=>{api('catalog').then(d=>setRates(d.prices)).catch(()=>setNote('Connection unavailable • displayed prices may be out of date.'))},[])
+ useEffect(()=>{api('catalog').then(d=>setRates(d.prices)).catch(()=>setNote(catalogOffline))},[])
  const login=flow.login&&!me
  const signingIn=!me&&(login||page==='Sign in')
  const studying=flow.action==='learn',practice=flow.action==='practice'
@@ -300,7 +301,7 @@ export default function School(){
  <div className="wrap">
  {!signingIn&&<InstallBanner/>}
 
- {note&&!signingIn&&<div className="notice row" role="status">{note}<button aria-label="Dismiss" className="link" onClick={()=>setNote('')}><X size={19}/></button></div>}
+ {note&&!signingIn&&<div className="notice row" role="status" data-offline={note===catalogOffline||undefined}>{note}<button aria-label="Dismiss" className="link" onClick={()=>setNote('')}><X size={19}/></button></div>}
  {me?.rotate||page==='Account'||page==='Sign in'?<Account {...ctx} auth={auth}/>:!learner?<Staff {...ctx} key={page}/>:page==='Topics'?renderTopic():page==='Mark My Work'?<MarkWork {...ctx}/>:page==='Health Check'?<Health {...ctx}/>:page==='Overview'&&me?<StudentProgress {...ctx} openQuestion={navigate}/>:<Lessons {...ctx} key={page}/>}
  </div></main></div>
 }

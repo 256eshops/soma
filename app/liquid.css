@@ -1,0 +1,140 @@
+/* Keep reading surfaces opaque. Use glass on the controls that sit above them. */
+@media screen {
+ html[data-theme=light] body {
+  --pearl:radial-gradient(ellipse 80% 75% at 72% 115%,#d1dcff99,transparent),
+    linear-gradient(165deg,#fff 14%,#f1f4ff 63%,#fff);
+  --gloss:inset 0 1px 1px #fff,inset 0 -1px 3px #889bd62b,0 2px 4px #1a347412,0 6px 14px #1a347409;
+  --recess:inset 0 2px 5px #23346614,0 1px 0 white;
+  --depth:0 10px 32px #2838860a,0 2px 6px #1a347407,inset 0 1px 0 white;
+  --sheet:#fffffff2; --track:#e6eaf6; --lens:var(--pearl);
+  --glass-edge:#ced7f3; --bar:#ffffffbf;
+  --accent-panel:radial-gradient(85% 115% at 94% 110%,#d6e5ffb8,transparent),linear-gradient(150deg,#fcfdff,#eaeeff);
+  --halo:#819eff38; --ripple:.63;
+  & :is(.library-cover,.entry-art) img {filter:drop-shadow(0 6px 7px #14237429)}
+  background:radial-gradient(ellipse 90% 560px at 86% -60px,#dce6ffb3,transparent),
+    radial-gradient(ellipse 76% 600px at 10% 3%,#eceaffb3,transparent),#f6f8fc;
+  & :is(.library-cover,.entry-art,.week-card,.profile-head,.pass-banner) {
+   background:radial-gradient(ellipse 60% 130% at 90% 115%,#96e4ff92,transparent 60%),
+    radial-gradient(ellipse 75% 115% at 92% -35%,#a599ff,transparent 68%),
+    linear-gradient(122deg,#2838bf,#4253e8 60%,#5960e6);
+   box-shadow:inset 0 1px 2px #ffffff6b,inset 0 -1px 2px #2031ac33,0 7px 20px #2d40c51a;
+  }
+  & :is(.card,.entry-panel,.school-membership,.op-box,.op-metric,.student-link,.study-line,.profile-go) {
+   box-shadow:var(--depth);border-color:#dfe5f2;
+  }
+  & :is(.topic-rows .list-heading,.quick-solution,.op-table th) {
+   background:linear-gradient(120deg,#f8faff,#f0f4ff);
+  }
+  & :is(.signin,.plain,.share-toggle,.school-bar .account-shortcut,.picker-trigger,.school-link) {
+   background:var(--pearl);border-color:var(--glass-edge);box-shadow:var(--gloss);color:var(--accent)
+  }
+  & .picker-controls .picker-trigger {color:var(--ink)}
+  & .picker-trigger[aria-expanded=true] {border-color:var(--accent)}
+  & :is(.entry-submit,.advance,.rail-school button,.next-lesson button,.choice:first-of-type .tile,.week-card form button:first-of-type) {
+   background:radial-gradient(100% 85% at 75% 105%,#99a4ff55,transparent),
+    linear-gradient(175deg,#5869ef 0%,#3444d4 63%,#3e4edc);
+   color:white;box-shadow:inset 0 1px 2px #fff9,inset 0 -2px 3px #18259740,0 4px 12px #3442ce30;
+  }
+  & :is(.entry-control input,.finder,.picker-search,.numeric-line input) {
+   background:#fbfcff;box-shadow:var(--recess);border-color:#d6def1;
+  }
+  & :is(.entry-control input:focus,.finder:focus-within,.picker-search:focus-within,.numeric-line input:focus) {
+   box-shadow:0 0 0 3px #414ddc20;border-color:var(--accent)
+  }
+  & :is(.topic-sheet .choice,.topic-row,.picker-row) {background:transparent}
+  & :is(.topic-row:hover,.choice:hover,.picker-row:hover,.picker-row[aria-current]) {background:#eef2ff}
+  & .topic-test .option:not(.picked,.correct) {background:linear-gradient(166deg,#fff,#f9fbff)}
+  & .topic-test .option:enabled:hover {background:#f2f5ff;border-color:#94a0ec}
+  & .free-note {background:linear-gradient(#d5fff2,#a9f2db);color:#104c3b}
+  & .theme-switch::before {background:var(--track);box-shadow:var(--recess)}
+  & .theme-switch::after {background:var(--pearl);box-shadow:var(--gloss)}
+  & .shade,& dialog::backdrop {background:#18244f52;backdrop-filter:blur(6px)}
+ }
+ html[data-theme=dark] body {
+  --ripple:.33; --sheet:#201f20f5; --bar:#1b1a1bdb; --track:#111112; --lens:var(--glass);
+  --glass-edge:#ffffff24; --halo:#d3ab6d2e;
+  --accent-panel:radial-gradient(85% 115% at 94% 110%,#c0975d15,transparent),linear-gradient(135deg,#373029,#282421);
+  background:radial-gradient(ellipse 85% 520px at 78% -85px,#ad91621a,transparent),#0e0e0f;
+  & :is(.library-cover,.entry-art,.week-card,.profile-head,.pass-banner) {
+   background:radial-gradient(ellipse at 86% 20%,#bb926350,transparent 54%),linear-gradient(130deg,#302c29,#1b1a1b 75%);
+  }
+  & .goal-wheel circle:last-child {stroke:var(--accent)}
+  & .topic-test .option:not(.picked,.correct) {background:linear-gradient(150deg,#302e2e,#252425)}
+  & .topic-test .option:enabled:hover {background:#36302a;border-color:#ecc99c70}
+  & .topic-row .topic-art {color:var(--tone)}
+  & .picker-trigger {background:linear-gradient(165deg,#353231,#262425);box-shadow:inset 0 1px 1px #ffffff12}
+  & .picker-trigger[aria-expanded=true] {border-color:var(--accent)}
+  & .math-box {background:#151515;box-shadow:var(--recess)}
+  & :is(.worked-steps p,.teacher-hint p,.mark-guide label,.choice small) {color:#d1ceca}
+  & .quick-solution {background:linear-gradient(140deg,#322f2c,#242322)}
+  & .quick-solution h3 {border-bottom-color:var(--line)}
+  & .picker-search:focus-within {box-shadow:0 0 0 3px var(--halo)}
+  & .free-note {background:linear-gradient(#294037,#1a3026);color:#b7e5c7}
+  & .grade-tabs button[aria-pressed=true] {color:#ffdbac}
+ }
+ html[data-theme] body {
+  min-height:100vh;min-height:100dvh;background-repeat:no-repeat;
+  & .topic-sheet header {background:transparent}
+  & .goal-wheel {
+   border-radius:50%;background:linear-gradient(155deg,#ffffff22,#ffffff03);
+   box-shadow:inset 0 1px 2px #ffffff40,0 6px 18px #070c2514;
+  }
+  & .answer-meter {box-shadow:var(--recess)}
+  & .answer-meter span {box-shadow:inset 0 1px 1px #ffffff48}
+  & .school-bar {
+   background:var(--bar);border-color:var(--line);
+   -webkit-backdrop-filter:blur(18px) saturate(135%);backdrop-filter:blur(18px) saturate(135%);
+  }
+  & .notice[data-offline=true] {position:static}
+  & :is(.signin,.entry-submit,.advance,.plain,.rail-school button,.next-lesson button,.week-card button,.finder,.picker-search,.share-toggle,.free-note) {border-radius:999px}
+  & :is(.library-cover,.entry-art)::before {
+   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+   background:url(/refraction.svg) center/100% 100% no-repeat;opacity:var(--ripple);
+  }
+  & :is(.library-pass,.unlock,.rail-school,nav button.selected,.topic-sheet .choice:first-of-type,.picker-row[aria-current]) {
+   background:var(--accent-panel);box-shadow:inset 0 1px 1px var(--glass-edge),0 3px 7px #13192909
+  }
+  & :is(.topic-art,.option .letter,.avatar,.op-badge) {
+   background-image:linear-gradient(140deg,#fff2,transparent 65%);
+   box-shadow:inset 0 1px 1px #ffffff52,inset 0 -1px 2px #18213910,0 2px 3px #1924380a
+  }
+  & :is(.topic-sheet,.practice-picker,.book-sheet,.install-banner) {
+   background:var(--sheet);box-shadow:var(--depth),inset 0 1px 1px var(--glass-edge);
+   -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  }
+  & .grade-tabs {
+   position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+   background:var(--track);gap:0;padding:4px;box-shadow:var(--recess);border-radius:99px;
+  }
+  & .grade-tabs button[aria-pressed] {
+   min-width:0;padding-inline:12px;background:transparent;box-shadow:none;z-index:1;
+   border-radius:99px;white-space:nowrap
+  }
+  & .grade-tabs::before {
+   content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);
+   border-radius:99px;pointer-events:none;background:var(--lens);box-shadow:var(--gloss);
+  }
+  & .grade-tabs:has(button:nth-child(2)[aria-pressed=true])::before {transform:translateX(100%)}
+  & .grade-tabs:has(button:nth-child(3)[aria-pressed=true])::before {transform:translateX(200%)}
+  & :is(.grade-tabs button,.picker-filter,.theme-switch,.entry-submit,.signin,.advance,.plain) {touch-action:manipulation}
+  & .theme-switch::after {transition-timing-function:cubic-bezier(.2,.85,.25,1.25)}
+  & .theme-switch:active::after {scale:1.09 .93}
+  & :is(.topic-sheet,.practice-picker) :focus-visible {outline-offset:1px}
+  & :is(.grade-tabs button,.theme-switch):focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+ }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+ .grade-tabs::before {transition:transform .32s cubic-bezier(.22,.84,.24,1.1)}
+ .theme-switch::after {transition:transform .28s,scale .15s}
+ :is(.signin,.entry-submit,.advance,.plain,.share-toggle,.library-pass,.unlock):enabled:active {transform:scale(.985)}
+ .topic-sheet[open],.practice-picker[open] {animation:sheet-appear .2s ease-out}
+ @keyframes sheet-appear {from {opacity:0;translate:0 7px}}
+}
+@media screen and (hover:hover) {
+ html[data-theme] body :is(.entry-submit,.advance,.plain,.signin,.library-pass,.unlock,.share-toggle,.rail-school button):enabled:hover {
+  filter:brightness(1.06);box-shadow:var(--gloss),0 3px 13px var(--halo)
+ }
+}
+@media (forced-colors:active) {
+ .grade-tabs button[aria-pressed=true],.theme-switch {outline:2px solid Highlight}
+}
