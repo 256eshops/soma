@@ -97,8 +97,7 @@ main{margin-left:232px}header{display:flex;align-items:center;background:white;p
  .compare-grid table{font-size:.82rem}
  .sketch{padding:8px}
 }
-.practice-menu label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
-.practice-menu select,.book-tools select{min-width:0;width:auto;max-width:100%;padding:10px 37px 10px 12px;margin:0;font-size:1rem}
+.book-tools select{min-width:0;width:auto;max-width:100%;padding:10px 37px 10px 12px;margin:0;font-size:1rem}
 .book-tools{display:flex;gap:8px;margin:14px 0;align-items:center;justify-content:space-between}
 .book-tools select{flex:1}
 .book-sheet{border:1px solid var(--line);border-radius:12px;background:white;padding:5px;margin:8px 0 14px}

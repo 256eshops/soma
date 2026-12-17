@@ -1,3 +1,4 @@
+import QuestionNavigation from './QuestionNavigation'
 import ShareQuestion from './ShareQuestion'
 import {trackQuestion} from '../lib/learning-analytics'
 import {rememberPage} from '../lib/resume.mjs'
@@ -94,24 +95,33 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
  const [busy,loading]=useState(false),[message,warn]=useState('')
  const [answers,setAnswers]=useState([]),[index,setIndex]=useState(!shared.series?shared.slot||0:0)
  const [series,setSeries]=useState(0)
+ // Keep a separate attempt for each subtopic while this topic stays open.
+ const attempts=useRef(new Map())
+ function switchTo(n,data){
+  attempts.current.set(series,{answers,index,run:run.current})
+  const previous=attempts.current.get(n)
+  run.current=previous?.run??null
+  setAnswers(previous?.answers??[])
+  setIndex(opening&&shared.slot<data?.length?shared.slot:previous?.index??0)
+  setReview(null);update(data);setSeries(n);window.scrollTo(0,0)
+ }
  function reset(){
   run.current=null;setAnswers([]);setIndex(0);setReview(null);warn('');window.scrollTo(0,0)
  }
  async function start(n){
   if(busy)return
   warn('')
-  if(!n){reset();update(null);setSeries(0);return}
+  if(!n){switchTo(0,null);return}
   if(!member)return
   loading(true)
   try{
    const data=await memberSet(topic.id,n)
-   reset();update(data);setSeries(n)
-   if(opening&&shared.slot<data.length)setIndex(shared.slot)
+   switchTo(n,data)
   }catch(e){warn(e.name==='TimeoutError'?'Connection timed out. Try again.':e.message)}
   finally{loading(false)}
  }
  useEffect(()=>{
-  if(!member&&series){reset();update(null);setSeries(0)}
+  if(!member&&series){attempts.current.clear();reset();update(null);setSeries(0)}
  },[member,series])
  const [opening,setOpening]=useState(shared.series>=31)
  useEffect(()=>{
@@ -126,7 +136,6 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
  const next=following(series,topic.id)
  const focus=!member&&last&&picked?nextFocus(questions,answers):null
  const extra=sizeFor(topic.id)-FREE_COUNT
- const tag=series?titleFor(series,topic.id):"Free test"
  const feedback=useRef(null)
  useEffect(()=>{
   if(!picked||!feedback.current)return
@@ -152,25 +161,6 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
  function jump(i){
   setIndex(i);setReview(null);window.scrollTo(0,0)
  }
- const more=<div className="practice-menu book-menu">
-  <label>Subtopic
-   <select disabled={busy} value={series} onChange={e=>{
-    const n=Number(e.target.value)
-    if(n&&!member)choose('practice')
-    else start(n)
-   }}>
-    <option value={0}>Free test · 5 questions</option>
-    {subtopics(topic.id).map(s=><option key={s.series} value={s.series}>{s.title} · {s.count}{member?'':' · Pass'}</option>)}
-   </select>
-  </label>
-  <label>Question
-   <select disabled={busy} value={current} onChange={e=>jump(Number(e.target.value))}>
-    {questions.map((q,i)=><option key={q.sourceId} value={i}>{answers[i]?'✓ ':''}{q.sourceId.startsWith('E')?'Example · ':''}{q.title}</option>)}
-   </select>
-  </label>
-  {busy&&<span role="status">Opening practice…</span>}
-  {message&&<p role="alert">{message}</p>}
- </div>
  if(shared.series>=31&&!member)return <section className="card"><h2>{topic.title}</h2><p>This shared question is included in the Practice pass and Soma Maths school.</p>
  {!user&&<button onClick={()=>go('Sign in')}>Sign in to answer</button>} <button className="plain" onClick={()=>choose('practice')}>View practice pass</button> <button className="link" onClick={()=>choose('test')}>Try five free questions</button></section>
  if(opening||(!series&&message&&shared.series))return <section className="card"><p role="status">{message||'Opening shared question…'}</p>{message&&<button onClick={()=>setOpening(true)}>Retry</button>}</section>
@@ -180,16 +170,11 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
    <span>{sizeFor(topic.id)} questions<i/> {member?'All unlocked':FREE_COUNT+' free · '+extra+' with a pass'}</span></div>
   </div>
   <article className="card topic-test">
-   {more}
+   <QuestionNavigation topic={topic.id} {...{series,questions,current,answers,total,busy,member}} onQuestion={jump}
+    onSeries={n=>n&&!member?choose('practice'):start(n)}/>
+   {busy&&<p role="status">Opening practice…</p>}
+   {message&&<p role="alert">{message}</p>}
    {failed.length>0&&<div className="notice" role="alert">{failed.length} answers unsaved. Check your connection and account access. <button onClick={()=>{fail([]);failed.forEach(record)}}>Retry</button></div>}
-   <div className="question-nav">
-    <span className="test-tag"><PenLine size={15}/>{tag}</span>
-    <span aria-live="polite">Question <b>{current+1}</b> of {questions.length}</span>
-   </div>
-   <div className="segments book-progress" role="group" aria-label="Choose a question">
-    {questions.map((q,k)=><button type="button" key={k} className={(k===current?'here ':'')+(answers[k]?(isRight(q,k)?'right':'wrong'):'')} disabled={busy} aria-current={k===current?'step':undefined}
-     aria-label={'Question '+(k+1)+(answers[k]?(isRight(q,k)?', correct':', incorrect'):'')} onClick={()=>jump(k)}><i/></button>)}
-   </div>
    {active.tasks?<div className="applied-question">
     <small>{series?'':active.subtopic+' · '}{active.sourceId.startsWith('E')?'Worked example '+active.sourceId.slice(1):'Question '+active.sourceId.slice(1)}</small>
     <h2>{active.title}</h2>
@@ -212,7 +197,7 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
     {user&&<small role="status">{saving?'Saving progress…':failed.length?'Some answers need saving':'Progress saved'}</small>}
     <Worked key={active.code} item={active} picked={selected}/>
     {review!==null?<button onClick={()=>{setReview(null);window.scrollTo(0,0)}}>Return to question {index+1}<ArrowRight size={18}/></button>:last?<><h3 role="status">{total} out of {questions.length} correct</h3>
-     {focus?.index>=0&&focus.index!==index?<button className="link" onClick={()=>{setReview(focus.index);window.scrollTo(0,0)}}>Review question {focus.index+1}<ArrowRight size={16}/></button>:<p className="small">Tap a segment above to review your answers.</p>}
+     {focus?.index>=0&&focus.index!==index?<button className="link" onClick={()=>{setReview(focus.index);window.scrollTo(0,0)}}>Review question {focus.index+1}<ArrowRight size={16}/></button>:<p className="small">Open the Question menu above to review your answers.</p>}
      <div className="test-actions">
       {member&&(next?<button disabled={busy} onClick={()=>start(next)}>{'Start '+titleFor(next,topic.id)}<ArrowRight size={16}/></button>:<button onClick={()=>choose('menu')}>Back to topic</button>)}
       <button className="link" onClick={reset}><RotateCcw size={16}/>Try again</button></div>
