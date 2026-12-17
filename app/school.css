@@ -551,7 +551,8 @@ details.whatsapp-help>summary,details.whatsapp-help[open]>summary{
 .picker-trigger>svg:last-child {color:#64718d;margin-left:auto}
 .picker-trigger span {min-width:0;display:grid;gap:2px}
 .picker-trigger small {font-size:.74rem;font-weight:610}
-.picker-trigger b {font-size:.94rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.picker-trigger b {font-size:.94rem;white-space:normal;overflow-wrap:anywhere}
+.picker-trigger>svg {flex:none}
 .picker-trigger[aria-expanded=true] {border-color:var(--violet);background:#f5f7ff}
 .picker-trigger[aria-expanded=true]>svg:last-child {transform:rotate(180deg)}
 .practice-tally,.picker-good,.picker-miss,.picker-lock {display:flex;align-items:center;gap:5px}
@@ -600,8 +601,10 @@ details.whatsapp-help>summary,details.whatsapp-help[open]>summary{
  .picker-heading {padding-top:10px}
  .picker-row {padding:13px 10px}
 }
+@media(max-width:640px){
+ .picker-controls {grid-template-columns:minmax(0,1fr);gap:9px}
+}
 @media(max-width:540px){
- .picker-controls {grid-template-columns:minmax(0,1fr) 39%;gap:9px}
  .picker-trigger {padding:9px 11px;gap:4px}
  .picker-trigger>svg:first-child {display:none}
  .picker-trigger small {font-size:.72rem}
