@@ -7,6 +7,7 @@ import '@fontsource-variable/plus-jakarta-sans'
 import './style.css'
 import './school.css'
 import './operations.css'
+import './student.css'
 
 export async function generateMetadata(){
  const h=await headers()

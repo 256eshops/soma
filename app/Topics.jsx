@@ -10,25 +10,30 @@ import {counts,sizeFor,subtopics,titleFor,following} from '../lib/counts.mjs'
 import {Maths} from './Maths'
 import Worked from './Worked'
 import {useRef,useEffect,useState} from 'react'
-import {BookOpen,ChevronRight,ClipboardCheck,GraduationCap,PenLine,X,CheckCircle2,Search,ArrowRight,Check,RotateCcw} from 'lucide-react'
+import {ChartNoAxesCombined,BookOpen,ChevronRight,ClipboardCheck,GraduationCap,PenLine,X,CheckCircle2,Search,ArrowRight,Check,RotateCcw} from 'lucide-react'
 import {api,memberSet} from '../lib/api'
 import {quizFor,FREE_COUNT} from '../lib/topic-quiz.mjs'
 
-export function TopicList({rows,filter,changeFilter,select,done,member=false,passLabel,openPass,openSchool,search='',setSearch}){
+export function TopicList({student,openProgress,rows,filter,changeFilter,select,done,member=false,passLabel,openPass,openSchool,search='',setSearch}){
  const [ownQuery,updateQuery]=useState('')
  const query=setSearch?search:ownQuery,update=setSearch||updateQuery
  const {total,free,topics}=counts(rows)
+ const name=student?.label?.trim().split(/\s+/)[0]
  const visible=rows.filter(l=>(filter==='All'||(Number(l.id.slice(1))<=16?'S.5':'S.6')===filter)&&
   (l.id+' '+l.title+' '+subtopics(l.id).map(s=>s.title).join(' ')).toLowerCase().includes(query.toLowerCase().trim()))
  return <section className="topics" aria-labelledby="topics-title">
-  <div className="library-cover">
-   <div className="cover-text"><span className="subject">A-Level Principal Mathematics</span>
-    <h1 id="topics-title">Topic library</h1>
+  <div className={student?"library-cover personal-cover":"library-cover"}>
+   <div className="cover-text"><span className="subject">{student?"Topic library · S.5 & S.6":"A-Level Principal Mathematics"}</span>
+    <h1 id="topics-title">{student?name&&name.length<=14?'Welcome, '+name:'Welcome back':'Topic library'}</h1>
     <div className="totals"><span><strong>{total}</strong> questions</span><i/><span><strong>{topics}</strong> topics</span></div>
     <span className="free-note"><Check size={15} strokeWidth={3}/>{member?'All questions unlocked':free+' free questions · '+FREE_COUNT+' per topic'}</span>
    </div>
    <img src="/study.svg" alt="" width="420" height="232"/>
   </div>
+  {student&&<button className="student-link" onClick={openProgress}>
+   <span><ChartNoAxesCombined size={21}/></span><b>My progress</b>
+   <small>{student.weekly_goal?'Weekly goal · '+student.weekly_goal+' answers':'View results'}</small><ChevronRight size={18}/>
+  </button>}
   {!member&&passLabel&&<button className="library-pass" onClick={openPass}><ClipboardCheck size={21}/><span>Unlock all {total} questions<small>Practice pass · {passLabel}/month</small></span><ChevronRight size={18}/></button>}
   {openSchool&&<button className="library-school" onClick={openSchool}><GraduationCap size={19}/><span>{promise}</span><ChevronRight size={16}/></button>}
   <div className="library-controls">

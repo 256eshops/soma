@@ -4,7 +4,7 @@ import {getTicket,saveTicket,clearTicket,isSessionInvalid,SESSION_KEY} from '../
 import {rememberPage,RESUME_PAGES,resumeQuestion,readRememberedPage} from '../lib/resume.mjs'
 import {pages} from '../lib/operations.mjs'
 import {Directory,Roles,Assignments,Audit} from './Directory'
-import {Dashboard,Report,Learners,ProgressReport} from './Reports'
+import {Dashboard,Report,Learners} from './Reports'
 import {Enquiries,Admissions,Finance} from './Business'
 import {Heading} from './OpUI'
 import {programme,promise} from '../lib/foundations.mjs'
@@ -14,12 +14,13 @@ import {cash} from '../lib/whatsapp.mjs'
 import {counts} from '../lib/counts.mjs'
 import {ArrowLeft,ArrowUpRight,PanelLeftClose,PanelLeftOpen,ChevronRight} from 'lucide-react'
 import {useState,useEffect,useRef} from 'react'
-import {FilePenLine,ChartNoAxesCombined,House,BookOpen,ClipboardCheck,GraduationCap,NotebookPen,Users,Settings,Menu,X,LogOut,UserRound,Clock3,Check,Layers3,Wallet,ShieldCheck,Library,Activity,CalendarDays,Play,Shapes,BookOpenCheck,RefreshCw,ChartPie,BriefcaseBusiness,LockKeyhole} from 'lucide-react'
+import {FilePenLine,ChartNoAxesCombined,House,BookOpen,ClipboardCheck,GraduationCap,NotebookPen,Users,Settings,Menu,X,LogOut,UserRound,Clock3,Check,Layers3,Wallet,ShieldCheck,Library,Activity,CalendarDays,Play,Shapes,BookOpenCheck,RefreshCw,ChartPie,BriefcaseBusiness} from 'lucide-react'
 import {api} from '../lib/api'
 import titles from '../lib/list.json'
 import {skills} from '../lib/diagnostic.mjs'
 import Health from './Health'
-import {SomaAccountHelp} from './JoinSchool'
+import Account from './Account'
+import StudentProgress from './StudentProgress'
 import Manage from './Manage'
 import MarkWork from './MarkWork'
 import Lessons from './Lessons'
@@ -36,27 +37,6 @@ const date=x=>new Date(x).toLocaleDateString('en-GB',{day:'numeric',month:'short
 function Staff(ctx){
  const Screen=staffTools[ctx.page]
  return <div className="ops">{Screen?<Screen {...ctx}/>:<><Heading title={ctx.page}/><Manage {...ctx}/></>}</div>
-}
-function Account({me,auth,act,busy,go,joining,practice,topic}){
- const [warning,warn]=useState('')
- if(me?.kind==='student'&&!me.rotate)return <div className="narrow"><div className="card"><h2>My account</h2><p>Username · <strong>{me.login}</strong></p><p>Lost your passkey? Ask Soma Maths for a new one. Your username and progress stay the same.</p><button className="plain" disabled={busy} onClick={()=>act('other_sessions',{},'Other devices signed out')}>Sign out other devices</button></div></div>
- return <div className="narrow"><form className="card account-form" onSubmit={async e=>{
- e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f))
- if(!me){auth('login',d);return}
- if(d.password!==d.confirm){warn('The new passwords do not match.');return}
- warn('')
- if(await act('password',{password:d.password,old:d.old},'Password changed'))f.reset()
- }}>
- <span className="tile lilac"><LockKeyhole/></span><h2>{me?me.rotate?'Set your own password':'Change password':practice?'Sign in for practice':joining?'Sign in for lessons':'Welcome back'}</h2>
- {me?<><p>{me.rotate?'Welcome, '+me.label+'. Replace your temporary password to open your workspace.':'Changing your password will sign out your other devices.'}</p>
- <label>{me.rotate?'Temporary password':'Current password'}<input autoComplete="current-password" type="password" name="old" required/></label></>:<>
- <p>Sign in to save practice results and access your workspace.</p><label>Username<input name="login" autoCapitalize="none" autoComplete="username" required/></label></>}
- <label>{me?'New password':'Student passkey or staff password'}<input type="password" name="password" minLength={me?15:1} maxLength={70} placeholder={me?'At least 15 characters':''} autoComplete={me?'new-password':'current-password'} required/></label>
- {me&&<label>Confirm new password<input type="password" required name="confirm" autoComplete="new-password"/></label>}
- {warning&&<p role="alert">{warning}</p>}<button disabled={busy}>{me?'Save password':'Sign in'}</button>
- {!me&&joining?<SomaAccountHelp/>:!me&&<p className="small">Soma Maths issues accounts by invitation. Contact Soma Maths if you forget your username or passkey.</p>}
- </form>
- {me&&!me.rotate&&<div className="card"><h3>Account sessions</h3><p>{me.login} · {me.role_label} · {me.sessions} active sessions</p><button className="plain" disabled={busy} onClick={()=>act('other_sessions',{},'Other devices signed out')}>Sign out other devices</button></div>}</div>
 }
 export default function School(){
  const [page,setPage]=useState('Topics'),[db,setDB]=useState(null),[busy,setBusy]=useState(false),[open,setOpen]=useState(false),[note,setNote]=useState(''),[rates,setRates]=useState(base)
@@ -260,6 +240,7 @@ export default function School(){
  }
  useEffect(()=>{api('catalog').then(d=>setRates(d.prices)).catch(()=>setNote('Connection unavailable • displayed prices may be out of date.'))},[])
  const login=flow.login&&!me
+ const signingIn=!me&&(login||page==='Sign in')
  const studying=flow.action==='learn',practice=flow.action==='practice'
  const considering=studying||practice
  const returning=considering&&flow.fromTest&&!!topic
@@ -267,7 +248,7 @@ export default function School(){
  const back=()=>login?navigate({...flow,login:false},true):returning?history.back():backToList()
  const openPass=()=>navigate({id:topic?.id,action:'practice',code:flow.code,fromTest:returning},!!studying)
  const openSchool=()=>navigate({id:topic?.id,action:'learn',code:flow.code,fromTest:returning},practice)
- const ctx={db,me,role,go,page,intent,startTest:id=>navigate({action:'test',id}),act,busy,prices,names,cash,date,titles,openTopic,filter,changeFilter,guided,rows,access,catalog,openPass,joinTopic:id=>navigate({id,action:'learn'})}
+ const ctx={loginError:signingIn?note:null,db,me,role,go,page,intent,startTest:id=>navigate({action:'test',id}),act,busy,prices,names,cash,date,titles,openTopic,filter,changeFilter,guided,rows,access,catalog,openPass,joinTopic:id=>navigate({id,action:'learn'})}
  const activePage=page==='Topics'
    ? ({practice:'Practice pass',learn:'Maths school',mark:'Mark My Work'}[flow.action]||page)
    : page
@@ -279,7 +260,7 @@ export default function School(){
    }
  },[flow.action])
  function renderTopic(){
-   if(inList)return <>{me?.kind==='student'&&<button className="op-resume" onClick={()=>go('Overview')}><ChartNoAxesCombined size={19}/>My progress<span>Weekly goal · {me.weekly_goal} answers</span><ChevronRight size={18}/></button>}<TopicList rows={rows} member={member} passLabel={passLabel} openPass={openPass} openSchool={school?undefined:openSchool} search={search} setSearch={setSearch} select={openTopic} filter={filter} changeFilter={changeFilter} done={me?.done}/>
+   if(inList)return <><TopicList student={me} openProgress={()=>go('Overview')} rows={rows} member={member} passLabel={passLabel} openPass={openPass} openSchool={school?undefined:openSchool} search={search} setSearch={setSearch} select={openTopic} filter={filter} changeFilter={changeFilter} done={me?.done}/>
     {topic&&<TopicMenu {...{topic,choose,member,school,prices,cash}} close={backToList}/>}</>
    return <div className="narrow">
     <button className="link topic-return" onClick={back}><ArrowLeft size={17}/>{login?practice?'Back to practice pass':studying?'Back to school':'Back to '+topic?.title:returning?'Back to test':'All topics'}</button>
@@ -312,11 +293,13 @@ export default function School(){
  <button className="link rail-toggle" aria-label={compact?'Expand sidebar':'Collapse sidebar'} onClick={()=>collapse(!compact)}>{compact?<PanelLeftOpen size={20}/>:<PanelLeftClose size={20}/>}</button>
  <button className="mobile-brand" onClick={()=>go(home)}><img alt="" src="/soma.svg" width="30" height="30"/>Soma Maths</button>
  <div className="crumb"><span>{learner?'A-Level Maths':me?.role_label||labels[role]}</span><ChevronRight size={14}/><b>{page==='Topics'&&!inList?login?'Sign in':({test:'Test yourself',practice:'Practice pass',learn:'Maths school',mark:'Mark my work'}[flow.action]):label(page)}</b></div>
- <div className="spacer"/>{me?<button className="plain" aria-label="Refresh" disabled={busy} onClick={()=>act('state',{},'Up to date')}><RefreshCw size={17}/></button>:<button className="signin" onClick={()=>go('Sign in')}>Sign in<ArrowUpRight size={16}/></button>}</header>
+ <div className="spacer"/>{me?<button className="plain" aria-label="Refresh" disabled={busy} onClick={()=>act('state',{},'Up to date')}><RefreshCw size={17}/></button>:!signingIn&&<button className="signin" onClick={()=>go('Sign in')}>Sign in<ArrowUpRight size={16}/></button>}
+ {me?.kind==='student'&&!me.rotate&&<button className="account-shortcut" aria-label="My account" onClick={()=>go('Account')}>{me.label.slice(0,1).toUpperCase()}</button>}
+ </header>
  <div className="wrap">
- <InstallBanner/>
+ {!signingIn&&<InstallBanner/>}
 
- {note&&<div className="notice row" role="status">{note}<button aria-label="Dismiss" className="link" onClick={()=>setNote('')}><X size={19}/></button></div>}
- {me?.rotate||page==='Account'||page==='Sign in'?<Account {...ctx} auth={auth}/>:!learner?<Staff {...ctx} key={page}/>:page==='Topics'?renderTopic():page==='Mark My Work'?<MarkWork {...ctx}/>:page==='Health Check'?<Health {...ctx}/>:page==='Overview'&&me?<div className="ops"><ProgressReport {...ctx}/><details className="card"><summary>Diagnostic check</summary><p>{me.health?'Last score '+me.health.scores.reduce((a,b)=>a+Number(b),0)+' of 6':'Try six questions to find your starting point.'}</p><button onClick={()=>go('Health Check')}>Open diagnostic</button></details></div>:<Lessons {...ctx} key={page}/>}
+ {note&&!signingIn&&<div className="notice row" role="status">{note}<button aria-label="Dismiss" className="link" onClick={()=>setNote('')}><X size={19}/></button></div>}
+ {me?.rotate||page==='Account'||page==='Sign in'?<Account {...ctx} auth={auth}/>:!learner?<Staff {...ctx} key={page}/>:page==='Topics'?renderTopic():page==='Mark My Work'?<MarkWork {...ctx}/>:page==='Health Check'?<Health {...ctx}/>:page==='Overview'&&me?<StudentProgress {...ctx} openQuestion={navigate}/>:<Lessons {...ctx} key={page}/>}
  </div></main></div>
 }

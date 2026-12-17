@@ -65,23 +65,23 @@ export function Report(ctx){
  <p>Requests include direct activations created in this period. Grant rate includes access that later expired or was revoked. Income is tracked separately.</p></Panel>
  <p>Practice counts include repeat attempts. The previous period is the preceding {days} days. Student and active plan totals reflect current enabled accounts.</p></>
 }
-export function ProgressReport({db,person,act,busy,startTest,go}){
+function ProgressReport({db,person}){
  const [data,loading]=useData('progress',{person},db)
  if(!data)return loading
  const topics=data.topics,title=id=>db.lessons.find(t=>t.id===id)?.title||id
  const n=sum(topics,'tried'),right=sum(topics,'right_count'),weak=topics.filter(t=>t.right_count<t.tried).sort((a,b)=>a.right_count/a.tried-b.right_count/b.tried)[0]
  const task=data.tasks.find(t=>!t.completed),next=task?.topic||weak?.topic
  return <>
- <Heading title={person?data.name:'My progress'} sub={person?'Practice record':'Your practice and lesson history'}/>
+ <Heading title={data.name} sub="Practice record"/>
  <Stats items={[['Answered',num(n),num(sum(topics,'unique_count'))+' different questions',ClipboardCheck],['Accuracy',percent(right,n),right+' correct',Target],['Topics',topics.length+' / 27','Started',BookOpenCheck],['Lessons',Object.keys(data.done).length,'Completed',GraduationCap]]}/>
  <div className="op-grid"><Panel title="Weekly practice"><div className="op-line"><b>{data.week} of {data.goal} answers</b><Badge>{data.week>=data.goal?'Goal reached':(data.goal-data.week)+' to go'}</Badge></div><progress max={data.goal} value={Math.min(data.goal,data.week)}/><p>Resets every Monday in Kampala.</p>
- {!person&&<details><summary>Set my target</summary><form onSubmit={e=>{e.preventDefault();act('goal',{goal:e.currentTarget.elements.goal.value},'Weekly goal saved')}}><label>Questions per week<input name="goal" type="number" required min={1} max={700} defaultValue={data.goal}/></label><button disabled={busy}>Save target</button></form></details>}</Panel>
+ </Panel>
  <Panel title={task?'Next assignment':weak?'Try again':'Next step'}><h3>{next?title(next):n?'Keep practising':'Choose a topic'}</h3>
  <p>{task?task.note+' · Due '+task.due:weak?'Review this topic and try another set.':'Every signed-in answer counts towards the weekly goal.'}</p>
- {!person&&<button onClick={()=>next?startTest(next):go('Topics')}>{next?'Practise this topic':'Browse topics'}</button>}</Panel></div>
- {data.tasks.length>0&&<Panel title="Practice assignments"><p>Answer five different questions in the assigned topic after the task is set.</p>{data.tasks.map(t=><div className="op-line" key={t.id}><div><b>{title(t.topic)}</b><small>{t.note} · Due {t.due}</small></div><Badge tone={t.completed?'green':isDue(t)?'amber':''}>{t.completed?'Completed':isDue(t)?'Overdue':'Open'}</Badge>{!person&&!t.completed&&<button className="plain" onClick={()=>startTest(t.topic)}>Start</button>}</div>)}</Panel>}
+</Panel></div>
+ {data.tasks.length>0&&<Panel title="Practice assignments"><p>Answer five different questions in the assigned topic after the task is set.</p>{data.tasks.map(t=><div className="op-line" key={t.id}><div><b>{title(t.topic)}</b><small>{t.note} · Due {t.due}</small></div><Badge tone={t.completed?'green':isDue(t)?'amber':''}>{t.completed?'Completed':isDue(t)?'Overdue':'Open'}</Badge></div>)}</Panel>}
  <Panel title="Topic results" tools={<DownloadCSV name="progress" rows={[['Topic','Answered','Correct','Distinct','Last practice'],...topics.map(t=>[title(t.topic),t.tried,t.right_count,t.unique_count,time(t.last_at)])]}/>}>
- {topics.length?topics.map(t=><div className="op-line" key={t.topic}><div><b>{title(t.topic)}</b><small>{t.unique_count} of 100 seen · {t.tried} answers</small></div><progress max={t.tried} value={t.right_count}/><b>{percent(t.right_count,t.tried)}</b>{!person&&<button className="plain" onClick={()=>startTest(t.topic)}>Practise</button>}</div>):<Empty>No answers saved yet.</Empty>}</Panel>
+ {topics.length?topics.map(t=><div className="op-line" key={t.topic}><div><b>{title(t.topic)}</b><small>{t.unique_count} distinct questions · {t.tried} answers</small></div><progress max={t.tried} value={t.right_count}/><b>{percent(t.right_count,t.tried)}</b></div>):<Empty>No answers saved yet.</Empty>}</Panel>
  <Panel title="Recent answers"><List rows={data.recent} render={(t,i)=><div className="op-line" key={i}><div><b>{title(t.topic)}</b><small>{titleFor(t.series,t.topic)} · Question {t.slot+1} · {time(t.taken)}</small></div><Badge tone={t.correct?'green':'amber'}>{t.correct?'Correct':'Review'}</Badge></div>}/></Panel></>
 }
 export function Learners(ctx){

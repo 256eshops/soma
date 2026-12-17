@@ -1,0 +1,172 @@
+/* Sign-in and account */
+.entry,.student-profile,.learning {max-width:970px;margin-inline:auto;overflow-wrap:anywhere}
+.entry {max-width:904px;padding-top:clamp(12px,6vh,88px)}
+.entry-panel {display:grid;grid-template-columns:44% 56%;background:white;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 16px 46px #2538850a}
+.entry-art,.week-card,.profile-head {color:white;background:linear-gradient(125deg,#303fca,#505ff1);isolation:isolate;position:relative;overflow:hidden}
+.entry-art {display:flex;flex-direction:column;justify-content:space-between;padding:48px 0 26px;gap:22px}
+.entry-art>div {padding-inline:10%}
+.entry-art span,.profile-head span:not(.profile-initial) {font-size:.85rem;font-weight:680;color:#e0e6ff}
+.entry-art h2 {font-size:clamp(2rem,3.1vw,2.7rem);letter-spacing:-.055em;line-height:1.15;margin:14px 0 0}
+.entry-art em {font-style:normal;color:#ffda72}
+.entry-art img {width:108%;max-width:none;margin-left:-8%;height:auto}
+.entry-form {padding:clamp(30px,4vw,54px);align-self:center;min-width:0}
+.entry-form h1,.learning-title h1,.profile-head h1 {font-size:clamp(1.75rem,2.7vw,2.2rem);font-weight:800;letter-spacing:-.05em}
+.entry-form p {font-size:.94rem;margin:7px 0 26px}
+.entry-field {margin-bottom:18px}
+.entry-field label {margin:0 0 7px;font-weight:730}
+.entry-control {position:relative;display:flex;align-items:center}
+.entry-control>svg {position:absolute;left:14px;color:#717d95;pointer-events:none}
+.entry-control input {margin:0;padding:13px 44px;border-radius:12px;line-height:1.45;border-color:#d8deec}
+.entry-control input::placeholder {color:#69758e;font-size:.87rem}
+.entry-control input:focus {border-color:var(--violet);outline:3px solid #414ddc1a}
+.entry-control button {position:absolute;right:3px;width:44px;height:44px;color:var(--grey)}
+.entry-submit {width:100%;margin-top:6px;min-height:50px}
+.entry-form .entry-error {background:#fff1ee;color:#9f321a;padding:10px 14px;border-radius:10px;font-size:.86rem;margin:0 0 8px}
+.entry-help {margin:20px 0 0}
+.entry-help summary,.entry-contact,.week-copy>span,.learning-stats span,.result-ok,.result-retry {display:flex;align-items:center;gap:8px}
+details.entry-help:not(.mark-guide)>summary {font-size:.85rem;justify-content:center;gap:9px}
+.entry-help summary::-webkit-details-marker {display:none}
+
+.entry-help p,.device-setting p {font-size:.86rem;margin:8px 0}
+.entry-contact {color:var(--accent);font-weight:700;font-size:.85rem;text-underline-offset:3px}
+.entry-password,.student-profile {max-width:590px}
+.entry-password .entry-panel {grid-template-columns:1fr;margin-bottom:18px}
+.profile-head,.profile-go,.device-setting,.student-link,.learning-title {display:flex;align-items:center;gap:15px}
+.profile-head {padding:30px;border-radius:21px;margin-bottom:18px}
+.profile-head p {color:#e7eaff;margin:4px 0 0;font-size:.9rem}
+.profile-initial {flex:none;background:#fff;color:var(--accent);font-weight:800;font-size:1.7rem;border-radius:50%;width:62px;height:62px;display:grid;place-items:center}
+.student-profile .card {padding-block:5px}
+.profile-go,.device-setting {padding:21px 4px;text-align:left}
+.profile-go {width:100%;color:inherit;background:white;justify-content:flex-start;border-radius:0}
+.profile-go small {display:block;margin-top:4px}
+.profile-go svg:last-child {margin-left:auto}
+.profile-go+.profile-go,.device-setting {border-top:1px solid var(--line)}
+.device-setting {align-items:flex-start}
+.device-setting h3 {font-size:1rem}
+.device-setting>svg,.profile-go>svg:first-child,.diagnostic-link svg:first-child {color:var(--accent)}
+.device-setting button {margin-top:6px}
+.student-link {width:100%;margin-top:14px;background:white;border:1px solid var(--line);border-radius:15px;padding:12px 16px;color:var(--ink);justify-content:start;gap:10px}
+.student-link>span {color:var(--accent);padding:7px;border-radius:10px;background:var(--light)}
+.student-link small {margin-left:auto;font-size:.82rem}
+.student-link svg:last-child {color:var(--accent)}
+
+/* Student dashboard */
+.learning {display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.learning-title {justify-content:space-between;flex-wrap:wrap}
+.learning-title button {padding-right:0}
+.learning .card {margin:0;padding:24px}
+.learning h2 {font-size:1.15rem;margin:0}
+.learning p {font-size:.9rem}
+.study-pair {display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.week-card {border-radius:19px;display:grid;grid-template-columns:1fr 34%;align-items:center;gap:14px;padding:28px}
+.week-card:before,.profile-head:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(100deg,transparent 25%,black)}
+.week-copy>span {font-weight:720;font-size:.95rem}
+.week-copy h2 {margin-top:10px;font-size:2.55rem;line-height:1.2}
+.week-copy h2 span {font-size:1rem;letter-spacing:-.01em;font-weight:630}
+.week-copy p {margin:6px 0 20px;color:#f0f2ff;font-size:.86rem}
+.week-card button {font-size:.83rem;border:1px solid #ffffff75;background:#ffffff14;padding:10px 14px;border-radius:10px}
+.goal-wheel {display:grid;place-items:center;width:100%;max-width:148px;justify-self:end}
+.goal-wheel>* {grid-area:1/1}
+.goal-wheel svg {width:100%;stroke-width:9;fill:none}
+.goal-wheel strong {font-size:clamp(1.45rem,2.3vw,2rem);letter-spacing:-.04em}
+.week-card form {grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.week-card form label {width:100%;margin:0}
+.week-card form input {margin:0;width:80px;color:var(--ink);padding:8px}
+.week-card form button:first-of-type {background:white;color:var(--accent)}
+.next-lesson {display:flex;flex-direction:column;align-items:flex-start}
+.next-lesson h2 {margin-top:12px;font-size:1.35rem}
+.next-lesson p {margin:7px 0 18px}
+.next-lesson button {margin-top:auto}
+.learning-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.learning-stats>div+div {border-left:1px solid var(--line);padding-left:clamp(12px,2vw,28px)}
+.learning-stats span {font-size:.86rem;font-weight:680;color:var(--grey)}
+.learning-stats svg {color:var(--accent)}
+.learning-stats>div:nth-child(2) svg {color:#048568}
+.learning-stats>div:nth-child(3) svg {color:#b5650b}
+.learning-stats>div:nth-child(4) svg {color:#8048cc}
+.learning-stats strong {display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.045em;margin:4px 0 0}
+.learning-stats small,.study-line small {display:block;font-size:.8rem}
+.results {align-items:start}
+.results .row {min-height:40px;margin-bottom:9px;gap:6px}
+.results .row>svg {color:var(--grey)}
+.results .plain {font-size:.78rem;padding:9px 11px}
+.results-empty {text-align:center;font-size:.9rem;color:var(--grey);padding:24px 12px 12px;border-top:1px solid var(--line)}
+.results-empty svg {display:block;color:var(--accent);margin:0 auto 12px}
+.study-line {display:flex;align-items:center;gap:12px;font-size:.89rem;line-height:1.42;padding:16px 0;color:var(--ink);background:white;width:100%;text-align:left;border-radius:0;border-top:1px solid var(--line)}
+.study-line>div {flex:1;min-width:0}
+.study-line small {margin-top:4px}
+.study-line>svg:last-child {color:var(--grey)}
+.study-line progress {display:block;margin:10px 0 0;height:6px}
+.study-line strong {color:var(--accent)}
+.result-ok,.result-retry {font-size:.77rem;font-weight:740;gap:5px;color:#05745d;background:#e3f8f0;border-radius:20px;padding:5px 9px}
+.result-retry {color:#965307;background:#fff1d9}
+.expand-results {width:100%;margin-top:6px}
+.learning .diagnostic-link {border-radius:18px;justify-content:start}
+@media(hover:hover){
+ .student-link:hover,.profile-go:hover,button.study-line:hover {background:#f4f6ff;color:var(--accent)}
+ .week-card button:hover {background:#ffffff30}
+ .entry-submit:hover,.next-lesson button:hover {background:var(--accent)}
+}
+@media(max-width:1080px){
+ .week-card,.learning .card {padding:19px}
+ .study-line {gap:8px}
+ .study-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+ .entry {padding-top:0;max-width:490px}
+ .entry-panel,.study-pair {grid-template-columns:minmax(0,1fr)}
+ .entry-art {flex-direction:row;align-items:center;gap:0;padding:0 0 0 6%;min-height:122px}
+ .entry-art>div {padding:0;width:57%}
+ .entry-art span {display:none}
+ .entry-art img {width:55%;margin-left:-12%;margin-right:-4%}
+ .entry-art h2 {font-size:clamp(1.25rem,5.6vw,1.65rem)}
+ .entry-form {padding:26px 6%}
+ .entry-control input::placeholder {font-size:.8rem}
+ .learning,.study-pair {gap:13px}
+ .learning-title {gap:4px}
+ .learning-title h1 {font-size:1.55rem}
+ .learning-title button {font-size:.83rem}
+ .learning-stats {grid-template-columns:1fr 1fr;row-gap:20px}
+ .learning-stats>div:nth-child(odd) {border:0;padding:0}
+ .learning-stats>div:nth-child(even) {padding-left:18px}
+ .learning-stats strong {font-size:1.48rem}
+ .week-copy h2 {font-size:2rem}
+ .week-copy h2 span {font-size:.9rem}
+ .week-copy p {margin-bottom:13px}
+ .goal-wheel {max-width:126px}
+ .profile-head {padding:22px 16px}
+ .profile-initial {width:48px;height:48px}
+ .profile-head h1 {font-size:1.38rem}
+ .student-link {padding:10px;gap:7px;font-size:.86rem}
+ .student-link small {font-size:.74rem}
+}
+@media(max-width:400px){
+ .student-link {display:grid;grid-template-columns:auto 1fr auto;text-align:left;row-gap:1px}
+ .student-link>span,.student-link>svg {grid-row:1/3}
+ .student-link>svg {grid-column:3}
+ .student-link small {grid-column:2;margin-left:0}
+ .entry-control input::placeholder {font-size:.75rem}
+ .learning .card,.week-card {padding:16px}
+ .week-card {gap:7px}
+ .study-line .topic-art {width:33px;height:33px;font-size:1.08rem}
+ .study-line small {font-size:.75rem}
+ .result-ok,.result-retry {padding:4px 6px}
+}
+.school-bar .account-shortcut {border-radius:50%;width:40px;height:40px;flex:none;color:var(--accent);background:#e9edfd;padding:0;font-size:1rem}
+.personal-cover .cover-text {max-width:60%;overflow-wrap:anywhere}
+.personal-cover h1 {text-wrap:balance}
+.personal-cover .totals {white-space:nowrap}
+@media(max-width:620px){
+ .personal-cover .cover-text {max-width:65%}
+ .personal-cover h1 {font-size:clamp(1.4rem,6.5vw,2rem)}
+ .personal-cover .totals {font-size:clamp(.68rem,3.2vw,.82rem)}
+ .topics .library-controls {display:grid;grid-template-columns:minmax(0,1fr)}
+ .topics .grade-tabs button {flex:1;white-space:nowrap}
+ .topics .finder {width:100%;padding-inline:13px}
+ .topics .finder input::placeholder {font-size:.86rem}
+ .entry-control input::placeholder {font-size:.82rem}
+}
+@media(max-width:360px){
+ .entry-control input::placeholder {font-size:.76rem}
+ .school-bar .account-shortcut {width:36px;height:36px}
+}
