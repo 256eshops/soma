@@ -26,7 +26,7 @@ function WrittenGuide({id,solution,tasks,book}){
   <strong aria-live="polite">{checked.length===5?'All five checks recorded. Try explaining your method without the example.':'Next, check your work on '+items.find((_,i)=>!checked.includes(i))[0].toLowerCase()+'.'}</strong>
   {tasks&&<details className="quality-levels">
    <summary>How strong is my reasoning?</summary>
-   <p>Compare both parts of your solution with these four practice levels.</p>
+   <p>Compare all parts of your solution with these four practice levels.</p>
    <ol reversed>
     <li>You justified the method, calculated accurately and supported your decision with evidence.</li>
     <li>Your method is sound. A small omission or slip needs correcting.</li>
@@ -45,20 +45,34 @@ export default function Worked({item,picked}){
  const [open,toggle]=useState(null)
  const solution=item.solution||solutions[item.code]
  const right=item.written?item.correct:picked===item.answer
- const comment=right&&item.tasks?'Cover the choices and explain how your working supports the decision.':right?((!item.sourceId&&item.code==='11a')?'You found the total volume. To show why, explain why the shaded region is a triangle and give your answer in litres.':solution.conclusion):solution.missteps[item.distractors.indexOf(picked)]
+ const comment=solution.steps?null:right&&item.tasks?'Cover the choices and explain how your working supports the decision.':right?((!item.sourceId&&item.code==='11a')?'You found the total volume. To show why, explain why the shaded region is a triangle and give your answer in litres.':solution.conclusion):solution.missteps[item.distractors.indexOf(picked)]
  const target='steps-'+item.code
  return <>
  <div className="quick-solution">
   <div role="status">
   <h3>{right&&<CheckCircle2 size={19}/>}{right?'Correct':'Answer'} · <Maths>{item.answer}</Maths></h3>
-  <p><Maths>{item.why}</Maths></p>
+  {!solution.steps&&<p><Maths>{item.why}</Maths></p>}
   </div>
   <button aria-expanded={!!open} aria-controls={target} className="expand-steps" onClick={()=>toggle(!open)}>
    {open?'Hide step-by-step solution':'See step-by-step solution'}<ChevronDown size={19}/>
   </button>
  </div>
  <section id={target} hidden={!open} className="full-solution">
- {open!==null&&<>
+ {open&&solution.steps&&<>
+  <div className="teacher-hint"><h4>Key idea</h4><p><Maths>{solution.method}</Maths></p></div>
+  <ol className="worked-steps book-steps">
+   {solution.steps.map(([heading,lines],i)=><li key={i}>
+    <h3><Maths>{heading}</Maths></h3>
+    {lines.map((line,j)=>line.startsWith('@')?
+     <img key={j} loading="lazy" alt={item.title+' · '+heading} src={'data:image/webp;base64,'+line.slice(1)}/>:
+     line.startsWith('=')?<Steps key={j} lines={[line.slice(1)]}/>:
+     <p key={j}><Maths>{line}</Maths></p>)}
+   </li>)}
+  </ol>
+  <div className="teacher-hint got-it"><h4>Check your reasoning</h4><p><Maths>{solution.check}</Maths></p></div>
+  <WrittenGuide id={item.code} solution={solution} tasks={item.tasks} book/>
+ </>}
+ {open!==null&&!solution.steps&&<>
   {(!right||item.tasks||(!item.sourceId&&item.code==='11a'))&&<div className={'teacher-hint '+(right?'got-it':'')}><h4><MessageCircle size={17}/>{right?'Check your reasoning':item.written?'You entered ':'You chose '} {!right&&<Maths>{picked}</Maths>}</h4><p><Maths>{comment}</Maths></p></div>}
   <ol className="worked-steps">
    <li><h3>Read the question</h3><p><Maths>{solution.read}</Maths></p></li>

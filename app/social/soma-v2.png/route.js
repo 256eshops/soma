@@ -1,12 +1,12 @@
 import {ImageResponse} from 'next/og'
 import BrandMark from '../../BrandMark'
-import {TOPIC_SIZE} from '../../../lib/counts.mjs'
+import {bookTotal} from '../../../lib/counts.mjs'
 import {bank} from '../../../lib/topic-quiz.mjs'
 
 export const dynamic='force-static'
 const flex={display:'flex',alignItems:'center'}
 const topics=Object.keys(bank).length
-const total=(topics*TOPIC_SIZE).toLocaleString('en-UG')
+const total=(bookTotal).toLocaleString('en-UG')
 export function GET(){
  return new ImageResponse(
   <div style={{display:'flex',width:'100%',height:'100%',background:'#f6f8fc',fontFamily:'sans-serif',color:'#151f3c',padding:'44px 54px',flexDirection:'column'}}>

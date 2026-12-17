@@ -1,26 +1,25 @@
 import ShareQuestion from './ShareQuestion'
 import {trackQuestion} from '../lib/learning-analytics'
 import {rememberPage} from '../lib/resume.mjs'
-import {questionOrder} from '../lib/share.mjs'
 import {QuestionHint} from './Coach'
 import {schoolOffer} from '../lib/access.mjs'
 import {nextFocus,promise} from '../lib/foundations.mjs'
 import {QuizOffers} from './PracticePass'
 import {TopicArt} from './TopicArt'
-import {counts,TOPIC_SIZE,ROUNDS,titleFor,following} from '../lib/counts.mjs'
+import {counts,sizeFor,subtopics,titleFor,following} from '../lib/counts.mjs'
 import {Maths} from './Maths'
 import Worked from './Worked'
 import {useRef,useEffect,useState} from 'react'
 import {BookOpen,ChevronRight,ClipboardCheck,GraduationCap,PenLine,X,CheckCircle2,Search,ArrowRight,Check,RotateCcw} from 'lucide-react'
 import {api,memberSet} from '../lib/api'
-import {quizFor,FREE_COUNT,SET_COUNT,CHALLENGE} from '../lib/topic-quiz.mjs'
+import {quizFor,FREE_COUNT} from '../lib/topic-quiz.mjs'
 
 export function TopicList({rows,filter,changeFilter,select,done,member=false,passLabel,openPass,openSchool,search='',setSearch}){
  const [ownQuery,updateQuery]=useState('')
  const query=setSearch?search:ownQuery,update=setSearch||updateQuery
  const {total,free,topics}=counts(rows)
  const visible=rows.filter(l=>(filter==='All'||(Number(l.id.slice(1))<=16?'S.5':'S.6')===filter)&&
-  (l.id+' '+l.title).toLowerCase().includes(query.toLowerCase().trim()))
+  (l.id+' '+l.title+' '+subtopics(l.id).map(s=>s.title).join(' ')).toLowerCase().includes(query.toLowerCase().trim()))
  return <section className="topics" aria-labelledby="topics-title">
   <div className="library-cover">
    <div className="cover-text"><span className="subject">A-Level Principal Mathematics</span>
@@ -36,13 +35,13 @@ export function TopicList({rows,filter,changeFilter,select,done,member=false,pas
    <div className="grade-tabs" role="group" aria-label="Filter by class">
     {['All','S.5','S.6'].map(k=><button key={k} onClick={()=>changeFilter(k)} aria-pressed={filter===k}>{k==='All'?'All topics':k}</button>)}
    </div>
-   <label className="finder"><Search size={19}/><input type="search" aria-label="Search topics" placeholder="Search topics" value={query} onChange={e=>update(e.target.value)}/></label>
+   <label className="finder"><Search size={19}/><input type="search" aria-label="Search topics" placeholder="Search topics or subtopics" value={query} onChange={e=>update(e.target.value)}/></label>
   </div>
   <div className="card topic-rows">
    <div className="list-heading"><span aria-live="polite">{visible.length} {visible.length===1?'topic':'topics'}</span><span>Questions</span></div>
    {visible.map(l=><button className="topic-row" key={l.id} aria-haspopup="dialog" onClick={()=>select(l.id)}>
     <TopicArt id={l.id}/><span className="topic-name"><small>{l.id} <i/> {Number(l.id.slice(1))<=16?'S.5':'S.6'}</small><b>{l.title}</b></span>
-    <span className="how-many"><b>{TOPIC_SIZE}<span>{' total'}</span></b><small>{member?(done?.[l.id]?'Studied':'Unlocked'):FREE_COUNT+' free'}</small></span>
+    <span className="how-many"><b>{sizeFor(l.id)}<span>{' total'}</span></b><small>{member?(done?.[l.id]?'Studied':'Unlocked'):FREE_COUNT+' free'}</small></span>
     {done?.[l.id]?<CheckCircle2 size={19} aria-label="Completed"/>:<ChevronRight aria-hidden size={19}/>}
    </button>)}
    {!visible.length&&<div className="no-topics"><b>No matching topics</b><button className="link" onClick={()=>{update('');changeFilter('All')}}>Show all topics</button></div>}
@@ -61,7 +60,7 @@ export function TopicMenu({topic,choose,close,member,school,prices,cash}){
  const price=id=>prices.find(p=>p.plan===id)
  const monthly=schoolOffer(prices)
  const rows=[
-  ['test',PenLine,'Test yourself',member?TOPIC_SIZE+' questions unlocked':FREE_COUNT+' free questions'+(price('practice')?.enabled?' · All '+TOPIC_SIZE+' for '+cash(price('practice').amount)+'/month':''),'lilac'],
+  ['test',PenLine,'Test yourself',member?sizeFor(topic.id)+' questions unlocked':FREE_COUNT+' free questions'+(price('practice')?.enabled?' · All '+sizeFor(topic.id)+' for '+cash(price('practice').amount)+'/month':''),'lilac'],
   ['learn',school?BookOpen:GraduationCap,school?'Open lesson':promise,school?promise:monthly?'Join Soma Maths · '+cash(monthly.amount)+' / 30 days':'Enrolment closed','mint'],
   ['mark',ClipboardCheck,'Mark my work','Check your steps with Soma Coach','peach']
  ]
@@ -80,15 +79,15 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
   api('attempt',payload).catch(()=>fail(list=>[...list,payload])).finally(()=>save(x=>x-1))
  }
  function answer(value){
-  if(answers.length!==index)return
-  setAnswers([...answers,value])
+  if(answers[index]||busy)return
+  const updated=answers.slice();updated[index]=value;setAnswers(updated)
   if(!user)return
   run.current??=crypto.randomUUID()
-  record({id:topic.id,series,run:run.current,slot:order[index],value,bank:'book-2027'})
+  record({id:topic.id,series:series||30,run:run.current,slot:index,value,bank:'guided-v4'})
  }
  const [rows,update]=useState(null)
  const [busy,loading]=useState(false),[message,warn]=useState('')
- const [answers,setAnswers]=useState([]),[index,setIndex]=useState(0)
+ const [answers,setAnswers]=useState([]),[index,setIndex]=useState(!shared.series?shared.slot||0:0)
  const [series,setSeries]=useState(0)
  function reset(){
   run.current=null;setAnswers([]);setIndex(0);setReview(null);warn('');window.scrollTo(0,0)
@@ -102,26 +101,27 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
   try{
    const data=await memberSet(topic.id,n)
    reset();update(data);setSeries(n)
+   if(opening&&shared.slot<data.length)setIndex(shared.slot)
   }catch(e){warn(e.name==='TimeoutError'?'Connection timed out. Try again.':e.message)}
   finally{loading(false)}
  }
  useEffect(()=>{
   if(!member&&series){reset();update(null);setSeries(0)}
  },[member,series])
- const [opening,setOpening]=useState(!!shared.series)
+ const [opening,setOpening]=useState(shared.series>=31)
  useEffect(()=>{
   if(opening&&member)start(shared.series).finally(()=>setOpening(false))
  },[opening,member])
- const order=questionOrder(rows?.length||FREE_COUNT,series===shared.series?shared.slot:0)
- const original=quizFor(topic.id,rows,series)
- const questions=order.map(i=>original[i])
- const item=questions[index],picked=answers[index],last=index===questions.length-1
+ const questions=quizFor(topic.id,rows,series)
+ const picked=answers[index],last=questions.every((_,i)=>answers[i])
+ const nextIndex=questions.findIndex((_,i)=>i>index&&!answers[i])
+ const upcoming=nextIndex<0?questions.findIndex((_,i)=>!answers[i]):nextIndex
  const isRight=(q,k)=>q.answer===answers[k]
  const total=questions.filter(isRight).length
- const next=following(series)
+ const next=following(series,topic.id)
  const focus=!member&&last&&picked?nextFocus(questions,answers):null
- const extra=TOPIC_SIZE-FREE_COUNT
- const tag=titleFor(series)
+ const extra=sizeFor(topic.id)-FREE_COUNT
+ const tag=series?titleFor(series,topic.id):"Free test"
  const feedback=useRef(null)
  useEffect(()=>{
   if(!picked||!feedback.current)return
@@ -132,58 +132,65 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
  const current=review??index,active=questions[current],selected=answers[current]
  useEffect(()=>{
   if(!remember||opening||busy||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
-  rememberPage('#'+topic.id+'/test/'+series+'/'+(order[current]+1),'Topics',location.hash)
- },[remember,opening,busy,member,shared.series,series,message,topic.id,order[current],active?.code])
+  rememberPage('#'+topic.id+'/test/'+series+'/'+(current+1),'Topics',location.hash)
+ },[remember,opening,busy,member,shared.series,series,message,topic.id,current,active?.code])
 
  const lastTracked=useRef('')
  useEffect(()=>{
   if(!remember||opening||busy||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
-  const key=topic.id+':'+series+':'+order[current]
+  const key=topic.id+':'+series+':'+current
   if(lastTracked.current===key)return
   lastTracked.current=key
-  trackQuestion(topic.id,series,order[current])
- },[remember,opening,busy,member,shared.series,series,message,topic.id,order[current],active?.code])
+  trackQuestion(topic.id,series,current)
+ },[remember,opening,busy,member,shared.series,series,message,topic.id,current,active?.code])
 
- const more=member&&<div className="practice-menu">
-  <label>More practice
-   <select disabled={busy} value={series} onChange={e=>start(Number(e.target.value))}>
+ function jump(i){
+  setIndex(i);setReview(null);window.scrollTo(0,0)
+ }
+ const more=<div className="practice-menu book-menu">
+  <label>Subtopic
+   <select disabled={busy} value={series} onChange={e=>{
+    const n=Number(e.target.value)
+    if(n&&!member)choose('practice')
+    else start(n)
+   }}>
     <option value={0}>Free test · 5 questions</option>
-    <option value={CHALLENGE}>Topic challenge · 5 questions</option>
-    <optgroup label="Multiple-choice practice · 75 questions">
-     {Array.from({length:ROUNDS},(_,i)=><option key={i} value={i+1+CHALLENGE}>Practice set {i+1} · 5 questions</option>)}
-    </optgroup>
-    <optgroup label="Multiple-choice drills · 15 questions">
-    {Array.from({length:SET_COUNT},(_,i)=><option key={i} value={i+1}>Drill {i+1} · 3 questions</option>)}
-    </optgroup>
+    {subtopics(topic.id).map(s=><option key={s.series} value={s.series}>{s.title} · {s.count}{member?'':' · Pass'}</option>)}
+   </select>
+  </label>
+  <label>Question
+   <select disabled={busy} value={current} onChange={e=>jump(Number(e.target.value))}>
+    {questions.map((q,i)=><option key={q.sourceId} value={i}>{answers[i]?'✓ ':''}{q.sourceId.startsWith('E')?'Example · ':''}{q.title}</option>)}
    </select>
   </label>
   {busy&&<span role="status">Opening practice…</span>}
   {message&&<p role="alert">{message}</p>}
  </div>
- if(shared.series&&!member)return <section className="card"><h2>{topic.title}</h2><p>This shared question is included in the Practice pass and Soma Maths school.</p>
+ if(shared.series>=31&&!member)return <section className="card"><h2>{topic.title}</h2><p>This shared question is included in the Practice pass and Soma Maths school.</p>
  {!user&&<button onClick={()=>go('Sign in')}>Sign in to answer</button>} <button className="plain" onClick={()=>choose('practice')}>View practice pass</button> <button className="link" onClick={()=>choose('test')}>Try five free questions</button></section>
  if(opening||(!series&&message&&shared.series))return <section className="card"><p role="status">{message||'Opening shared question…'}</p>{message&&<button onClick={()=>setOpening(true)}>Retry</button>}</section>
  return <section className="quiz-layout">
   <div className="quiz-heading">
    <TopicArt id={topic.id}/><div><h1>{topic.title}</h1>
-   <span>{TOPIC_SIZE} questions<i/> {member?'All unlocked':FREE_COUNT+' free · '+extra+' with a pass'}</span></div>
+   <span>{sizeFor(topic.id)} questions<i/> {member?'All unlocked':FREE_COUNT+' free · '+extra+' with a pass'}</span></div>
   </div>
   <article className="card topic-test">
-   {member&&!(last&&picked&&review===null)&&more}
+   {more}
    {failed.length>0&&<div className="notice" role="alert">{failed.length} answers unsaved. Check your connection and account access. <button onClick={()=>{fail([]);failed.forEach(record)}}>Retry</button></div>}
    <div className="question-nav">
     <span className="test-tag"><PenLine size={15}/>{tag}</span>
     <span aria-live="polite">Question <b>{current+1}</b> of {questions.length}</span>
    </div>
-   <div className="segments" role="group" aria-label="Review answered questions">
-    {questions.map((q,k)=><button type="button" key={k} className={(k===current?'here ':'')+(answers[k]?(isRight(q,k)?'right':'wrong'):'')} disabled={k>index||busy} aria-current={k===current?'step':undefined}
-     aria-label={'Question '+(k+1)+(answers[k]?(isRight(q,k)?', correct':', incorrect'):'')} onClick={()=>setReview(k===index?null:k)}><i/></button>)}
+   <div className="segments book-progress" role="group" aria-label="Choose a question">
+    {questions.map((q,k)=><button type="button" key={k} className={(k===current?'here ':'')+(answers[k]?(isRight(q,k)?'right':'wrong'):'')} disabled={busy} aria-current={k===current?'step':undefined}
+     aria-label={'Question '+(k+1)+(answers[k]?(isRight(q,k)?', correct':', incorrect'):'')} onClick={()=>jump(k)}><i/></button>)}
    </div>
    {active.tasks?<div className="applied-question">
-    <h2>Apply it on paper</h2>
+    <small>{series?'':active.subtopic+' · '}{active.sourceId.startsWith('E')?'Worked example '+active.sourceId.slice(1):'Question '+active.sourceId.slice(1)}</small>
+    <h2>{active.title}</h2>
     <p><Maths>{active.question}</Maths></p>
-    <ol type="a">{active.tasks.map(task=><li key={task}><Maths>{task}</Maths></li>)}</ol>
-    <div className="small">Show your working, then choose your final answer.</div>
+    {active.tasks.length===1?<p><Maths>{active.tasks[0]}</Maths></p>:<ol type="a">{active.tasks.map((task,i)=><li key={i}><Maths>{task}</Maths></li>)}</ol>}
+    <div className="small">{active.pick||'Choose the correct answer.'}</div>
    </div>:<h2><Maths>{active.question}</Maths></h2>}
    {guided&&!selected&&<QuestionHint item={active} key={active.code}/>}
    <div className="options">
@@ -195,20 +202,19 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
     </button>
    })}
    </div>
-   <ShareQuestion key={active.code} item={active} topic={topic} series={series} slot={order[current]}/>
+   <ShareQuestion key={active.code} item={active} topic={topic} series={series} slot={current}/>
    {selected&&<div ref={feedback} className="answer-area">
     {user&&<small role="status">{saving?'Saving progress…':failed.length?'Some answers need saving':'Progress saved'}</small>}
     <Worked key={active.code} item={active} picked={selected}/>
     {review!==null?<button onClick={()=>{setReview(null);window.scrollTo(0,0)}}>Return to question {index+1}<ArrowRight size={18}/></button>:last?<><h3 role="status">{total} out of {questions.length} correct</h3>
      {focus?.index>=0&&focus.index!==index?<button className="link" onClick={()=>{setReview(focus.index);window.scrollTo(0,0)}}>Review question {focus.index+1}<ArrowRight size={16}/></button>:<p className="small">Tap a segment above to review your answers.</p>}
      <div className="test-actions">
-      {member&&(next?<button disabled={busy} onClick={()=>start(next)}>{'Start '+titleFor(next).toLowerCase()}<ArrowRight size={16}/></button>:<button onClick={()=>choose('menu')}>Back to topic</button>)}
+      {member&&(next?<button disabled={busy} onClick={()=>start(next)}>{'Start '+titleFor(next,topic.id)}<ArrowRight size={16}/></button>:<button onClick={()=>choose('menu')}>Back to topic</button>)}
       <button className="link" onClick={reset}><RotateCcw size={16}/>Try again</button></div>
-     {more}
-    </>:<button disabled={busy} className="advance" type="button" onClick={event=>{event.preventDefault();const nextIndex=index+1;if(nextIndex>=questions.length)return;rememberPage('#'+topic.id+'/test/'+series+'/'+(order[nextIndex]+1),'Topics',location.hash);setIndex(nextIndex);window.scrollTo(0,0)}}>Next question<ArrowRight size={18}/></button>}
+    </>:<button disabled={busy} className="advance" type="button" onClick={event=>{event.preventDefault();const nextIndex=upcoming;if(nextIndex<0)return;rememberPage('#'+topic.id+'/test/'+series+'/'+(nextIndex+1),'Topics',location.hash);setIndex(nextIndex);window.scrollTo(0,0)}}>Next question<ArrowRight size={18}/></button>}
    </div>}
   </article>
-  <QuizOffers {...{prices,member,school,cash,choose}} topics={rowsCount.topics}
+  <QuizOffers topicId={topic.id} {...{prices,member,school,cash,choose}} topics={rowsCount.topics}
    code={review===null&&focus?.index>=0?focus.code:active.code}/>
   {picked&&last&&<p className="small">SomaMath Principal Mathematics · Chapter {Number(topic.id.slice(1))} · Guided solutions edition</p>}
  </section>

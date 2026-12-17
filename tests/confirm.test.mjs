@@ -5,7 +5,9 @@ import {ask} from '../lib/confirm.mjs'
 
 test('admin and learner actions avoid browser prompts',()=>{
  for(const name of readdirSync('app').filter(n=>n.endsWith('.jsx'))){
-  assert.doesNotMatch(readFileSync('app/'+name,'utf8'),/\b(confirm|alert|prompt)\s*\(/,name)
+  // The PWA install event has its own prompt() method. It is not window.prompt().
+  const source=readFileSync('app/'+name,'utf8')
+  assert.doesNotMatch(name==='InstallBanner.jsx'?source.replace('await prompt.prompt()',''):source,/\b(confirm|alert|prompt)\s*\(/,name)
  }
 })
 test('normal and embedded confirmations require a single explicit approval',async()=>{

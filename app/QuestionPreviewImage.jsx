@@ -1,6 +1,6 @@
 import {ImageResponse} from 'next/og'
 import BrandMark from './BrandMark'
-import {titleFor} from '../lib/counts.mjs'
+import {subtopics,titleFor} from '../lib/counts.mjs'
 
 export const WIDTH=800,HEIGHT=420
 const flex={display:'flex',alignItems:'center'}
@@ -8,7 +8,8 @@ const c={ink:'#151f3c',muted:'#59667f',accent:'#414ddc',line:'#d9dfed'}
 const trim=(s,max)=>s.length>max?s.slice(0,max-1).trimEnd()+'…':s
 const headers={'Content-Type':'image/png','Cache-Control':'public, max-age=86400, s-maxage=604800','X-Content-Type-Options':'nosniff'}
 function questionCard(p,series,slot){
- const total=series>0&&series<6?3:5
+ const id=p.hash?.slice(1,4)
+ const total=subtopics(id).find(s=>s.series===series)?.count??(series>0&&series<6?3:5)
  const parts=p.details.split(/ · (?=[A-Z]\. |[a-z]\) )/).filter(Boolean)
  const options=parts.filter(s=>/^[A-C]\. /.test(s)).slice(0,3)
  const tasks=parts.filter(s=>/^[a-z]\) /.test(s)).slice(0,2)
@@ -21,7 +22,7 @@ function questionCard(p,series,slot){
   </div>
   <div style={{display:'flex',flexDirection:'column',flex:1,minHeight:0,overflow:'hidden',padding:'11px 18px',border:'1px solid #e1e6f0',borderRadius:15,background:'white'}}>
    <div style={{...flex,justifyContent:'space-between'}}>
-    <div style={{display:'flex',background:'#e1f7ec',color:'#067357',padding:'3px 8px',borderRadius:6,fontSize:14,fontWeight:700}}>{titleFor(series)}</div>
+    <div style={{display:'flex',background:'#e1f7ec',color:'#067357',padding:'3px 8px',borderRadius:6,fontSize:14,fontWeight:700}}>{titleFor(series,id)}</div>
     <div style={{display:'flex',fontSize:14,color:c.muted}}>{'Question '+slot+' of '+total}</div>
    </div>
    <div style={{display:'flex',gap:4,marginTop:7,marginBottom:8}}>

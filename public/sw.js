@@ -8,7 +8,7 @@ function resumeTarget(href,record,destination){
  const old='https://somamath.vercel.app',primary='https://somamath.agents256.com'
  const current=new URL(href)
  if(![old,primary].includes(current.origin)||![old,primary].includes(destination))return null
- const safeHash=hash=>typeof hash==='string'&&/^#(?:T(?:0[1-9]|1[0-9]|2[0-7])\/(?:menu|learn|mark|practice|test(?:\/(?:\d|1\d|2[01])\/[1-5])?)|practice|learn)$/.test(hash)?hash:''
+ const safeHash=hash=>typeof hash==='string'&&/^#(?:T(?:0[1-9]|1[0-9]|2[0-7])\/(?:menu|learn|mark|practice|test(?:\/(?:(?:\d|1\d|2[01])\/[1-5]|3[1-6]\/[1-9]\d?))?)|practice|learn)$/.test(hash)?hash:''
  const safePages=['Scenario course','Mark My Work','Health Check','Sign in']
  const validRecord=record&&Number.isFinite(record.at)&&Date.now()-record.at>=0&&Date.now()-record.at<7*86400000
  const target=new URL('/',destination)

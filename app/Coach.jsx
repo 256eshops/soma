@@ -91,6 +91,7 @@ export function QuestionHint({item}){
  {level>0&&<div className="coach-tip">
   <b>Start here</b><p><Maths>{solution.read}</Maths></p>
   {level>1&&<p><Maths>{solution.method}</Maths></p>}
+  {level>2&&solution.steps&&<p><Maths>{solution.steps[0][1].find(v=>!v.startsWith("@")&&!v.startsWith("="))||solution.steps[0][0]}</Maths></p>}
   {level>2&&solution.setup.map((v,i)=><Formula block key={i} value={v}/>)}
   {level<3&&<button type="button" className="link" onClick={()=>set(level+1)}>{level===1?'Which method?':'Show the setup'}</button>}
  </div>}

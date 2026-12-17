@@ -1,5 +1,5 @@
 import {ArrowRight,Check,ClipboardCheck,GraduationCap,LockKeyhole} from 'lucide-react'
-import {TOPIC_SIZE,WRITTEN} from '../lib/counts.mjs'
+import {sizeFor} from '../lib/counts.mjs'
 import {FREE_COUNT} from '../lib/topic-quiz.mjs'
 import {promise} from '../lib/foundations.mjs'
 import WhatsAppOffer from './WhatsAppOffer'
@@ -14,12 +14,12 @@ function OfferButton({icon:Icon,title,detail,onClick}){
  </button>
 }
 
-export function QuizOffers({prices,member,school,cash,choose,topics,code}){
+export function QuizOffers({prices,member,school,cash,choose,topics,code,topicId}){
  const pass=!member&&prices.find(p=>p.plan==='practice'&&p.enabled)
  const lessons=!school&&schoolOffer(prices)
  if(!pass&&!lessons&&!school)return null
  return <div className="quiz-offers">
-  {pass&&<OfferButton icon={LockKeyhole} title={'Unlock '+(TOPIC_SIZE-FREE_COUNT)+' more questions'}
+  {pass&&<OfferButton icon={LockKeyhole} title={'Unlock '+(sizeFor(topicId)-FREE_COUNT)+' more questions'}
    detail={cash(pass.amount)+'/month for all '+topics+' topics'} onClick={()=>choose('practice')}/>}
   {(lessons||school)&&<OfferButton icon={GraduationCap} title={school?'Review the fundamentals':<>{promise} <span className="offer-context">if you don’t understand the answer or topic.</span></>}
    detail={school?'Open your lesson':cash(lessons.amount)+'/month for lessons'}
@@ -42,7 +42,7 @@ export function PracticePass({topic,prices,catalog,access,me,date,cash,go,choose
     <h2>{offer?cash(offer.amount):'Practice pass'} {offer&&<small>/ 30 days</small>}</h2>
     <p>Practise at your own pace. No school subscription required.</p>
    </>}
-   <ul>{[topic?TOPIC_SIZE+' questions in '+topic.title:TOPIC_SIZE+' questions per topic',TOPIC_SIZE+' multiple-choice questions per topic','Instant answer checks and step-by-step solutions'].map(t=><li key={t}><Check size={18}/>{t}</li>)}</ul>
+   <ul>{[topic?sizeFor(topic.id)+' questions in '+topic.title:catalog.total+' questions across the syllabus','Multiple-choice questions organised by subtopic','Instant answer checks and step-by-step solutions'].map(t=><li key={t}><Check size={18}/>{t}</li>)}</ul>
    {active?<button onClick={resume}>{topic?'Continue with '+topic.title:'Choose a topic'}<ArrowRight size={18}/></button>:<WhatsAppOffer offer={offer} topicTitle={topic?.title}/>}
    {!active&&<button className="link" onClick={resume}>{returning?'Continue my test':topic?'Try '+FREE_COUNT+' free questions':'Browse free questions'}</button>}
   </div>
