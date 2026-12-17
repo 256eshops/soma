@@ -1,0 +1,160 @@
+/* The track has a 44px touch target even when the header is compact. */
+.school-bar .theme-switch {
+ position:relative; isolation:isolate; flex:none; width:64px; height:44px;
+ border:0; border-radius:24px; padding:0 9px; justify-content:space-between;
+ background:transparent; color:var(--grey);
+}
+.theme-switch::before,.theme-switch::after {
+ content:""; position:absolute; z-index:-1; border-radius:inherit;
+}
+.theme-switch::before {
+ inset:5px 0; background:#e9edf6; box-shadow:inset 0 1px 3px #151f3c21;
+}
+.theme-switch::after {
+ inset:8px auto auto 3px; width:28px; height:28px; background:white;
+ box-shadow:0 1px 4px #151f3c26;
+}
+.theme-switch svg:first-child {color:var(--accent)}
+@media (prefers-reduced-motion:no-preference) {
+ .theme-switch::after {transition:transform .24s cubic-bezier(.2,.7,.2,1)}
+}
+@media (max-width:420px) {
+ .school-bar:has(.theme-switch) {gap:6px;padding-inline:12px}
+ .school-bar .mobile-brand {font-size:.96rem}
+ .school-bar .signin {padding-inline:10px}
+ .school-bar .signin svg {display:none}
+}
+@media (max-width:365px) {
+ .school-bar .mobile-brand img {display:none}
+ .school-bar .mobile-brand {font-size:.88rem}
+ .school-bar:has(.theme-switch) {gap:3px}
+}
+@media screen {
+ html[data-theme=dark] {
+  color-scheme:dark;
+  background:#0e0e0f;
+ }
+ html[data-theme=dark] body {
+  --ink:#f7f5f2; --grey:#b6b2ae; --muted:#a09d99; --line:#ffffff21;
+  --accent:#ecc99c; --violet:var(--accent); --light:#302922;
+  --panel:#1b1a1b; --raised:#2b2929; --field:#121213; --border:#ffffff42;
+  --ok:#afd6b9; --error:#ffaba2;
+  --depth:0 14px 36px #0005,0 3px 6px #0004;
+  --surface:radial-gradient(110% 100% at 0 0,#fff8f00a,transparent 70%),linear-gradient(160deg,#ffffff06,transparent 65%),var(--panel);
+  --glass:radial-gradient(ellipse 75% 55% at 80% 130%,#d1b59870,transparent),linear-gradient(163deg,#4d4946,#272525 48%,#34302d);
+  --gloss:inset 0 1px 2px #fff9ec64,inset 0 -2px 4px #b19d8954,0 2px 5px #0005;
+  --recess:inset 0 2px 4px #0006,0 1px 0 #ffffff0f;
+  background:#0e0e0f; color:var(--ink);
+  & :focus-visible {outline:2px solid #ffd497;outline-offset:3px}
+  & ::selection {background:#ecc99c;color:#201c18}
+  & :is(h1,h2,h3) {font-weight:680}
+  & :is(aside,header,.soma-launch,.card,.unit,.topic-sheet,.book-sheet,.entry-panel,
+    .school-membership,.first-step,.coach,.op-box,.op-metric,.install-banner,.practice-picker,
+    .student-link,.study-line,.profile-go,.chart>div,.compare-grid,.topic-rows) {
+   background:var(--surface); color:var(--ink); border-color:var(--line)
+  }
+  & :is(.entry-panel,.practice-picker,.topic-sheet,.install-banner,.book-sheet) {box-shadow:var(--depth)}
+  & .shade {background:#0009}
+  & dialog::backdrop {background:#0009;backdrop-filter:blur(4px)}
+  & :is(.brand,.hero h1,.exercise,.mark-guide label b,.topic-sheet,.topic-row,.choice,
+    .picker-row,.picker-trigger,.option,.quick-solution,.entry-art h2,.week-card,.profile-head) {color:var(--ink)}
+  & :is(.school-bar .link,.drawer-close,aside .eyebrow,nav button,.identity>svg,.line,.hero p,.hero small,
+    .rail-school p,.list-heading,.topic-name small,.choice small,.topic-return,.topic-row svg,.choice>svg,
+    .entry-control>svg,.picker-trigger>svg:last-child,.finder,.library-school,.stats .path,.soma-launch span,
+    .quick-solution p,.teacher-hint p,.worked-steps p,.mark-guide p,.mark-guide label,.exercise p,
+    .first-step p,.first-step figcaption,.school-membership p,.share-fallback small,.whatsapp-help p,
+    .op-metric span,.numeric-line span) {color:var(--grey)}
+  & :is(.brand .dot,.expand-steps,.mark-guide summary,.topic-sheet .link,.coach-top span,.coach-step,
+    .flow label,.flow-values,.ops summary,.entry-art em,.tip .eyebrow,.school-course,.subject,
+    .topic-sheet .choice:first-of-type,.picker-row[aria-current],nav button.selected,.grade-tabs button[aria-pressed=true]) {color:var(--accent)}
+  & :is(.hero,.library-cover,.entry-art,.pass-banner,.profile-head,.week-card) {
+   background:radial-gradient(ellipse at 85% 8%,#b88e5940,transparent 55%),
+    repeating-linear-gradient(120deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(135deg,#302d2b,#1b1a1b 70%);
+   color:var(--ink);box-shadow:inset 0 1px 0 #fff3,inset 0 0 0 1px var(--line),0 6px 18px #0003
+  }
+  & :is(.library-cover img,.entry-art img,.pass-banner img,.week-card img,.brand img,.mobile-brand img,.soma-launch img) {
+   filter:grayscale(1) sepia(.55) saturate(1.2)
+  }
+  & :is(.entry-art span,.week-copy p,.profile-head p,.profile-head span:not(.profile-initial),.pass-banner p) {color:#dfd8d0}
+  & :is(.tile,.choice:first-of-type .tile),& .worked-steps h3::before {background:var(--accent);color:#201c18}
+  & :is(.rail-school,.library-pass,.unlock,.avatar,.identity .avatar,.school-bar .account-shortcut,.question-share .share-toggle,
+    .notice:not([role]),.coach-story,.coach-step,.op-resume,.op-badge,.op-badge.amber,.tip,.teacher-hint,.result-retry,
+    .profile-initial,.peach,.lilac,.key-box,.flow-values span,.compare-grid th,.issued) {
+   background:var(--light);color:var(--accent);border-color:#ecc99c38
+  }
+  & :is(.offer-context,.unlock small,.library-pass small) {color:#d6bfa4}
+  & :is(.blue,.jade,.peach,.violet,.pink,.gold,.ops .op-metric) {--tint:#ecc99c16;--tone:var(--accent)}
+  & :is(.jade,.ops .tone1) {--tint:#afd6b91c;--tone:var(--ok)}
+  & :is(.pink,.ops .tone2) {--tint:#ffaba217;--tone:#edb7ac}
+  & :is(.violet,.ops .tone3) {--tint:#cbc3ec17;--tone:#cdc3df}
+
+  /* Pressed graphite, elevated glass and recessed fields. */
+  & nav button .nav-promise {color:var(--grey)}
+  & .rail-school::before {
+   border-color:#ecc99c38;
+   box-shadow:0 0 0 10px var(--light),0 0 0 11px #ecc99c30,0 0 0 21px var(--light),0 0 0 22px #ecc99c28
+  }
+  & .grade-tabs {border-radius:24px}
+  & .theme-switch::before {background:#100f10;box-shadow:var(--recess)}
+  & .theme-switch::after {background:var(--glass);box-shadow:var(--gloss);transform:translateX(30px)}
+  & .theme-switch svg:first-child {color:var(--muted)}
+  & .theme-switch svg:last-child {color:var(--accent)}
+  & :is(button:not([class]):not([aria-pressed]),.advance,.entry-submit,.signin,.plain,.week-card button,
+    .week-card form button:first-of-type,.grade-tabs button[aria-pressed=true],.whatsapp-help button,.whatsapp-routes a) {
+   background:var(--glass);color:var(--ink);border-color:var(--line);border-radius:999px;box-shadow:var(--gloss)
+  }
+  & :is(.entry-submit,.advance,.signin,.grade-tabs button[aria-pressed=true]) {color:var(--accent)}
+  & :is(button:not([class]):not([aria-pressed]),.plain,.advance,.entry-submit,.signin):enabled:hover {filter:brightness(1.16)}
+  & :is(.topic-row,.choice,.picker-row,details.card>summary) {background:transparent;border-color:var(--line)}
+  & :is(.picker-trigger,.school-link,.topic-test .option,.whatsapp-help[open],.coach-chart,.op-detail,.op-empty,
+    .ops .op-shortcuts button,.numeric-line,.notice[role],.numbers,.coach-note,.math-box,.quick-solution,
+    details:not(.mark-guide)>summary,.op-table th,.op-badge.neutral,.pages figure>button) {
+   background:var(--raised);color:var(--ink);border-color:var(--line)
+  }
+  & :is(.grade-tabs,.finder,input,select,textarea,.picker-search,.answer-meter,.op-bars span,progress) {
+   background-color:var(--field);border-color:var(--line);color:var(--ink);box-shadow:var(--recess)
+  }
+  & :is(.finder,.picker-search) input {background:transparent;box-shadow:none}
+  & :is(input,textarea)::placeholder {color:var(--muted)}
+  & :is(input,textarea,select):focus {border-color:var(--accent)}
+  & :is(.picker-search,.finder):focus-within {border-color:var(--accent);box-shadow:0 0 0 3px #ecc99c22}
+  & :is(.picker-row[aria-current],.picker-trigger[aria-expanded=true],nav button.selected,
+    .ops .op-check:has(input:checked),.ops button.op-line[aria-expanded=true],label.option:has(:checked)) {
+   background:var(--light);color:var(--accent);border-color:#ecc99c66
+  }
+  & .option .letter {background:#ffffff10;color:var(--grey)}
+  & :is(.topic-test .option.picked,.entry-form .entry-error,.ops .op-danger) {
+   background:#362221;color:var(--error);border-color:#dd8a80
+  }
+  & .picked .letter {background:#ffaba220;color:var(--error)}
+  & :is(.topic-test .option.correct,.coach-tip.right,.teacher-hint.got-it,.free-note,.mint,
+    .flow-values span+span,.result-ok,.coach-top small,.op-badge.green) {
+   background:#1c3026;color:var(--ok);border-color:#80b692
+  }
+  & .correct .letter {background:#afd6b922;color:var(--ok)}
+  & :is(.picker-good,.coach ol,.learning-stats>div:nth-child(2) svg,.quick-solution h3 svg,
+    .guide-checks label:has(input:checked) b,.topic-row .how-many small,.pass-body li svg,.school-membership li svg) {color:var(--ok)}
+  & :is(.picker-miss,.learning-stats>div:nth-child(3) svg,.numeric-line:has([aria-invalid=true])+p) {color:var(--error)}
+  & .learning-stats>div:nth-child(4) svg {color:#cdc3df}
+  & .answer-meter span:first-child {background:var(--ok)}
+  & .answer-meter span+span {background:var(--error)}
+  & progress::-webkit-progress-bar {background:var(--field)}
+  & .ops {--edge:var(--line);--sub:var(--grey)}
+  & .op-bars i {background:#806c54}
+  & .op-legend::before,& .op-bars b {background:var(--accent)}
+  & #soma-review {background:var(--panel);color:var(--ink)}
+  & #soma-review p {color:var(--grey)}
+  & .coach-tip {background:#392e1e;color:var(--accent)}
+  & .dot-example text {fill:var(--grey)}
+  & .sketch figcaption {color:#494964}
+  @media (hover:hover) {
+   & :is(.topic-row,.unit,.choice,.library-school,.school-link,.identity,.school-bar .link,.study-line,.profile-go,
+     .student-link,.picker-row,.picker-trigger,.picker-filter,.library-pass,.share-toggle,.unlock,.expand-steps,
+     .picker-heading .link,.drawer-close,.bottom .link,.ops button.op-metric,.ops button.op-line,nav button,
+     .grade-tabs button[aria-pressed=false],details>summary,.topic-test .option:enabled):hover {
+    background:#37322e;color:var(--accent);border-color:#ecc99c55
+   }
+   & .option:enabled:hover .letter {background:var(--light);color:var(--accent)}
+  }
+ }
+}

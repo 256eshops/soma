@@ -1,4 +1,5 @@
 'use client'
+import ThemeSwitch from './ThemeSwitch'
 import InstallBanner from './InstallBanner'
 import {getTicket,saveTicket,clearTicket,isSessionInvalid,SESSION_KEY} from '../lib/session.mjs'
 import {rememberPage,RESUME_PAGES,resumeQuestion,readRememberedPage} from '../lib/resume.mjs'
@@ -293,7 +294,7 @@ export default function School(){
  <button className="link rail-toggle" aria-label={compact?'Expand sidebar':'Collapse sidebar'} onClick={()=>collapse(!compact)}>{compact?<PanelLeftOpen size={20}/>:<PanelLeftClose size={20}/>}</button>
  <button className="mobile-brand" onClick={()=>go(home)}><img alt="" src="/soma.svg" width="30" height="30"/>Soma Maths</button>
  <div className="crumb"><span>{learner?'A-Level Maths':me?.role_label||labels[role]}</span><ChevronRight size={14}/><b>{page==='Topics'&&!inList?login?'Sign in':({test:'Test yourself',practice:'Practice pass',learn:'Maths school',mark:'Mark my work'}[flow.action]):label(page)}</b></div>
- <div className="spacer"/>{me?<button className="plain" aria-label="Refresh" disabled={busy} onClick={()=>act('state',{},'Up to date')}><RefreshCw size={17}/></button>:!signingIn&&<button className="signin" onClick={()=>go('Sign in')}>Sign in<ArrowUpRight size={16}/></button>}
+ <div className="spacer"/><ThemeSwitch/>{me?<button className="plain" aria-label="Refresh" disabled={busy} onClick={()=>act('state',{},'Up to date')}><RefreshCw size={17}/></button>:!signingIn&&<button className="signin" onClick={()=>go('Sign in')}>Sign in<ArrowUpRight size={16}/></button>}
  {me?.kind==='student'&&!me.rotate&&<button className="account-shortcut" aria-label="My account" onClick={()=>go('Account')}>{me.label.slice(0,1).toUpperCase()}</button>}
  </header>
  <div className="wrap">

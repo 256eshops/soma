@@ -8,6 +8,7 @@ import './style.css'
 import './school.css'
 import './operations.css'
 import './student.css'
+import './eclipse.css'
 
 export async function generateMetadata(){
  const h=await headers()
@@ -24,4 +25,10 @@ export async function generateMetadata(){
  }
 }
 export const viewport={themeColor:BRAND_COLOUR}
-export default function Layout({children}){return <html lang="en"><body><LaunchSplash/>{children}<SomaAnalytics/></body></html>}
+export default function Layout({children}){return <html lang="en" suppressHydrationWarning>
+ <head><script dangerouslySetInnerHTML={{__html:`(() => {
+   let mode
+   try { mode = localStorage.getItem('soma.theme') } catch {}
+   document.documentElement.dataset.theme = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'
+ })()`}}/></head>
+ <body><LaunchSplash/>{children}<SomaAnalytics/></body></html>}
