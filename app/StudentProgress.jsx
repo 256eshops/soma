@@ -101,10 +101,10 @@ export default function StudentProgress({db,me,act,busy,startTest,go,catalog,acc
     {recent.length?<ExpandList items={recent} limit={5} render={(t,i)=>{
      const series=t.series===30?0:t.series
      const route=routeFor('#'+t.topic+'/test/'+series+'/'+(t.slot+1))
-     const canOpen=route&&(!series||(series>=31&&access.practice))
+     const canOpen=t.series>=30&&route&&(!series||(series>=31&&access.practice))
      const Tag=canOpen?'button':'div'
      return <Tag className="study-line" key={i} onClick={canOpen?()=>openQuestion(route):undefined}>
-      <div><b>{title(t.topic)}</b><small>{titleFor(t.series,t.topic)} · Q{t.slot+1}</small><small>{time(t.taken)}</small></div>
+      <div><b>{title(t.topic)}</b><small>{t.series<30?'Earlier edition':titleFor(t.series,t.topic)} · Q{t.slot+1}</small><small>{time(t.taken)}</small></div>
       {t.correct?<span className="result-ok"><CircleCheck size={15}/>Correct</span>:<span className="result-retry"><RotateCcw size={14}/>Review</span>}
       {canOpen&&<ChevronRight size={16}/>}
      </Tag>

@@ -1,6 +1,7 @@
 import QuestionNavigation from './QuestionNavigation'
 import ShareQuestion from './ShareQuestion'
-import {trackQuestion} from '../lib/learning-analytics'
+import {questionEvent} from '../lib/analytics.mjs'
+import {trackQuestion,recordActivity} from '../lib/learning-analytics'
 import {rememberPage} from '../lib/resume.mjs'
 import {QuestionHint} from './Coach'
 import {schoolOffer} from '../lib/access.mjs'
@@ -77,12 +78,12 @@ export function TopicMenu({topic,choose,close,member,school,prices,cash}){
   </button>)}</div>
  </dialog>
 }
-export function TopicTest({remember=false,shared={},go,user,topic,choose,member,school,rowsCount,guided,prices,cash}){
+export function TopicTest({ticket,remember=false,shared={},go,user,topic,choose,member,school,rowsCount,guided,prices,cash}){
  const run=useRef(null)
  const [failed,fail]=useState([]),[saving,save]=useState(0)
  function record(payload){
   save(x=>x+1)
-  api('attempt',payload).catch(()=>fail(list=>[...list,payload])).finally(()=>save(x=>x-1))
+  api('attempt',payload,ticket).catch(()=>fail(list=>[...list,payload])).finally(()=>save(x=>x-1))
  }
  function answer(value){
   if(answers[index]||busy)return
@@ -151,12 +152,14 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
 
  const lastTracked=useRef('')
  useEffect(()=>{
-  if(!remember||opening||busy||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
+  if(!remember){lastTracked.current='';return}
+  if(opening||busy||(shared.series&&!member)||!active||(shared.series&&!series&&message))return
   const key=topic.id+':'+series+':'+current
   if(lastTracked.current===key)return
   lastTracked.current=key
   trackQuestion(topic.id,series,current)
- },[remember,opening,busy,member,shared.series,series,message,topic.id,current,active?.code])
+  if(user)queueMicrotask(()=>recordActivity(questionEvent('question',topic.id,series,current),ticket))
+ },[user,ticket,remember,opening,busy,member,shared.series,series,message,topic.id,current,active?.code])
 
  function jump(i){
   setIndex(i);setReview(null);window.scrollTo(0,0)
@@ -195,7 +198,8 @@ export function TopicTest({remember=false,shared={},go,user,topic,choose,member,
    <ShareQuestion key={active.code} item={active} topic={topic} series={series} slot={current}/>
    {selected&&<div ref={feedback} className="answer-area">
     {user&&<small role="status">{saving?'Saving progress…':failed.length?'Some answers need saving':'Progress saved'}</small>}
-    <Worked key={active.code} item={active} picked={selected}/>
+    <Worked key={active.code} item={active} picked={selected}
+     onExpand={()=>user&&recordActivity(questionEvent('solution',topic.id,series,current),ticket)}/>
     {review!==null?<button onClick={()=>{setReview(null);window.scrollTo(0,0)}}>Return to question {index+1}<ArrowRight size={18}/></button>:last?<><h3 role="status">{total} out of {questions.length} correct</h3>
      {focus?.index>=0&&focus.index!==index?<button className="link" onClick={()=>{setReview(focus.index);window.scrollTo(0,0)}}>Review question {focus.index+1}<ArrowRight size={16}/></button>:<p className="small">Open the Question menu above to review your answers.</p>}
      <div className="test-actions">

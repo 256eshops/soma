@@ -1,4 +1,6 @@
 'use client'
+import {pageEvent} from '../lib/analytics.mjs'
+import {recordActivity} from '../lib/learning-analytics'
 import ThemeSwitch from './ThemeSwitch'
 import InstallBanner from './InstallBanner'
 import {getTicket,saveTicket,clearTicket,isSessionInvalid,SESSION_KEY} from '../lib/session.mjs'
@@ -158,6 +160,7 @@ export default function School(){
    if(current!==getTicket())return false
    setDB(data);verified.current=current
    if(data.me.rotate){setFlow({});setPage('Account')}
+   else if(action==='password'&&me?.rotate){setFlow({});setPage(data.me.kind==='student'?'Topics':'Overview')}
    setNote(msg);return true
   }catch(e){
    if(current!==getTicket())return false
@@ -251,6 +254,14 @@ export default function School(){
  const openPass=()=>navigate({id:topic?.id,action:'practice',code:flow.code,fromTest:returning},!!studying)
  const openSchool=()=>navigate({id:topic?.id,action:'learn',code:flow.code,fromTest:returning},practice)
  const ctx={loginError:signingIn?note:null,db,me,role,go,page,intent,startTest:id=>navigate({action:'test',id}),act,busy,prices,names,cash,date,titles,openTopic,filter,changeFilter,guided,rows,access,catalog,openPass,joinTopic:id=>navigate({id,action:'learn'})}
+ const trackedPage=useRef('')
+ useEffect(()=>{
+  const event=me&&!me.rotate&&!restoring?pageEvent(page,flow):null
+  const key=event?JSON.stringify([me.login,event]):''
+  if(trackedPage.current===key)return
+  trackedPage.current=key
+  if(event)recordActivity(event,verified.current)
+ },[page,flow,me,restoring])
  const activePage=page==='Topics'
    ? ({practice:'Practice pass',learn:'Maths school',mark:'Mark My Work'}[flow.action]||page)
    : page
@@ -266,7 +277,7 @@ export default function School(){
     {topic&&<TopicMenu {...{topic,choose,member,school,prices,cash}} close={backToList}/>}</>
    return <div className="narrow">
     <button className="link topic-return" onClick={back}><ArrowLeft size={17}/>{login?practice?'Back to practice pass':studying?'Back to school':'Back to '+topic?.title:returning?'Back to test':'All topics'}</button>
-    {(flow.action==='test'||returning)&&topic&&<div hidden={login||considering}><TopicTest remember={flow.action==='test'&&!login} shared={flow.shared||flow} go={go} user={me?.login} key={topic.id+(me?.login||"")+'-'+(flow.shared||flow).series+'-'+(flow.shared||flow).slot} rowsCount={catalog} {...{topic,member,school,choose,guided,prices,cash}}/></div>}
+    {(flow.action==='test'||returning)&&topic&&<div hidden={login||considering}><TopicTest ticket={verified.current} remember={flow.action==='test'&&!login} shared={flow.shared||flow} go={go} user={me?.login} key={topic.id+(me?.login||"")+'-'+(flow.shared||flow).series+'-'+(flow.shared||flow).slot} rowsCount={catalog} {...{topic,member,school,choose,guided,prices,cash}}/></div>}
     {login?<Account {...ctx} auth={auth} joining={considering} topic={topic} practice={practice}/>:
      practice?<PracticePass {...ctx} {...{topic,choose,back,returning,openSchool}}/>:
      flow.action==='mark'?<MarkWork {...ctx} topic={topic} key={topic.id}/>:

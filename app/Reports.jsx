@@ -1,3 +1,4 @@
+import Usage,{ActivityHistory} from './Usage'
 import {useState} from 'react'
 import {BookOpenCheck,Users,UserPlus,ClipboardCheck,Clock,ChartNoAxesCombined,Wallet,GraduationCap,Target,CalendarDays,CheckCircle2,UserRoundPlus,ContactRound,ShieldCheck} from 'lucide-react'
 import {day,percent,sum,bins,pages,isDue} from '../lib/operations.mjs'
@@ -61,11 +62,12 @@ export function Report(ctx){
  <Panel title="Topic performance" tools={<select aria-label="Sort topics" value={metric} onChange={e=>sort(e.target.value)}><option>Volume</option><option>Lowest accuracy</option></select>}>
  {!rows.length?<Empty>Topic results will appear when a student answers a question.</Empty>:rows.slice(0,overview?5:27).map(t=><div key={t.topic} className="op-line"><div><b>{title(t.topic)}</b><small>{t.learners} students · {t.attempts} answers</small></div><progress max={t.attempts} value={t.hits}/><b>{percent(t.hits,t.attempts)}</b></div>)}
  {overview&&<button className="link" onClick={()=>go('Analytics')}>View full analytics</button>}</Panel>
+ { !overview&&<Usage db={db} days={days}/> }
  <Panel title="Product activity"><div className="op-table"><table><thead><tr><th>Product</th><th>Requests</th><th>Granted</th><th>Pending</th><th>Grant rate</th></tr></thead><tbody>{plans.map(p=><tr key={p.plan}><td>{names[p.plan]}</td><td>{p.requests}</td><td>{p.granted}</td><td>{p.pending}</td><td>{percent(p.granted,p.requests)}</td></tr>)}</tbody></table></div>
  <p>Requests include direct activations created in this period. Grant rate includes access that later expired or was revoked. Income is tracked separately.</p></Panel>
  <p>Practice counts include repeat attempts. The previous period is the preceding {days} days. Student and active plan totals reflect current enabled accounts.</p></>
 }
-function ProgressReport({db,person}){
+function ProgressReport({db,person,me}){
  const [data,loading]=useData('progress',{person},db)
  if(!data)return loading
  const topics=data.topics,title=id=>db.lessons.find(t=>t.id===id)?.title||id
@@ -82,13 +84,14 @@ function ProgressReport({db,person}){
  {data.tasks.length>0&&<Panel title="Practice assignments"><p>Answer five different questions in the assigned topic after the task is set.</p>{data.tasks.map(t=><div className="op-line" key={t.id}><div><b>{title(t.topic)}</b><small>{t.note} · Due {t.due}</small></div><Badge tone={t.completed?'green':isDue(t)?'amber':''}>{t.completed?'Completed':isDue(t)?'Overdue':'Open'}</Badge></div>)}</Panel>}
  <Panel title="Topic results" tools={<DownloadCSV name="progress" rows={[['Topic','Answered','Correct','Distinct','Last practice'],...topics.map(t=>[title(t.topic),t.tried,t.right_count,t.unique_count,time(t.last_at)])]}/>}>
  {topics.length?topics.map(t=><div className="op-line" key={t.topic}><div><b>{title(t.topic)}</b><small>{t.unique_count} distinct questions · {t.tried} answers</small></div><progress max={t.tried} value={t.right_count}/><b>{percent(t.right_count,t.tried)}</b></div>):<Empty>No answers saved yet.</Empty>}</Panel>
- <Panel title="Recent answers"><List rows={data.recent} render={(t,i)=><div className="op-line" key={i}><div><b>{title(t.topic)}</b><small>{titleFor(t.series,t.topic)} · Question {t.slot+1} · {time(t.taken)}</small></div><Badge tone={t.correct?'green':'amber'}>{t.correct?'Correct':'Review'}</Badge></div>}/></Panel></>
+ {me.permissions?.includes('study')&&<ActivityHistory db={db} person={person}/>}
+ <Panel title="Recent answers"><List rows={data.recent} render={(t,i)=><div className="op-line" key={i}><div><b>{title(t.topic)}</b><small>{t.series<30?'Earlier edition':titleFor(t.series,t.topic)} · Question {t.slot+1} · {time(t.taken)}</small></div><Badge tone={t.correct?'green':'amber'}>{t.correct?'Correct':'Review'}</Badge></div>}/></Panel></>
 }
 export function Learners(ctx){
- const {db,compact,go}=ctx,[query,set]=useState(''),[group,choose]=useState(''),[user,pick]=useState(''),[status,filter]=useState('')
+ const {db,compact,go}=ctx,[query,set]=useState(''),[group,choose]=useState(''),[user,pick]=useState(ctx.intent?.student||''),[status,filter]=useState('')
  const students=db.people.filter(x=>x.kind==='student'),scores=new Map(db.scores.map(s=>[s.person,s]))
  const groups=[...new Set(students.map(x=>x.cohort).filter(Boolean))]
- const list=students.filter(p=>(!group||p.cohort===group)&&(p.label+' '+p.login).toLowerCase().includes(query.toLowerCase())).map(p=>({...p,score:scores.get(p.login)})).filter(p=>!status||(status==='No attempts'?!p.score:status==='Below 60%'?p.score&&p.score.hits/p.score.tried<.6:Date.parse(p.score?.last_at)<Date.now()-604800000))
+ const list=students.filter(p=>(!group||p.cohort===group)&&(p.label+' '+p.login).toLowerCase().includes(query.toLowerCase())).map(p=>({...p,score:scores.get(p.login)})).filter(p=>!status||(status==='No attempts'?!p.score:status==='Below 60%'?p.score&&p.score.hits/p.score.tried<.6:Date.parse(p.score?.last_at||p.created)<Date.now()-604800000))
  if(user&&students.some(p=>p.login===user))return <><button className="link" onClick={()=>pick('')}>Back to learners</button><ProgressReport {...ctx} person={user}/></>
  return <>{!compact&&<Heading title="Learners" sub="Progress by student and class"><DownloadCSV name="learners" rows={[['Student','Class','Questions','Correct','Lessons','Last practice'],...list.map(p=>[p.label,p.cohort,p.score?.tried||0,p.score?.hits||0,Object.keys(p.done||{}).length,time(p.score?.last_at)])]}/></Heading>}
  <Panel title={list.length+(list.length===1?' learner':' learners')}><div className="op-tools"><Find value={query} set={set} placeholder="Search learners"/><Filter name="All classes" values={groups} value={group} set={choose}/><Filter name="All results" values={['No attempts','Below 60%','Inactive 7 days']} value={status} set={filter}/></div>

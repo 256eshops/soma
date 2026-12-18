@@ -77,6 +77,7 @@ export default function Account({me,auth,act,busy,go,joining,practice,access,dat
     {me&&<Secret name="confirm" label="Confirm new password" newKey/>}
     {(warning||loginError)&&<p className="entry-error" role="alert">{warning||loginError}</p>}
     <button className="entry-submit" disabled={busy}>{busy?<><LoaderCircle size={19}/>{me?'Saving…':'Signing in…'}</>:<>{me?'Save password':'Sign in'}<ArrowRight size={19}/></>}</button>
+    {!me&&<p className="small">Use the username and passkey sent to you. Staff use their password. Signed-in page visits and learning activity are recorded for school reports.</p>}
     {!me&&<details className="entry-help">
      <summary><LockKeyhole size={15}/>Need help signing in?</summary>
      <p>Accounts are by invitation. Students use their passkey and staff use their password. If you’ve lost your passkey, contact us for a replacement.</p><Support/>

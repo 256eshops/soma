@@ -41,7 +41,7 @@ function WrittenGuide({id,solution,tasks,book}){
 function Steps({lines}){
  return <div className="math-box">{lines.map((l,i)=><Formula block key={i} value={l}/>)}</div>
 }
-export default function Worked({item,picked}){
+export default function Worked({item,picked,onExpand}){
  const [open,toggle]=useState(null)
  const solution=item.solution||solutions[item.code]
  const right=item.written?item.correct:picked===item.answer
@@ -53,7 +53,7 @@ export default function Worked({item,picked}){
   <h3>{right&&<CheckCircle2 size={19}/>}{right?'Correct':'Answer'} · <Maths>{item.answer}</Maths></h3>
   {!solution.steps&&<p><Maths>{item.why}</Maths></p>}
   </div>
-  <button aria-expanded={!!open} aria-controls={target} className="expand-steps" onClick={()=>toggle(!open)}>
+  <button aria-expanded={!!open} aria-controls={target} className="expand-steps" onClick={()=>{if(!open)onExpand?.();toggle(!open)}}>
    {open?'Hide step-by-step solution':'See step-by-step solution'}<ChevronDown size={19}/>
   </button>
  </div>

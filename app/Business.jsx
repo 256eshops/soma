@@ -29,7 +29,9 @@ export function Enquiries(ctx){
  <List rows={list} empty="No matching enquiries." render={x=><div key={x.id}><button className="op-line" onClick={()=>pick(edit===x.id?'':x.id)}><div><b>{x.name}</b><small>{names[x.plan]} · {x.follow_up||'No follow-up date'}</small></div><Badge tone={due(x)?'amber':'neutral'}>{x.stage}</Badge><span>{edit===x.id?'Close':'Edit'}</span></button>{edit===x.id&&<LeadForm {...ctx} item={x} close={()=>pick('')}/>}</div>}/></Panel></>
 }
 export function Admissions(ctx){
- const {db,names,act,busy,cash,intent,me,go}=ctx,[add,toggle]=useState(false),[q,search]=useState(''),[status,set]=useState(intent||''),[product,plan]=useState('')
+ const {db,names,act,busy,cash,intent,me,go}=ctx
+ const target=intent?.student||''
+ const [add,toggle]=useState(!!target),[q,search]=useState(target),[status,set]=useState(typeof intent==='string'?intent:''),[product,plan]=useState('')
  const students=db.people.filter(p=>p.kind==='student'&&p.enabled)
  const studentNames=new Map(db.people.map(p=>[p.login,p.label+' ('+p.login+')']))
  const studentName=login=>studentNames.get(login)||login||'Unknown student'
@@ -54,7 +56,7 @@ export function Admissions(ctx){
  }
  return <><Heading title="Enrolments" sub="Approve requests and manage product access."><Add open={add} set={toggle} label="Activate plan"/></Heading>
  {add&&<Panel title="Direct activation">{!students.length?<p>Add or enable a student in People before granting access.</p>:<form onSubmit={activate}>
- <PersonSelect students={students}/><Plans db={db} names={names} active/>
+ <PersonSelect students={students} value={target}/><Plans db={db} names={names} active/>
  <p>School and practice access lasts 30 days. The scenario course lasts 7 days. A school plan includes practice.</p><button disabled={busy}>{busy?'Saving…':'Grant access'}</button></form>}</Panel>}
  <Panel title={'Enrolment history · '+db.orders.filter(o=>o.status==='requested').length+' pending'} tools={<DownloadCSV name="access" rows={[['Student','Product','Status','Requested','Expires','List price'],...rows.map(o=>[o.person,names[o.plan],statusOf(o),day(o.created),o.until_at?day(o.until_at):'',o.amount])]}/>}>
  <div className="op-tools"><Find value={q} set={search} placeholder="Search name or username"/><Filter name="All statuses" values={['requested','active','expiring','expired','declined','revoked','cancelled']} value={status} set={set}/><Filter name="All products" value={product} set={plan} values={db.prices.map(p=>names[p.plan])}/></div>

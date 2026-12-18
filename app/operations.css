@@ -103,3 +103,12 @@ button.op-resume{display:flex;align-items:center;gap:.55rem;width:100%;backgroun
 .ops .op-box select{min-width:0;width:100%}
 .ops .op-tools select{width:auto}
 .shell main .notice[role=status]{top:76px;z-index:8}
+
+.ops .usage {display:grid;gap:18px;min-width:0}
+.ops .usage>p {margin:-10px 0 0}
+.ops .usage :is(.op-grid,.op-box,.row,.op-line>div) {min-width:0}
+.ops .usage select {max-width:100%;min-width:0}
+.ops .usage .op-line progress {width:min(32%,135px);margin-inline:auto 0}
+.ops .usage-history {margin:16px 0}
+.ops .usage-history .op-line {align-items:flex-start;gap:10px}
+.ops .usage-history small {display:block;overflow-wrap:anywhere}
